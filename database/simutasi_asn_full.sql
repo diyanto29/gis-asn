@@ -282,9 +282,14 @@ LOCK TABLES `cache` WRITE;
 /*!40000 ALTER TABLE `cache` DISABLE KEYS */;
 INSERT INTO `cache` VALUES
 ('laravel-cache-wilayah_id:v2:districts:32.12','a:31:{i:0;a:2:{s:4:\"code\";s:8:\"32.12.01\";s:4:\"name\";s:10:\"Haurgeulis\";}i:1;a:2:{s:4:\"code\";s:8:\"32.12.02\";s:4:\"name\";s:5:\"Kroya\";}i:2;a:2:{s:4:\"code\";s:8:\"32.12.03\";s:4:\"name\";s:10:\"Gabuswetan\";}i:3;a:2:{s:4:\"code\";s:8:\"32.12.04\";s:4:\"name\";s:8:\"Cikedung\";}i:4;a:2:{s:4:\"code\";s:8:\"32.12.05\";s:4:\"name\";s:5:\"Lelea\";}i:5;a:2:{s:4:\"code\";s:8:\"32.12.06\";s:4:\"name\";s:8:\"Bangodua\";}i:6;a:2:{s:4:\"code\";s:8:\"32.12.07\";s:4:\"name\";s:8:\"Widasari\";}i:7;a:2:{s:4:\"code\";s:8:\"32.12.08\";s:4:\"name\";s:11:\"Kertasemaya\";}i:8;a:2:{s:4:\"code\";s:8:\"32.12.09\";s:4:\"name\";s:9:\"Krangkeng\";}i:9;a:2:{s:4:\"code\";s:8:\"32.12.10\";s:4:\"name\";s:11:\"Karangampel\";}i:10;a:2:{s:4:\"code\";s:8:\"32.12.11\";s:4:\"name\";s:10:\"Juntinyuat\";}i:11;a:2:{s:4:\"code\";s:8:\"32.12.12\";s:4:\"name\";s:6:\"Sliyeg\";}i:12;a:2:{s:4:\"code\";s:8:\"32.12.13\";s:4:\"name\";s:10:\"Jatibarang\";}i:13;a:2:{s:4:\"code\";s:8:\"32.12.14\";s:4:\"name\";s:8:\"Balongan\";}i:14;a:2:{s:4:\"code\";s:8:\"32.12.15\";s:4:\"name\";s:9:\"Indramayu\";}i:15;a:2:{s:4:\"code\";s:8:\"32.12.16\";s:4:\"name\";s:7:\"Sindang\";}i:16;a:2:{s:4:\"code\";s:8:\"32.12.17\";s:4:\"name\";s:7:\"Cantigi\";}i:17;a:2:{s:4:\"code\";s:8:\"32.12.18\";s:4:\"name\";s:8:\"Lohbener\";}i:18;a:2:{s:4:\"code\";s:8:\"32.12.19\";s:4:\"name\";s:6:\"Arahan\";}i:19;a:2:{s:4:\"code\";s:8:\"32.12.20\";s:4:\"name\";s:8:\"Losarang\";}i:20;a:2:{s:4:\"code\";s:8:\"32.12.21\";s:4:\"name\";s:11:\"Kandanghaur\";}i:21;a:2:{s:4:\"code\";s:8:\"32.12.22\";s:4:\"name\";s:6:\"Bongas\";}i:22;a:2:{s:4:\"code\";s:8:\"32.12.23\";s:4:\"name\";s:7:\"Anjatan\";}i:23;a:2:{s:4:\"code\";s:8:\"32.12.24\";s:4:\"name\";s:5:\"Sukra\";}i:24;a:2:{s:4:\"code\";s:8:\"32.12.25\";s:4:\"name\";s:6:\"Gantar\";}i:25;a:2:{s:4:\"code\";s:8:\"32.12.26\";s:4:\"name\";s:6:\"Terisi\";}i:26;a:2:{s:4:\"code\";s:8:\"32.12.27\";s:4:\"name\";s:12:\"Sukagumiwang\";}i:27;a:2:{s:4:\"code\";s:8:\"32.12.28\";s:4:\"name\";s:14:\"Kedokan Bunder\";}i:28;a:2:{s:4:\"code\";s:8:\"32.12.29\";s:4:\"name\";s:7:\"Pasekan\";}i:29;a:2:{s:4:\"code\";s:8:\"32.12.30\";s:4:\"name\";s:7:\"Tukdana\";}i:30;a:2:{s:4:\"code\";s:8:\"32.12.31\";s:4:\"name\";s:6:\"Patrol\";}}',1795942459),
+('laravel-cache-wilayah_id:v2:districts:32.74','a:5:{i:0;a:2:{s:4:\"code\";s:8:\"32.74.01\";s:4:\"name\";s:8:\"Kejaksan\";}i:1;a:2:{s:4:\"code\";s:8:\"32.74.02\";s:4:\"name\";s:12:\"Lemahwungkuk\";}i:2;a:2:{s:4:\"code\";s:8:\"32.74.03\";s:4:\"name\";s:10:\"Harjamukti\";}i:3;a:2:{s:4:\"code\";s:8:\"32.74.04\";s:4:\"name\";s:9:\"Pekalipan\";}i:4;a:2:{s:4:\"code\";s:8:\"32.74.05\";s:4:\"name\";s:7:\"Kesambi\";}}',1795942648),
+('laravel-cache-wilayah_id:v2:districts:32.76','a:11:{i:0;a:2:{s:4:\"code\";s:8:\"32.76.01\";s:4:\"name\";s:12:\"Pancoran Mas\";}i:1;a:2:{s:4:\"code\";s:8:\"32.76.02\";s:4:\"name\";s:9:\"Cimanggis\";}i:2;a:2:{s:4:\"code\";s:8:\"32.76.03\";s:4:\"name\";s:8:\"Sawangan\";}i:3;a:2:{s:4:\"code\";s:8:\"32.76.04\";s:4:\"name\";s:4:\"Limo\";}i:4;a:2:{s:4:\"code\";s:8:\"32.76.05\";s:4:\"name\";s:9:\"Sukmajaya\";}i:5;a:2:{s:4:\"code\";s:8:\"32.76.06\";s:4:\"name\";s:4:\"Beji\";}i:6;a:2:{s:4:\"code\";s:8:\"32.76.07\";s:4:\"name\";s:8:\"Cipayung\";}i:7;a:2:{s:4:\"code\";s:8:\"32.76.08\";s:4:\"name\";s:8:\"Cilodong\";}i:8;a:2:{s:4:\"code\";s:8:\"32.76.09\";s:4:\"name\";s:6:\"Cinere\";}i:9;a:2:{s:4:\"code\";s:8:\"32.76.10\";s:4:\"name\";s:5:\"Tapos\";}i:10;a:2:{s:4:\"code\";s:8:\"32.76.11\";s:4:\"name\";s:10:\"Bojongsari\";}}',1795942670),
 ('laravel-cache-wilayah_id:v2:provinces','a:38:{i:0;a:2:{s:4:\"code\";s:2:\"11\";s:4:\"name\";s:4:\"Aceh\";}i:1;a:2:{s:4:\"code\";s:2:\"12\";s:4:\"name\";s:14:\"Sumatera Utara\";}i:2;a:2:{s:4:\"code\";s:2:\"13\";s:4:\"name\";s:14:\"Sumatera Barat\";}i:3;a:2:{s:4:\"code\";s:2:\"14\";s:4:\"name\";s:4:\"Riau\";}i:4;a:2:{s:4:\"code\";s:2:\"15\";s:4:\"name\";s:5:\"Jambi\";}i:5;a:2:{s:4:\"code\";s:2:\"16\";s:4:\"name\";s:16:\"Sumatera Selatan\";}i:6;a:2:{s:4:\"code\";s:2:\"17\";s:4:\"name\";s:8:\"Bengkulu\";}i:7;a:2:{s:4:\"code\";s:2:\"18\";s:4:\"name\";s:7:\"Lampung\";}i:8;a:2:{s:4:\"code\";s:2:\"19\";s:4:\"name\";s:25:\"Kepulauan Bangka Belitung\";}i:9;a:2:{s:4:\"code\";s:2:\"21\";s:4:\"name\";s:14:\"Kepulauan Riau\";}i:10;a:2:{s:4:\"code\";s:2:\"31\";s:4:\"name\";s:11:\"DKI Jakarta\";}i:11;a:2:{s:4:\"code\";s:2:\"32\";s:4:\"name\";s:10:\"Jawa Barat\";}i:12;a:2:{s:4:\"code\";s:2:\"33\";s:4:\"name\";s:11:\"Jawa Tengah\";}i:13;a:2:{s:4:\"code\";s:2:\"34\";s:4:\"name\";s:26:\"Daerah Istimewa Yogyakarta\";}i:14;a:2:{s:4:\"code\";s:2:\"35\";s:4:\"name\";s:10:\"Jawa Timur\";}i:15;a:2:{s:4:\"code\";s:2:\"36\";s:4:\"name\";s:6:\"Banten\";}i:16;a:2:{s:4:\"code\";s:2:\"51\";s:4:\"name\";s:4:\"Bali\";}i:17;a:2:{s:4:\"code\";s:2:\"52\";s:4:\"name\";s:19:\"Nusa Tenggara Barat\";}i:18;a:2:{s:4:\"code\";s:2:\"53\";s:4:\"name\";s:19:\"Nusa Tenggara Timur\";}i:19;a:2:{s:4:\"code\";s:2:\"61\";s:4:\"name\";s:16:\"Kalimantan Barat\";}i:20;a:2:{s:4:\"code\";s:2:\"62\";s:4:\"name\";s:17:\"Kalimantan Tengah\";}i:21;a:2:{s:4:\"code\";s:2:\"63\";s:4:\"name\";s:18:\"Kalimantan Selatan\";}i:22;a:2:{s:4:\"code\";s:2:\"64\";s:4:\"name\";s:16:\"Kalimantan Timur\";}i:23;a:2:{s:4:\"code\";s:2:\"65\";s:4:\"name\";s:16:\"Kalimantan Utara\";}i:24;a:2:{s:4:\"code\";s:2:\"71\";s:4:\"name\";s:14:\"Sulawesi Utara\";}i:25;a:2:{s:4:\"code\";s:2:\"72\";s:4:\"name\";s:15:\"Sulawesi Tengah\";}i:26;a:2:{s:4:\"code\";s:2:\"73\";s:4:\"name\";s:16:\"Sulawesi Selatan\";}i:27;a:2:{s:4:\"code\";s:2:\"74\";s:4:\"name\";s:17:\"Sulawesi Tenggara\";}i:28;a:2:{s:4:\"code\";s:2:\"75\";s:4:\"name\";s:9:\"Gorontalo\";}i:29;a:2:{s:4:\"code\";s:2:\"76\";s:4:\"name\";s:14:\"Sulawesi Barat\";}i:30;a:2:{s:4:\"code\";s:2:\"81\";s:4:\"name\";s:6:\"Maluku\";}i:31;a:2:{s:4:\"code\";s:2:\"82\";s:4:\"name\";s:12:\"Maluku Utara\";}i:32;a:2:{s:4:\"code\";s:2:\"91\";s:4:\"name\";s:5:\"Papua\";}i:33;a:2:{s:4:\"code\";s:2:\"92\";s:4:\"name\";s:11:\"Papua Barat\";}i:34;a:2:{s:4:\"code\";s:2:\"93\";s:4:\"name\";s:13:\"Papua Selatan\";}i:35;a:2:{s:4:\"code\";s:2:\"94\";s:4:\"name\";s:12:\"Papua Tengah\";}i:36;a:2:{s:4:\"code\";s:2:\"95\";s:4:\"name\";s:16:\"Papua Pegunungan\";}i:37;a:2:{s:4:\"code\";s:2:\"96\";s:4:\"name\";s:16:\"Papua Barat Daya\";}}',1795942458),
 ('laravel-cache-wilayah_id:v2:regencies:32','a:27:{i:0;a:2:{s:4:\"code\";s:5:\"32.01\";s:4:\"name\";s:15:\"Kabupaten Bogor\";}i:1;a:2:{s:4:\"code\";s:5:\"32.02\";s:4:\"name\";s:18:\"Kabupaten Sukabumi\";}i:2;a:2:{s:4:\"code\";s:5:\"32.03\";s:4:\"name\";s:17:\"Kabupaten Cianjur\";}i:3;a:2:{s:4:\"code\";s:5:\"32.04\";s:4:\"name\";s:17:\"Kabupaten Bandung\";}i:4;a:2:{s:4:\"code\";s:5:\"32.05\";s:4:\"name\";s:15:\"Kabupaten Garut\";}i:5;a:2:{s:4:\"code\";s:5:\"32.06\";s:4:\"name\";s:21:\"Kabupaten Tasikmalaya\";}i:6;a:2:{s:4:\"code\";s:5:\"32.07\";s:4:\"name\";s:16:\"Kabupaten Ciamis\";}i:7;a:2:{s:4:\"code\";s:5:\"32.08\";s:4:\"name\";s:18:\"Kabupaten Kuningan\";}i:8;a:2:{s:4:\"code\";s:5:\"32.09\";s:4:\"name\";s:17:\"Kabupaten Cirebon\";}i:9;a:2:{s:4:\"code\";s:5:\"32.10\";s:4:\"name\";s:20:\"Kabupaten Majalengka\";}i:10;a:2:{s:4:\"code\";s:5:\"32.11\";s:4:\"name\";s:18:\"Kabupaten Sumedang\";}i:11;a:2:{s:4:\"code\";s:5:\"32.12\";s:4:\"name\";s:19:\"Kabupaten Indramayu\";}i:12;a:2:{s:4:\"code\";s:5:\"32.13\";s:4:\"name\";s:16:\"Kabupaten Subang\";}i:13;a:2:{s:4:\"code\";s:5:\"32.14\";s:4:\"name\";s:20:\"Kabupaten Purwakarta\";}i:14;a:2:{s:4:\"code\";s:5:\"32.15\";s:4:\"name\";s:18:\"Kabupaten Karawang\";}i:15;a:2:{s:4:\"code\";s:5:\"32.16\";s:4:\"name\";s:16:\"Kabupaten Bekasi\";}i:16;a:2:{s:4:\"code\";s:5:\"32.17\";s:4:\"name\";s:23:\"Kabupaten Bandung Barat\";}i:17;a:2:{s:4:\"code\";s:5:\"32.18\";s:4:\"name\";s:21:\"Kabupaten Pangandaran\";}i:18;a:2:{s:4:\"code\";s:5:\"32.71\";s:4:\"name\";s:10:\"Kota Bogor\";}i:19;a:2:{s:4:\"code\";s:5:\"32.72\";s:4:\"name\";s:13:\"Kota Sukabumi\";}i:20;a:2:{s:4:\"code\";s:5:\"32.73\";s:4:\"name\";s:12:\"Kota Bandung\";}i:21;a:2:{s:4:\"code\";s:5:\"32.74\";s:4:\"name\";s:12:\"Kota Cirebon\";}i:22;a:2:{s:4:\"code\";s:5:\"32.75\";s:4:\"name\";s:11:\"Kota Bekasi\";}i:23;a:2:{s:4:\"code\";s:5:\"32.76\";s:4:\"name\";s:10:\"Kota Depok\";}i:24;a:2:{s:4:\"code\";s:5:\"32.77\";s:4:\"name\";s:11:\"Kota Cimahi\";}i:25;a:2:{s:4:\"code\";s:5:\"32.78\";s:4:\"name\";s:16:\"Kota Tasikmalaya\";}i:26;a:2:{s:4:\"code\";s:5:\"32.79\";s:4:\"name\";s:11:\"Kota Banjar\";}}',1795942458),
-('laravel-cache-wilayah_id:v2:villages:32.12.15','a:18:{i:0;a:2:{s:4:\"code\";s:13:\"32.12.15.1001\";s:4:\"name\";s:10:\"Bojongsari\";}i:1;a:2:{s:4:\"code\";s:13:\"32.12.15.1002\";s:4:\"name\";s:9:\"Kepandean\";}i:2;a:2:{s:4:\"code\";s:13:\"32.12.15.1003\";s:4:\"name\";s:12:\"Karangmalang\";}i:3;a:2:{s:4:\"code\";s:13:\"32.12.15.1004\";s:4:\"name\";s:11:\"Karanganyar\";}i:4;a:2:{s:4:\"code\";s:13:\"32.12.15.1005\";s:4:\"name\";s:10:\"Lemahmekar\";}i:5;a:2:{s:4:\"code\";s:13:\"32.12.15.1006\";s:4:\"name\";s:10:\"Lemahabang\";}i:6;a:2:{s:4:\"code\";s:13:\"32.12.15.1007\";s:4:\"name\";s:9:\"Margadadi\";}i:7;a:2:{s:4:\"code\";s:13:\"32.12.15.1008\";s:4:\"name\";s:6:\"Paoman\";}i:8;a:2:{s:4:\"code\";s:13:\"32.12.15.2009\";s:4:\"name\";s:10:\"Telukagung\";}i:9;a:2:{s:4:\"code\";s:13:\"32.12.15.2010\";s:4:\"name\";s:7:\"Plumbon\";}i:10;a:2:{s:4:\"code\";s:13:\"32.12.15.2011\";s:4:\"name\";s:5:\"Dukuh\";}i:11;a:2:{s:4:\"code\";s:13:\"32.12.15.2012\";s:4:\"name\";s:16:\"Pekandangan Jaya\";}i:12;a:2:{s:4:\"code\";s:13:\"32.12.15.2013\";s:4:\"name\";s:9:\"Singaraja\";}i:13;a:2:{s:4:\"code\";s:13:\"32.12.15.2014\";s:4:\"name\";s:9:\"Singajaya\";}i:14;a:2:{s:4:\"code\";s:13:\"32.12.15.2015\";s:4:\"name\";s:11:\"Pekandangan\";}i:15;a:2:{s:4:\"code\";s:13:\"32.12.15.2016\";s:4:\"name\";s:10:\"Karangsong\";}i:16;a:2:{s:4:\"code\";s:13:\"32.12.15.2017\";s:4:\"name\";s:10:\"Pabeanudik\";}i:17;a:2:{s:4:\"code\";s:13:\"32.12.15.2020\";s:4:\"name\";s:6:\"Tambak\";}}',1795942460);
+('laravel-cache-wilayah_id:v2:regencies:94','a:8:{i:0;a:2:{s:4:\"code\";s:5:\"94.01\";s:4:\"name\";s:16:\"Kabupaten Nabire\";}i:1;a:2:{s:4:\"code\";s:5:\"94.02\";s:4:\"name\";s:21:\"Kabupaten Puncak Jaya\";}i:2;a:2:{s:4:\"code\";s:5:\"94.03\";s:4:\"name\";s:16:\"Kabupaten Paniai\";}i:3;a:2:{s:4:\"code\";s:5:\"94.04\";s:4:\"name\";s:16:\"Kabupaten Mimika\";}i:4;a:2:{s:4:\"code\";s:5:\"94.05\";s:4:\"name\";s:16:\"Kabupaten Puncak\";}i:5;a:2:{s:4:\"code\";s:5:\"94.06\";s:4:\"name\";s:17:\"Kabupaten Dogiyai\";}i:6;a:2:{s:4:\"code\";s:5:\"94.07\";s:4:\"name\";s:20:\"Kabupaten Intan Jaya\";}i:7;a:2:{s:4:\"code\";s:5:\"94.08\";s:4:\"name\";s:16:\"Kabupaten Deiyai\";}}',1795942650),
+('laravel-cache-wilayah_id:v2:regencies:95','a:8:{i:0;a:2:{s:4:\"code\";s:5:\"95.01\";s:4:\"name\";s:20:\"Kabupaten Jayawijaya\";}i:1;a:2:{s:4:\"code\";s:5:\"95.02\";s:4:\"name\";s:28:\"Kabupaten Pegunungan Bintang\";}i:2;a:2:{s:4:\"code\";s:5:\"95.03\";s:4:\"name\";s:18:\"Kabupaten Yahukimo\";}i:3;a:2:{s:4:\"code\";s:5:\"95.04\";s:4:\"name\";s:18:\"Kabupaten Tolikara\";}i:4;a:2:{s:4:\"code\";s:5:\"95.05\";s:4:\"name\";s:26:\"Kabupaten Mamberamo Tengah\";}i:5;a:2:{s:4:\"code\";s:5:\"95.06\";s:4:\"name\";s:16:\"Kabupaten Yalimo\";}i:6;a:2:{s:4:\"code\";s:5:\"95.07\";s:4:\"name\";s:20:\"Kabupaten Lanny Jaya\";}i:7;a:2:{s:4:\"code\";s:5:\"95.08\";s:4:\"name\";s:15:\"Kabupaten Nduga\";}}',1795942652),
+('laravel-cache-wilayah_id:v2:villages:32.12.15','a:18:{i:0;a:2:{s:4:\"code\";s:13:\"32.12.15.1001\";s:4:\"name\";s:10:\"Bojongsari\";}i:1;a:2:{s:4:\"code\";s:13:\"32.12.15.1002\";s:4:\"name\";s:9:\"Kepandean\";}i:2;a:2:{s:4:\"code\";s:13:\"32.12.15.1003\";s:4:\"name\";s:12:\"Karangmalang\";}i:3;a:2:{s:4:\"code\";s:13:\"32.12.15.1004\";s:4:\"name\";s:11:\"Karanganyar\";}i:4;a:2:{s:4:\"code\";s:13:\"32.12.15.1005\";s:4:\"name\";s:10:\"Lemahmekar\";}i:5;a:2:{s:4:\"code\";s:13:\"32.12.15.1006\";s:4:\"name\";s:10:\"Lemahabang\";}i:6;a:2:{s:4:\"code\";s:13:\"32.12.15.1007\";s:4:\"name\";s:9:\"Margadadi\";}i:7;a:2:{s:4:\"code\";s:13:\"32.12.15.1008\";s:4:\"name\";s:6:\"Paoman\";}i:8;a:2:{s:4:\"code\";s:13:\"32.12.15.2009\";s:4:\"name\";s:10:\"Telukagung\";}i:9;a:2:{s:4:\"code\";s:13:\"32.12.15.2010\";s:4:\"name\";s:7:\"Plumbon\";}i:10;a:2:{s:4:\"code\";s:13:\"32.12.15.2011\";s:4:\"name\";s:5:\"Dukuh\";}i:11;a:2:{s:4:\"code\";s:13:\"32.12.15.2012\";s:4:\"name\";s:16:\"Pekandangan Jaya\";}i:12;a:2:{s:4:\"code\";s:13:\"32.12.15.2013\";s:4:\"name\";s:9:\"Singaraja\";}i:13;a:2:{s:4:\"code\";s:13:\"32.12.15.2014\";s:4:\"name\";s:9:\"Singajaya\";}i:14;a:2:{s:4:\"code\";s:13:\"32.12.15.2015\";s:4:\"name\";s:11:\"Pekandangan\";}i:15;a:2:{s:4:\"code\";s:13:\"32.12.15.2016\";s:4:\"name\";s:10:\"Karangsong\";}i:16;a:2:{s:4:\"code\";s:13:\"32.12.15.2017\";s:4:\"name\";s:10:\"Pabeanudik\";}i:17;a:2:{s:4:\"code\";s:13:\"32.12.15.2020\";s:4:\"name\";s:6:\"Tambak\";}}',1795942460),
+('laravel-cache-wilayah_id:v2:villages:32.76.03','a:7:{i:0;a:2:{s:4:\"code\";s:13:\"32.76.03.1001\";s:4:\"name\";s:11:\"Pasir Putih\";}i:1;a:2:{s:4:\"code\";s:13:\"32.76.03.1002\";s:4:\"name\";s:7:\"Bedahan\";}i:2;a:2:{s:4:\"code\";s:13:\"32.76.03.1003\";s:4:\"name\";s:10:\"Pengasinan\";}i:3;a:2:{s:4:\"code\";s:13:\"32.76.03.1009\";s:4:\"name\";s:8:\"Cinangka\";}i:4;a:2:{s:4:\"code\";s:13:\"32.76.03.1010\";s:4:\"name\";s:8:\"Sawangan\";}i:5;a:2:{s:4:\"code\";s:13:\"32.76.03.1011\";s:4:\"name\";s:13:\"Sawangan Baru\";}i:6;a:2:{s:4:\"code\";s:13:\"32.76.03.1012\";s:4:\"name\";s:7:\"Kedaung\";}}',1795942830);
 /*!40000 ALTER TABLE `cache` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -800,7 +805,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -830,7 +835,8 @@ INSERT INTO `migrations` VALUES
 (17,'2026_11_27_000002_sync_topsis_kriteria_five_criteria',8),
 (18,'2026_11_27_000003_align_mode1_five_and_mode2_four_topsis_criteria',9),
 (19,'2026_11_27_000004_create_pengajuan_ubah_lokasi_table',10),
-(20,'2026_11_28_000001_restore_real_wilayah_names_in_addresses',11);
+(20,'2026_11_28_000001_restore_real_wilayah_names_in_addresses',11),
+(21,'2026_11_29_000001_create_riwayat_topsis_table',12);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -966,6 +972,49 @@ COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 
 --
+-- Table structure for table `riwayat_topsis`
+--
+
+DROP TABLE IF EXISTS `riwayat_topsis`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `riwayat_topsis` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` bigint(20) unsigned DEFAULT NULL,
+  `mode` enum('pns_to_dinas','dinas_to_pns') NOT NULL,
+  `target_id` bigint(20) unsigned NOT NULL,
+  `target_label` varchar(255) NOT NULL,
+  `target_sublabel` varchar(255) DEFAULT NULL,
+  `radius_label` varchar(120) DEFAULT NULL,
+  `total_alternatif` int(10) unsigned NOT NULL DEFAULT 0,
+  `top1_label` varchar(255) DEFAULT NULL,
+  `top1_vi` decimal(10,6) DEFAULT NULL,
+  `kriteria_snapshot` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`kriteria_snapshot`)),
+  `hasil_ranking` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`hasil_ranking`)),
+  `catatan` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `riwayat_topsis_user_id_foreign` (`user_id`),
+  KEY `riwayat_topsis_mode_index` (`mode`),
+  KEY `riwayat_topsis_target_id_index` (`target_id`),
+  CONSTRAINT `riwayat_topsis_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `riwayat_topsis`
+--
+
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
+LOCK TABLES `riwayat_topsis` WRITE;
+/*!40000 ALTER TABLE `riwayat_topsis` DISABLE KEYS */;
+/*!40000 ALTER TABLE `riwayat_topsis` ENABLE KEYS */;
+UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
+
+--
 -- Table structure for table `sessions`
 --
 
@@ -993,6 +1042,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `sessions` WRITE;
 /*!40000 ALTER TABLE `sessions` DISABLE KEYS */;
 INSERT INTO `sessions` VALUES
+('3K79VZ3NZCnY4GDSiTxsG4SPau3210lMLKdcWd5Q',NULL,'127.0.0.1','Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0','eyJfdG9rZW4iOiIwTmtjbk5HV0ZDRnVjd0xhWWxOcW9FRlZlRkw3WjVKdFY2R0dJa2s5IiwidXJsIjp7ImludGVuZGVkIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FzblwvMTMzXC9lZGl0In0sIl9wcmV2aW91cyI6eyJ1cmwiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvbG9naW4iLCJyb3V0ZSI6ImxvZ2luIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=',1795856250),
+('ag7acwaLxtXD1fzDCpvOtSseAmiYFAARcEeYwZK8',6,'127.0.0.1','Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15','eyJfdG9rZW4iOiJoNXNPUlBqZUFMTUx2VHU1SXh5YmVkUWpBZTZlaWh4SDY1dlh0bmR4IiwidXJsIjpbXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC90b3BzaXM/YXNuX2lkPTUmbW9kZT1wbnNfdG9fZGluYXMmcmFkaXVzPTEwIiwicm91dGUiOiJ0b3BzaXMuaW5kZXgifSwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6NiwicGFzc3dvcmRfaGFzaF93ZWIiOiIxYmQ0MzkyOGFkZmVlMGU3NzM1NmI2ODMzZTE5ZTJjZWY3ZWI5MDJkZmIxNGUzNGY4Mjk5OTBkOGRmOGQwYmRiIn0=',1795861340),
 ('CIQnr7cKKpBL5CRNNGj3jiYxAE2TIflPCGB24lak',511,'192.168.1.196','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','eyJfdG9rZW4iOiJQc3BtbEJxMktMaWloejNTeXg3dndySlI0WURaVnhJSXFIYmE3YVpYIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTkyLjE2OC4xLjE5ODo4MDAwXC9hc24iLCJyb3V0ZSI6ImFzbi5pbmRleCJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6NTExLCJwYXNzd29yZF9oYXNoX3dlYiI6ImYwZTJhZWNhZGJmMjY5Y2UyOGYwMDI1ZDhkYzMwYTY2ZTk2NDhlMTE1NWQxMGFmZWU3ZmMyZWNiMDMxNzNkMzgifQ==',1795770968),
 ('YLwwaYLxPUa2CEFmBFNnbnXA7yB3Iw8t1zvnKcr6',6,'192.168.1.198','Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15','eyJfdG9rZW4iOiJMOVYyOXd0enZ1bDY4cU10Z05ReGZXQmtKNFdNYm44ZkE4d3BiU01IIiwidXJsIjpbXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzE5Mi4xNjguMS4xOTg6ODAwMFwvZGFzaGJvYXJkIiwicm91dGUiOiJkYXNoYm9hcmQifSwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6NiwicGFzc3dvcmRfaGFzaF93ZWIiOiI1NGQ3MjAyY2NlMGNlZGZhYzAyNGY3ODU3NDg3YWRmYmUxZDJkMTAzNzJmNDA0Yjc1NTgzZDZkYWE5OTFkNDVhIn0=',1795768415);
 /*!40000 ALTER TABLE `sessions` ENABLE KEYS */;
@@ -1208,4 +1259,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-11-28 15:54:20
+-- Dump completed on 2026-11-29  7:20:07

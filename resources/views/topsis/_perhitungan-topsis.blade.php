@@ -10,15 +10,23 @@
     $bobotSummary = $kriteriaModels->map(fn($k) => $k->nama_kriteria . ' ' . round($k->bobot * 100) . '%')->implode(' · ');
 @endphp
 
-<!-- Rincian Tahap TOPSIS (6 Tab Horizontal) -->
+<!-- Rincian Tahap TOPSIS (6 Tab Horizontal - Dapat di-Hide/Show) -->
 <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base font-extrabold text-slate-900">Rincian tahap TOPSIS</h3>
-        <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
-            {{ count($alternativesList) }} Alternatif &bull; {{ $kriteriaModels->count() }} Kriteria
-        </span>
+        <div class="flex items-center gap-2.5">
+            <h3 class="text-base font-extrabold text-slate-900">Rincian tahap TOPSIS</h3>
+            <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+                {{ count($alternativesList) }} Alternatif &bull; {{ $kriteriaModels->count() }} Kriteria
+            </span>
+        </div>
+        <button type="button" id="btnToggleRincianTopsis" onclick="toggleRincianTopsis()"
+            class="px-3.5 py-1.5 bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+            <i data-lucide="chevron-down" id="iconToggleRincianTopsis" class="w-3.5 h-3.5 transition-transform"></i>
+            <span id="labelToggleRincianTopsis">Tampilkan Rincian TOPSIS</span>
+        </button>
     </div>
 
+    <div id="rincianTopsisBody" class="hidden space-y-4">
     <!-- 6 Tab Navigasi Horizontal -->
     <div class="flex items-center gap-1 overflow-x-auto border-b border-slate-200 pb-0" role="tablist">
         @php
@@ -254,10 +262,21 @@
             </table>
         </div>
     </div>
+    </div>
 </div>
 
 @push('scripts')
 <script>
+    window.toggleRincianTopsis = function () {
+        const body = document.getElementById('rincianTopsisBody');
+        const label = document.getElementById('labelToggleRincianTopsis');
+        const icon = document.getElementById('iconToggleRincianTopsis');
+        if (!body) return;
+        const isHidden = body.classList.toggle('hidden');
+        if (label) label.textContent = isHidden ? 'Tampilkan Rincian TOPSIS' : 'Sembunyikan Rincian TOPSIS';
+        if (icon) icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    };
+
     window.switchTopsisTab = function (key) {
         document.querySelectorAll('.topsis-tab-pane').forEach(el => el.classList.add('hidden'));
         document.querySelectorAll('.topsis-tab-btn').forEach(btn => {

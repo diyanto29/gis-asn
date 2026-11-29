@@ -18,7 +18,7 @@
         </a>
     </div>
 
-    <!-- Mode Switcher Tabs (1 Halaman SPK untuk Mode 1 & Mode 2) -->
+    <!-- Mode Switcher Tabs (1 Halaman SPK untuk Mode 1, Mode 2, & Riwayat Laporan) -->
     <div class="flex flex-wrap items-center gap-3 border-b border-slate-200 pb-3">
         <a href="{{ route('topsis.index', ['mode' => 'pns_to_dinas']) }}"
            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'pns_to_dinas' ? 'bg-blue-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
@@ -29,6 +29,14 @@
            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'dinas_to_pns' ? 'bg-indigo-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
             <i data-lucide="building-2" class="w-4 h-4"></i>
             <span>Mode 2: Dinas ➔ PNS (4 Kriteria)</span>
+        </a>
+        <a href="{{ route('topsis.index', ['mode' => 'riwayat']) }}"
+           class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'riwayat' ? 'bg-emerald-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Riwayat &amp; Laporan (PDF / Excel)</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono {{ $activeMode === 'riwayat' ? 'bg-emerald-800 text-white' : 'bg-slate-100 text-slate-700' }}">
+                {{ $riwayatTopsisCount ?? 0 }}
+            </span>
         </a>
     </div>
 
@@ -187,6 +195,30 @@
         </div>
 
         @if ($selectedAsn && count($ranked) > 0)
+        <!-- Action Bar Simpan Riwayat Laporan & Hide/Show Hasil -->
+        <div class="bg-white rounded-xl border border-slate-200 px-5 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-600 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>Hasil TOPSIS siap: <strong>{{ count($ranked) }} unit</strong> teranalisis.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="toggleHasilSpk('hasilMode1Wrap', this)"
+                    class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                    <i data-lucide="eye-off" class="w-3.5 h-3.5"></i> <span>Sembunyikan Peta &amp; Ranking</span>
+                </button>
+                <form method="POST" action="{{ route('topsis.simpan-riwayat') }}" class="inline">
+                    @csrf
+                    <input type="hidden" name="mode" value="pns_to_dinas">
+                    <input type="hidden" name="asn_id" value="{{ $selectedAsn->id }}">
+                    <input type="hidden" name="radius" value="{{ $radiusParam ?? ($defaultRadiusKm ?? 10) }}">
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-xs inline-flex items-center gap-1.5">
+                        <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan ke Laporan (PDF / Excel)
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="hasilMode1Wrap" class="space-y-6">
         <!-- Peta Spasial Rekomendasi PNS -> Dinas -->
         <div id="mapSection" class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
             <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
@@ -311,8 +343,110 @@
 
         <!-- Tombol & Panel Rincian Perhitungan TOPSIS -->
         @include('topsis._perhitungan-topsis')
+        </div>
 
         @endif
+
+    {{-- ===================================================================== --}}
+    {{-- TAB 3: RIWAYAT & LAPORAN TOPSIS (PDF / EXCEL)                         --}}
+    {{-- ===================================================================== --}}
+    @elseif ($activeMode === 'riwayat')
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-700"></i>
+                        Arsip Riwayat Perhitungan TOPSIS &amp; Laporan (PDF / Excel)
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Seluruh hasil eksekusi TOPSIS yang disimpan ke database dapat dicetak menjadi laporan resmi PDF atau diunduh ke Microsoft Excel.
+                    </p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                    {{ count($riwayatTopsisList ?? []) }} Laporan Tersimpan
+                </span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-600 datatable-custom">
+                    <thead class="bg-slate-50 text-slate-700 uppercase font-semibold border-b border-slate-200 text-[11px]">
+                        <tr>
+                            <th class="px-4 py-3.5">Tanggal</th>
+                            <th class="px-4 py-3.5">Mode SPK</th>
+                            <th class="px-4 py-3.5">Target (PNS / Dinas)</th>
+                            <th class="px-4 py-3.5 text-center">Alternatif</th>
+                            <th class="px-4 py-3.5">Peringkat #1 (Terbaik)</th>
+                            <th class="px-4 py-3.5 text-center">Operator</th>
+                            <th class="px-4 py-3.5 text-center no-sort">Export &amp; Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse ($riwayatTopsisList ?? [] as $rw)
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="px-4 py-3.5 whitespace-nowrap font-mono text-[11px] text-slate-700">
+                                    <div>{{ $rw->created_at->format('d/m/Y') }}</div>
+                                    <div class="text-slate-400">{{ $rw->created_at->format('H:i') }} WIB</div>
+                                </td>
+                                <td class="px-4 py-3.5 whitespace-nowrap">
+                                    @if ($rw->mode === 'pns_to_dinas')
+                                        <span class="px-2 py-0.5 rounded-full font-bold bg-blue-50 text-blue-700 border border-blue-200 text-[10px]">Mode 1: PNS &rarr; Dinas</span>
+                                    @else
+                                        <span class="px-2 py-0.5 rounded-full font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px]">Mode 2: Dinas &rarr; PNS</span>
+                                    @endif
+                                    @if ($rw->radius_label)
+                                        <div class="text-[10px] text-slate-400 mt-0.5">{{ $rw->radius_label }}</div>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3.5">
+                                    <div class="font-bold text-slate-900">{{ $rw->target_label }}</div>
+                                    @if ($rw->target_sublabel)
+                                        <div class="text-[11px] text-slate-500">{{ $rw->target_sublabel }}</div>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3.5 text-center font-mono font-bold text-slate-700">
+                                    {{ $rw->total_alternatif }}
+                                </td>
+                                <td class="px-4 py-3.5">
+                                    <div class="font-bold text-emerald-800">{{ $rw->top1_label ?? '-' }}</div>
+                                    @if ($rw->top1_vi !== null)
+                                        <div class="text-[10px] font-mono text-blue-700">V<sub>i</sub> = {{ number_format($rw->top1_vi, 4) }}</div>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3.5 text-center text-[11px] text-slate-500">
+                                    {{ $rw->user->name ?? 'Admin' }}
+                                </td>
+                                <td class="px-4 py-3.5 text-center whitespace-nowrap">
+                                    <div class="inline-flex items-center gap-1.5">
+                                        <a href="{{ route('topsis.laporan.pdf', $rw->id) }}" target="_blank"
+                                           class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1">
+                                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF
+                                        </a>
+                                        <a href="{{ route('topsis.laporan.excel', $rw->id) }}"
+                                           class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1">
+                                            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Excel
+                                        </a>
+                                        <form method="POST" action="{{ route('topsis.laporan.destroy', $rw->id) }}" class="inline" onsubmit="return confirm('Hapus arsip laporan TOPSIS ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Hapus Riwayat">
+                                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="px-4 py-10 text-center text-slate-400">
+                                    Belum ada hasil perhitungan TOPSIS yang disimpan. Jalankan Mode 1 atau Mode 2 lalu klik <strong>Simpan ke Laporan (PDF / Excel)</strong>.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
     {{-- ===================================================================== --}}
     {{-- MODE 2: DINAS -> PNS (4 KRITERIA)                                     --}}
@@ -411,6 +545,29 @@
         </div>
 
         @if ($selectedUnit && count($ranked) > 0)
+        <!-- Action Bar Simpan Riwayat Laporan & Hide/Show Hasil Mode 2 -->
+        <div class="bg-white rounded-xl border border-slate-200 px-5 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-600 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>Hasil TOPSIS siap: <strong>{{ count($ranked) }} PNS</strong> teranalisis pada unit ini.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="toggleHasilSpk('hasilMode2Wrap', this)"
+                    class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                    <i data-lucide="eye-off" class="w-3.5 h-3.5"></i> <span>Sembunyikan Peta &amp; Ranking</span>
+                </button>
+                <form method="POST" action="{{ route('topsis.simpan-riwayat') }}" class="inline">
+                    @csrf
+                    <input type="hidden" name="mode" value="dinas_to_pns">
+                    <input type="hidden" name="unit_id" value="{{ $selectedUnit->id }}">
+                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-xs inline-flex items-center gap-1.5">
+                        <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan ke Laporan (PDF / Excel)
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div id="hasilMode2Wrap" class="space-y-6">
         <!-- Peta Spasial Rekomendasi Dinas -> PNS -->
         <div id="mapSectionDinas" class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
             <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
@@ -532,6 +689,7 @@
 
         <!-- Tombol & Panel Rincian Perhitungan TOPSIS -->
         @include('topsis._perhitungan-topsis')
+        </div>
 
         @elseif (request()->filled('unit_id'))
             <div class="p-8 text-center bg-white rounded-xl border border-slate-200 text-slate-400">
@@ -544,6 +702,22 @@
 
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    window.toggleHasilSpk = function (wrapId, btn) {
+        const el = document.getElementById(wrapId);
+        if (!el) return;
+        const isHidden = el.classList.toggle('hidden');
+        const span = btn ? btn.querySelector('span') : null;
+        if (span) span.textContent = isHidden ? 'Tampilkan Peta & Ranking' : 'Sembunyikan Peta & Ranking';
+        if (!isHidden) {
+            if (typeof spkMap1 !== 'undefined' && spkMap1) setTimeout(() => spkMap1.invalidateSize(), 120);
+            if (typeof spkMap2 !== 'undefined' && spkMap2) setTimeout(() => spkMap2.invalidateSize(), 120);
+        }
+    };
+</script>
+@endpush
 
 @if ($activeMode === 'pns_to_dinas' && $selectedAsn && count($ranked) > 0)
 @push('scripts')

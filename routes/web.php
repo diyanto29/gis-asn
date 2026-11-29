@@ -171,6 +171,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/pns-to-dinas', [TopsisController::class, 'pnsToDinas'])->name('pns-to-dinas');
         Route::get('/dinas-to-pns', [TopsisController::class, 'dinasToPns'])->name('dinas-to-pns');
         Route::post('/simpan', [TopsisController::class, 'simpanRekomendasi'])->name('simpan');
+        Route::post('/simpan-riwayat', [TopsisController::class, 'simpanRiwayatTopsis'])->name('simpan-riwayat');
+        Route::get('/riwayat-laporan/{id}/pdf', [TopsisController::class, 'exportLaporanPdf'])->name('laporan.pdf');
+        Route::get('/riwayat-laporan/{id}/excel', [TopsisController::class, 'exportLaporanExcel'])->name('laporan.excel');
+        Route::delete('/riwayat-laporan/{id}', [TopsisController::class, 'destroyRiwayatTopsis'])->name('laporan.destroy');
         Route::get('/riwayat', [TopsisController::class, 'riwayat'])->name('riwayat');
         Route::post('/riwayat/{id}/approve', [TopsisController::class, 'approveUsulan'])->name('approve');
         Route::post('/riwayat/{id}/reject', [TopsisController::class, 'rejectUsulan'])->name('reject');

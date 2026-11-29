@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AsnMaster;
 use App\Models\FormasiJabatan;
 use App\Models\RekomendasiMutasi;
+use App\Models\RiwayatTopsis;
 use App\Models\TopsisKriteria;
 use App\Models\UnitKerja;
 use App\Services\HaversineService;
@@ -12,6 +13,8 @@ use App\Services\MutasiRuleService;
 use App\Services\TopsisService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class TopsisController extends Controller
@@ -23,20 +26,44 @@ class TopsisController extends Controller
     ) {}
 
     /**
-     * Halaman Utama 1-Pintu Menu SPK TOPSIS (Mode 1: PNS -> Dinas & Mode 2: Dinas -> PNS).
+     * Halaman Utama 1-Pintu Menu SPK TOPSIS:
+     * - Mode 1: PNS -> Dinas (5 Kriteria)
+     * - Mode 2: Dinas -> PNS (4 Kriteria)
+     * - Tab 3 : Riwayat & Laporan TOPSIS (PDF / Excel)
      */
     public function index(Request $request): View
     {
         $activeMode = $request->get('mode', 'pns_to_dinas');
-        if (!in_array($activeMode, ['pns_to_dinas', 'dinas_to_pns'], true)) {
+        if (!in_array($activeMode, ['pns_to_dinas', 'dinas_to_pns', 'riwayat'], true)) {
             $activeMode = 'pns_to_dinas';
+        }
+
+        $hasRiwayatTable = Schema::hasTable('riwayat_topsis');
+        $riwayatTopsisCount = $hasRiwayatTable ? RiwayatTopsis::count() : 0;
+
+        if ($activeMode === 'riwayat') {
+            $riwayatTopsisList = $hasRiwayatTable
+                ? RiwayatTopsis::with('user')->latest()->get()
+                : collect();
+
+            return view('topsis.index', [
+                'activeMode' => 'riwayat',
+                'riwayatTopsisList' => $riwayatTopsisList,
+                'riwayatTopsisCount' => $riwayatTopsisCount,
+                'selectedAsn' => null,
+                'selectedUnit' => null,
+                'ranked' => [],
+            ]);
         }
 
         $data = $activeMode === 'dinas_to_pns'
             ? $this->buildDinasToPnsData($request)
             : $this->buildPnsToDinasData($request);
 
-        return view('topsis.index', array_merge(['activeMode' => $activeMode], $data));
+        return view('topsis.index', array_merge([
+            'activeMode' => $activeMode,
+            'riwayatTopsisCount' => $riwayatTopsisCount,
+        ], $data));
     }
 
     /**
@@ -492,5 +519,167 @@ class TopsisController extends Controller
 
         return redirect()->route('topsis.riwayat')
             ->with('success', "Usulan mutasi untuk ASN {$usulan->asn->nama} telah ditolak.");
+    }
+
+    /**
+     * Menyimpan snapshot hasil perhitungan TOPSIS (Mode 1 / Mode 2) ke database
+     * untuk arsip riwayat & export laporan PDF/Excel.
+     */
+    public function simpanRiwayatTopsis(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'mode' => 'required|in:pns_to_dinas,dinas_to_pns',
+            'asn_id' => 'nullable|integer|exists:asn_master,id',
+            'unit_id' => 'nullable|integer|exists:unit_kerja,id',
+            'radius' => 'nullable|string|max:20',
+            'catatan' => 'nullable|string|max:500',
+        ]);
+
+        $mode = $validated['mode'];
+
+        if ($mode === 'pns_to_dinas') {
+            if (empty($validated['asn_id'])) {
+                return back()->with('error', 'Pilih Pegawai PNS terlebih dahulu sebelum menyimpan hasil TOPSIS.');
+            }
+            $data = $this->buildPnsToDinasData($request);
+            $ranked = $data['ranked'] ?? [];
+            if (empty($ranked)) {
+                return back()->with('error', 'Tidak ada hasil ranking TOPSIS yang dapat disimpan.');
+            }
+
+            $asn = $data['selectedAsn'];
+            $rows = [];
+            foreach ($ranked as $item) {
+                $ue = $item['unit_asal_eval'] ?? [];
+                $fe = $item['formasi_eval'] ?? [];
+                $rows[] = [
+                    'rank' => $item['rank'],
+                    'alternatif' => $item['unit']->nama_unit ?? '-',
+                    'sub_info' => $item['unit']->kategori ?? '-',
+                    'c1_jarak' => $item['jarak_baru_km'] ?? 0,
+                    'hemat_jarak' => $item['hemat_jarak_km'] ?? 0,
+                    'c2_masa_jabatan' => $item['masa_jabatan_tahun'] ?? 0,
+                    'c3_masa_kerja' => $item['masa_kerja_tahun'] ?? 0,
+                    'c4_formasi' => ($fe['status'] ?? '-') . (!empty($fe['labels']) ? ' — ' . implode('; ', $fe['labels']) : ''),
+                    'c5_unit_asal' => isset($ue['status']) ? "{$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
+                    'd_positive' => $item['d_positive'] ?? 0,
+                    'd_negative' => $item['d_negative'] ?? 0,
+                    'vi' => $item['vi'] ?? 0,
+                ];
+            }
+
+            $top1 = $rows[0] ?? null;
+            RiwayatTopsis::create([
+                'user_id' => auth()->id(),
+                'mode' => 'pns_to_dinas',
+                'target_id' => $asn->id,
+                'target_label' => $asn->nama . ' (NIP. ' . $asn->nip . ')',
+                'target_sublabel' => ($asn->jabatan ?? '-') . ' — ' . ($asn->unitSaatIni->nama_unit ?? '-'),
+                'radius_label' => $data['filterSummary']['radius_label'] ?? null,
+                'total_alternatif' => count($rows),
+                'top1_label' => $top1['alternatif'] ?? null,
+                'top1_vi' => $top1['vi'] ?? null,
+                'kriteria_snapshot' => $data['kriteriaModels']->map(fn($k) => [
+                    'kode' => $k->kode_kriteria,
+                    'nama' => $k->nama_kriteria,
+                    'atribut' => $k->atribut,
+                    'bobot' => (float)$k->bobot,
+                ])->values()->toArray(),
+                'hasil_ranking' => $rows,
+                'catatan' => $validated['catatan'] ?? null,
+            ]);
+        } else {
+            if (empty($validated['unit_id'])) {
+                return back()->with('error', 'Pilih Dinas / Unit Kerja terlebih dahulu sebelum menyimpan hasil TOPSIS.');
+            }
+            $data = $this->buildDinasToPnsData($request);
+            $ranked = $data['ranked'] ?? [];
+            if (empty($ranked)) {
+                return back()->with('error', 'Tidak ada hasil ranking TOPSIS yang dapat disimpan.');
+            }
+
+            $unit = $data['selectedUnit'];
+            $rows = [];
+            foreach ($ranked as $item) {
+                $ue = $item['unit_asal_eval'] ?? [];
+                $rows[] = [
+                    'rank' => $item['rank'],
+                    'alternatif' => ($item['asn']->nama ?? '-') . ' (NIP. ' . ($item['asn']->nip ?? '-') . ')',
+                    'sub_info' => $item['asn']->jabatan ?? '-',
+                    'c1_jarak' => $item['jarak_ke_dinas_km'] ?? 0,
+                    'c2_masa_jabatan' => $item['masa_jabatan_tahun'] ?? 0,
+                    'c3_masa_kerja' => $item['masa_kerja_tahun'] ?? 0,
+                    'c4_unit_asal' => isset($ue['status']) ? "{$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
+                    'd_positive' => $item['d_positive'] ?? 0,
+                    'd_negative' => $item['d_negative'] ?? 0,
+                    'vi' => $item['vi'] ?? 0,
+                ];
+            }
+
+            $top1 = $rows[0] ?? null;
+            RiwayatTopsis::create([
+                'user_id' => auth()->id(),
+                'mode' => 'dinas_to_pns',
+                'target_id' => $unit->id,
+                'target_label' => $unit->nama_unit,
+                'target_sublabel' => $unit->kategori ?? 'OPD',
+                'radius_label' => 'PNS Unit Terpilih (4 Kriteria)',
+                'total_alternatif' => count($rows),
+                'top1_label' => $top1['alternatif'] ?? null,
+                'top1_vi' => $top1['vi'] ?? null,
+                'kriteria_snapshot' => $data['kriteriaModels']->map(fn($k) => [
+                    'kode' => $k->kode_kriteria,
+                    'nama' => $k->nama_kriteria,
+                    'atribut' => $k->atribut,
+                    'bobot' => (float)$k->bobot,
+                ])->values()->toArray(),
+                'hasil_ranking' => $rows,
+                'catatan' => $validated['catatan'] ?? null,
+            ]);
+        }
+
+        return redirect()->route('topsis.index', ['mode' => 'riwayat'])
+            ->with('success', 'Hasil perhitungan TOPSIS berhasil disimpan ke arsip Riwayat & Laporan! Siap di-export ke PDF maupun Excel.');
+    }
+
+    /**
+     * Menampilkan tampilan cetak laporan resmi BKPSDM siap Save as PDF.
+     */
+    public function exportLaporanPdf(int $id): View
+    {
+        $record = RiwayatTopsis::with('user')->findOrFail($id);
+        return view('topsis.laporan-pdf', compact('record'));
+    }
+
+    /**
+     * Mengunduh laporan hasil TOPSIS dalam format Excel (.xls) rapi.
+     */
+    public function exportLaporanExcel(int $id): Response
+    {
+        $record = RiwayatTopsis::with('user')->findOrFail($id);
+        $isMode1 = ($record->mode === 'pns_to_dinas');
+        $slugMode = $isMode1 ? 'PNS_ke_Dinas' : 'Dinas_ke_PNS';
+        $filename = 'Laporan_TOPSIS_' . $slugMode . '_' . $record->created_at->format('Ymd_His') . '.xls';
+
+        $html = view('topsis.laporan-excel', compact('record', 'isMode1'))->render();
+
+        return response($html, 200, [
+            'Content-Type' => 'application/vnd.ms-excel; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Pragma' => 'no-cache',
+            'Expires' => '0',
+        ]);
+    }
+
+    /**
+     * Menghapus record riwayat laporan TOPSIS.
+     */
+    public function destroyRiwayatTopsis(int $id): RedirectResponse
+    {
+        $record = RiwayatTopsis::findOrFail($id);
+        $record->delete();
+
+        return redirect()->route('topsis.index', ['mode' => 'riwayat'])
+            ->with('success', 'Arsip riwayat perhitungan TOPSIS berhasil dihapus.');
     }
 }
