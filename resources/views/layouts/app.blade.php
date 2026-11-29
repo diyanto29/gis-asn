@@ -654,6 +654,10 @@
             // Inisialisasi DataTables 2 Modern Light Theme untuk tabel berkelas .datatable-custom
             if (typeof $.fn.DataTable !== 'undefined') {
                 $('.datatable-custom').each(function () {
+                    // Cegah warning DataTables tn/4 jika tbody berisi baris kosong ber-colspan
+                    if ($(this).find('tbody td[colspan]').length > 0) {
+                        return;
+                    }
                     if (!$.fn.DataTable.isDataTable(this)) {
                         const dt = $(this).DataTable({
                             language: {

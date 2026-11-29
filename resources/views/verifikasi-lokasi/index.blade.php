@@ -99,7 +99,7 @@
     <!-- Tabel Pengajuan & Riwayat -->
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs text-slate-600 datatable-custom">
+            <table class="w-full text-left text-xs text-slate-600 {{ $pengajuanList->count() > 0 ? 'datatable-custom' : '' }}">
                 <thead class="bg-slate-50 text-slate-700 uppercase font-semibold border-b border-slate-200 text-[11px]">
                     <tr>
                         <th class="px-4 py-3.5">Tanggal</th>
