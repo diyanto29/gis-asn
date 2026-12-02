@@ -97,8 +97,8 @@
                     <th class="num">C2: Masa Jabatan</th>
                     <th class="num">C3: Masa Kerja</th>
                     @if ($isMode1)
-                        <th>C4: Formasi Jabatan</th>
-                        <th>C5: Unit Saat Ini</th>
+                        <th>C4: Unit Saat Ini</th>
+                        <th>Keterangan</th>
                     @else
                         <th>C4: Unit Saat Ini</th>
                     @endif
@@ -117,8 +117,8 @@
                         <td class="num">{{ number_format((float)($row['c2_masa_jabatan'] ?? 0), 1) }} Th</td>
                         <td class="num">{{ number_format((float)($row['c3_masa_kerja'] ?? 0), 1) }} Th</td>
                         @if ($isMode1)
+                            <td>{{ $row['c5_unit_asal'] ?? $row['c4_unit_asal'] ?? '-' }}</td>
                             <td>{{ $row['c4_formasi'] ?? '-' }}</td>
-                            <td>{{ $row['c5_unit_asal'] ?? '-' }}</td>
                         @else
                             <td>{{ $row['c4_unit_asal'] ?? '-' }}</td>
                         @endif

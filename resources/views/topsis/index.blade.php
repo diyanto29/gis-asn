@@ -116,7 +116,7 @@
                     </div>
                 </div>
                 <div>
-                    <span class="text-slate-400 block font-semibold text-[10px] uppercase">Unit Kerja Saat Ini (C5 &bull; Hak Prerogatif)</span>
+                    <span class="text-slate-400 block font-semibold text-[10px] uppercase">Unit Kerja Saat Ini (C4 &bull; Hak Prerogatif)</span>
                     <span class="font-bold text-blue-900 block mt-0.5">{{ $selectedAsn->unitSaatIni->nama_unit ?? '-' }}</span>
                     @if($unitAsalEval)
                     <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -260,8 +260,8 @@
                             <th class="px-4 py-3.5 text-right">C1: Jarak</th>
                             <th class="px-4 py-3.5 text-center">C2: Masa Jabatan</th>
                             <th class="px-4 py-3.5 text-center">C3: Masa Kerja</th>
-                            <th class="px-4 py-3.5 text-center">C4: Formasi Jabatan</th>
-                            <th class="px-4 py-3.5 text-center">C5: Unit Saat Ini</th>
+                            <th class="px-4 py-3.5 text-center">C4: Unit Saat Ini</th>
+                            <th class="px-4 py-3.5 text-center">Keterangan</th>
                             <th class="px-4 py-3.5 text-center font-mono font-bold text-blue-900">Nilai V<sub>i</sub></th>
                             <th class="px-4 py-3.5 text-center no-sort">Peta</th>
                         </tr>
@@ -301,6 +301,15 @@
                                     </span>
                                 </td>
                                 <td class="px-4 py-3.5 text-center text-xs">
+                                    @php $ue = $item['unit_asal_eval'] ?? null; @endphp
+                                    @if ($ue)
+                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $ue['badge_class'] }}">{{ $ue['status'] }} ({{ $ue['persentase'] }}%)</span>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">Bez {{ $ue['bezetting'] }} / ABK {{ $ue['abk'] }} ({{ $ue['lowong'] }})</div>
+                                    @else
+                                        <span class="text-slate-400">-</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3.5 text-center text-xs">
                                     @php $fe = $item['formasi_eval'] ?? null; @endphp
                                     @if ($fe)
                                         <span class="inline-block px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $fe['badge_class'] }}">
@@ -315,15 +324,6 @@
                                         @endif
                                     @else
                                         <span class="text-slate-400">Tidak Tersedia</span>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-3.5 text-center text-xs">
-                                    @php $ue = $item['unit_asal_eval'] ?? null; @endphp
-                                    @if ($ue)
-                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $ue['badge_class'] }}">{{ $ue['status'] }} ({{ $ue['persentase'] }}%)</span>
-                                        <div class="text-[10px] text-slate-400 mt-0.5">Bez {{ $ue['bezetting'] }} / ABK {{ $ue['abk'] }} ({{ $ue['lowong'] }})</div>
-                                    @else
-                                        <span class="text-slate-400">-</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3.5 text-center font-mono font-bold text-xs text-blue-900">{{ number_format($item['vi'], 4) }}</td>
