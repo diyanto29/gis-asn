@@ -20,13 +20,26 @@ class KriteriaController extends Controller
             $currentMode = 'pns_to_dinas';
         }
 
-        $kriteria = TopsisKriteria::where('kategori_mode', $currentMode)->orderBy('kode_kriteria')->get();
+        // Sembunyikan kriteria formasi_jabatan dari halaman Master Kriteria,
+        // namun tetap dipertahankan aktif di database untuk perhitungan TOPSIS.
+        $kriteria = TopsisKriteria::where('kategori_mode', $currentMode)
+            ->where('parameter_key', '!=', 'formasi_jabatan')
+            ->orderBy('kode_kriteria')
+            ->get();
         $activeKriteria = $kriteria->where('is_active', true);
-        $totalBobot = $activeKriteria->sum('bobot');
+        $hiddenBobot = (float) TopsisKriteria::where('kategori_mode', $currentMode)
+            ->where('parameter_key', 'formasi_jabatan')
+            ->where('is_active', true)
+            ->sum('bobot');
+        $totalBobot = $activeKriteria->sum('bobot') + $hiddenBobot;
 
-        // Statistik ringkas kedua mode untuk tabs
-        $countPnsToDinas = TopsisKriteria::where('kategori_mode', 'pns_to_dinas')->count();
-        $countDinasToPns = TopsisKriteria::where('kategori_mode', 'dinas_to_pns')->count();
+        // Statistik ringkas kedua mode untuk tabs (menghitung kriteria yang tampil di UI)
+        $countPnsToDinas = TopsisKriteria::where('kategori_mode', 'pns_to_dinas')
+            ->where('parameter_key', '!=', 'formasi_jabatan')
+            ->count();
+        $countDinasToPns = TopsisKriteria::where('kategori_mode', 'dinas_to_pns')
+            ->where('parameter_key', '!=', 'formasi_jabatan')
+            ->count();
         $mutasiRules = MutasiRuleService::getRules();
 
         return view('master-kriteria.index', compact(
@@ -226,9 +239,15 @@ class KriteriaController extends Controller
         }
 
         $activeIds = TopsisKriteria::where('kategori_mode', $mode)
+            ->where('parameter_key', '!=', 'formasi_jabatan')
             ->where('is_active', true)
             ->pluck('id')
             ->toArray();
+
+        $hiddenBobot = (float) TopsisKriteria::where('kategori_mode', $mode)
+            ->where('parameter_key', 'formasi_jabatan')
+            ->where('is_active', true)
+            ->sum('bobot');
 
         // Cek apakah user input dalam skala 100 atau 1.00
         $rawSum = 0;
@@ -240,19 +259,31 @@ class KriteriaController extends Controller
         $isPercentageMode = ($rawSum > 2.0);
 
         $processed = [];
-        $total = 0;
+        $visibleTotal = 0;
         foreach ($bobotInput as $id => $val) {
             if (in_array((int)$id, $activeIds)) {
                 $num = (float)$val;
                 $processed[$id] = $isPercentageMode ? ($num / 100.0) : $num;
-                $total += $processed[$id];
+                $visibleTotal += $processed[$id];
             }
         }
 
+        $targetVisibleTotal = max(0.0, 1.0 - $hiddenBobot);
+        $totalWithHidden = $visibleTotal + $hiddenBobot;
+
+        // Jika kriteria formasi_jabatan disembunyikan dan user mengirim total kriteria tampil = 1.00 (Auto-Normalize),
+        // skalakan secara proporsional ke (1.00 - hiddenBobot) agar akumulasi total di DB tepat 1.00.
+        if ($hiddenBobot > 0 && $visibleTotal >= 0.99 && $visibleTotal <= 1.01) {
+            foreach ($processed as $id => $val) {
+                $processed[$id] = ($val / $visibleTotal) * $targetVisibleTotal;
+            }
+            $totalWithHidden = 1.0;
+        }
+
         // Validasi ketat total bobot harus tepat 1.00 (toleransi desimal 0.99 s/d 1.01)
-        if ($total < 0.99 || $total > 1.01) {
-            $persenDisplay = round($total * 100, 1);
-            return back()->with('error', "Validasi Gagal: Akumulasi total bobot kriteria aktif wajib tepat 100% (1.00). Total input saat ini: {$persenDisplay}% ({$total}). Silakan klik tombol 'Auto-Normalize 100%'.");
+        if ($totalWithHidden < 0.99 || $totalWithHidden > 1.01) {
+            $persenDisplay = round($totalWithHidden * 100, 1);
+            return back()->with('error', "Validasi Gagal: Akumulasi total bobot kriteria aktif wajib tepat 100% (1.00). Total input saat ini: {$persenDisplay}% ({$totalWithHidden}). Silakan klik tombol 'Auto-Normalize 100%'.");
         }
 
         // Simpan bobot baru

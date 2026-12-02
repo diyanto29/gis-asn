@@ -70,8 +70,8 @@ flowchart LR
         UC1["Login / Logout (RBAC)"]
         UC2["Dashboard Peta Sebaran GIS"]
         UC3["Kelola Data PNS, Unit Kerja, Master Jabatan, Formasi & User"]
-        UC4["Atur Kriteria, Bobot & Subkriteria Dinamis (C1-C4)"]
-        UC5["Jalankan SPK TOPSIS Mode 1 (PNS ke Dinas - 4 Kriteria)"]
+        UC4["Atur Kriteria, Bobot & Subkriteria Dinamis (C1-C5)"]
+        UC5["Jalankan SPK TOPSIS Mode 1 (PNS ke Dinas - 5 Kriteria)"]
         UC6["Jalankan SPK TOPSIS Mode 2 (Dinas ke PNS - 4 Kriteria)"]
         UC7["Lihat Rincian 6 Tahap TOPSIS (X, R, Y, A+/A-, D+/D-, Vi)"]
         UC8["Simpan Riwayat TOPSIS & Export Laporan (PDF / Excel)"]
@@ -292,7 +292,7 @@ erDiagram
 | 3 | `master_jabatan` | `id` | — | Referensi baku Jabatan Pelaksana & Fungsional (unik komposit `nama_jabatan` + `jenjang_jabatan`, `kelas_jabatan` 1–12, kualifikasi pendidikan). |
 | 4 | `formasi_jabatan` | `id` | `id_unit_kerja`, `id_master_jabatan` | Formasi ABK per unit kerja; `bezetting_riil`, `kuota_lowong`, dan `status` dihitung otomatis dari jumlah pemangku PNS. |
 | 5 | `asn_master` | `id` | `id_unit_saat_ini`, `id_master_jabatan`, `id_formasi_jabatan` | Data induk Pegawai PNS, TMT Jabatan/CPNS/PNS, tingkat pendidikan, titik domisili spasial, wilayah administratif (Wilayah.id), jarak & zona. |
-| 6 | `topsis_kriteria` | `id` | — | Definisi kriteria dinamis TOPSIS untuk Mode 1 (`pns_to_dinas`: C1–C4) dan Mode 2 (`dinas_to_pns`: C1–C4) beserta bobot ($\sum w_j = 1.00$) & atribut (`cost`/`benefit`). |
+| 6 | `topsis_kriteria` | `id` | — | Definisi kriteria dinamis TOPSIS untuk Mode 1 (`pns_to_dinas`: C1–C5) dan Mode 2 (`dinas_to_pns`: C1–C4) beserta bobot ($\sum w_j = 1.00$) & atribut (`cost`/`benefit`). |
 | 7 | `riwayat_topsis` | `id` | `user_id` → `users.id` | Arsip snapshot hasil perhitungan SPK TOPSIS (kriteria & hasil ranking JSON) untuk laporan PDF & Excel. |
 | 8 | `pengajuan_ubah_lokasi` | `id` | `id_asn`, `user_id`, `verified_by` | Riwayat & antrean approval perubahan pin titik domisili mandiri PNS beserta file bukti KTP privat. |
 | 9 | `rekomendasi_mutasi` | `id` | `id_asn`, `id_unit_asal`, `id_unit_tujuan` | Pencatatan usulan rekomendasi mutasi ke Sidang Baperjakat. |
@@ -440,7 +440,7 @@ flowchart TD
     A1 --> D1{"Pilih Mode SPK"}
     D1 -- Mode 1: PNS ke Dinas --> M1A["Pilih Pegawai PNS & Radius C1 (Default <= 10 km)"]
     M1A --> M1B["Sistem Ambil Union: Unit Berformasi Cocok + Unit Terdekat <= Radius"]
-    M1B --> M1C["Evaluasi 4 Kriteria: C1 Jarak, C2 Masa Jabatan, C3 Masa Kerja, C4 Unit Asal"]
+    M1B --> M1C["Evaluasi 5 Kriteria: C1 Jarak, C2 Masa Jabatan, C3 Masa Kerja, C4 Formasi, C5 Unit Asal"]
     D1 -- Mode 2: Dinas ke PNS --> M2A["Pilih Dinas / Unit Kerja A"]
     M2A --> M2B["Sistem Ambil PNS Unit A yang Memenuhi Masa Jabatan >= Batas Minimal"]
     M2B --> M2C["Evaluasi 4 Kriteria: C1 Jarak, C2 Masa Jabatan, C3 Masa Kerja, C4 Kebutuhan Unit A"]
@@ -476,7 +476,7 @@ sequenceDiagram
     Ctrl->>DB: Ambil Data Target, Alternatif & Bobot topsis_kriteria
     DB-->>Ctrl: Data Master & Bobot Aktif
     Ctrl->>Rule: cekKelayakanAsn(), evaluasiFormasiUnitTujuan(), evaluasiUnitAsal()
-    Rule-->>Ctrl: Skor C2, C3, C4 & Status Syarat Mutlak
+    Rule-->>Ctrl: Skor C2, C3, C4, C5 & Status Syarat Mutlak
     Ctrl->>Hav: calculateDistance(domisili, kantor)
     Hav-->>Ctrl: Jarak (C1)
     Ctrl->>Topsis: calculate(alternatives, criteriaWeights)

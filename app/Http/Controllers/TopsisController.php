@@ -27,7 +27,7 @@ class TopsisController extends Controller
 
     /**
      * Halaman Utama 1-Pintu Menu SPK TOPSIS:
-     * - Mode 1: PNS -> Dinas (4 Kriteria)
+     * - Mode 1: PNS -> Dinas (5 Kriteria)
      * - Mode 2: Dinas -> PNS (4 Kriteria)
      * - Tab 3 : Riwayat & Laporan TOPSIS (PDF / Excel)
      */
@@ -188,11 +188,12 @@ class TopsisController extends Controller
                     'formasi_eval' => $formasiEval,
                     'unit_asal_eval' => $unitAsalEval,
 
-                    // Matriks 4 Kriteria TOPSIS (C1 Jarak, C2 Masa Jabatan, C3 Masa Kerja, C4 Unit Asal)
+                    // Matriks 5 Kriteria TOPSIS (unit berformasi cocok + unit terdekat dalam radius)
                     'C1' => (float)$jarakBaru,                       // Cost: Jarak
                     'C2' => (float)$kelayakan['masa_jabatan_tahun'], // Benefit: Masa Jabatan
                     'C3' => (float)$kelayakan['masa_kerja_tahun'],   // Benefit: Masa Kerja
-                    'C4' => (float)$unitAsalEval['skor'],            // Benefit: Kebutuhan Pegawai Unit Saat Ini
+                    'C4' => (float)$formasiEval['skor'],             // Benefit: Formasi (2=Tersedia, 1=Penuh, 0=Tidak Tersedia)
+                    'C5' => (float)$unitAsalEval['skor'],            // Benefit: Kebutuhan Pegawai Unit Saat Ini
                 ];
 
                 $unitDetails[$unit->id] = $unit;
@@ -550,6 +551,7 @@ class TopsisController extends Controller
             $rows = [];
             foreach ($ranked as $item) {
                 $ue = $item['unit_asal_eval'] ?? [];
+                $fe = $item['formasi_eval'] ?? [];
                 $rows[] = [
                     'rank' => $item['rank'],
                     'alternatif' => $item['unit']->nama_unit ?? '-',
@@ -558,7 +560,8 @@ class TopsisController extends Controller
                     'hemat_jarak' => $item['hemat_jarak_km'] ?? 0,
                     'c2_masa_jabatan' => $item['masa_jabatan_tahun'] ?? 0,
                     'c3_masa_kerja' => $item['masa_kerja_tahun'] ?? 0,
-                    'c4_unit_asal' => isset($ue['status']) ? "{$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
+                    'c4_formasi' => ($fe['status'] ?? '-') . (!empty($fe['labels']) ? ' — ' . implode('; ', $fe['labels']) : ''),
+                    'c5_unit_asal' => isset($ue['status']) ? "{$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
                     'd_positive' => $item['d_positive'] ?? 0,
                     'd_negative' => $item['d_negative'] ?? 0,
                     'vi' => $item['vi'] ?? 0,

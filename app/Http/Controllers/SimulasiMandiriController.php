@@ -89,7 +89,7 @@ class SimulasiMandiriController extends Controller
             $filteredUnits = $unitsEvaluated;
         }
 
-        // Bentuk matriks 4 kriteria TOPSIS (C1-C4) untuk seluruh unit terpilih
+        // Bentuk matriks 5 kriteria TOPSIS (C1-C5) untuk seluruh unit terpilih
         $alternatives = [];
         foreach ($filteredUnits as $row) {
             $unit = $row['unit'];
@@ -113,11 +113,12 @@ class SimulasiMandiriController extends Controller
                 'c3_hemat' => (float)$hematJarak,
                 'formasi_tersedia' => $formasiTersedia,
 
-                // 4 Kriteria TOPSIS standar BKPSDM
+                // 5 Kriteria TOPSIS standar BKPSDM
                 'C1' => (float)$jarakBaru,
                 'C2' => (float)$kelayakan['masa_jabatan_tahun'],
                 'C3' => (float)$kelayakan['masa_kerja_tahun'],
-                'C4' => (float)$unitAsalEval['skor'],
+                'C4' => (float)$formasiEval['skor'],
+                'C5' => (float)$unitAsalEval['skor'],
             ];
         }
 
@@ -138,9 +139,10 @@ class SimulasiMandiriController extends Controller
         if (empty($criteria)) {
             $criteria = [
                 'C1' => ['bobot' => 0.35, 'atribut' => 'cost'],
-                'C2' => ['bobot' => 0.25, 'atribut' => 'benefit'],
-                'C3' => ['bobot' => 0.20, 'atribut' => 'benefit'],
-                'C4' => ['bobot' => 0.20, 'atribut' => 'benefit'],
+                'C2' => ['bobot' => 0.20, 'atribut' => 'benefit'],
+                'C3' => ['bobot' => 0.15, 'atribut' => 'benefit'],
+                'C4' => ['bobot' => 0.15, 'atribut' => 'benefit'],
+                'C5' => ['bobot' => 0.15, 'atribut' => 'benefit'],
             ];
         }
 
