@@ -46,6 +46,7 @@ class KriteriaController extends Controller
             'kriteria',
             'activeKriteria',
             'totalBobot',
+            'hiddenBobot',
             'currentMode',
             'countPnsToDinas',
             'countDinasToPns',
