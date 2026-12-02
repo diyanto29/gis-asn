@@ -81,12 +81,16 @@ class SimulasiMandiriController extends Controller
             return ['unit' => $unit, 'jarak' => $jarak, 'formasi_eval' => $formasiEval];
         })->sortBy('jarak')->values();
 
-        // UNION: Unit berformasi cocok & tersedia (berapapun jaraknya) + semua unit terdekat dalam radius C1
-        $filteredUnits = $unitsEvaluated->filter(function ($row) use ($radiusKm) {
-            return $row['formasi_eval']['status'] === 'Tersedia' || $row['jarak'] <= $radiusKm;
+        // STRICT FILTER: Hanya tampilkan unit kerja yang memiliki formasi jabatan sesuai & tersedia
+        $matchingUnits = $unitsEvaluated->filter(function ($row) {
+            return ($row['formasi_eval']['status'] ?? '') === 'Tersedia';
+        })->values();
+
+        $filteredUnits = $matchingUnits->filter(function ($row) use ($radiusKm) {
+            return $row['jarak'] <= $radiusKm;
         })->values();
         if ($filteredUnits->isEmpty()) {
-            $filteredUnits = $unitsEvaluated;
+            $filteredUnits = $matchingUnits;
         }
 
         // Bentuk matriks 5 kriteria TOPSIS (C1-C5) untuk seluruh unit terpilih

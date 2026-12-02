@@ -140,22 +140,27 @@ class TopsisController extends Controller
                 ];
             })->sortBy('jarak')->values();
 
-            // UNION: Selalu tampilkan (1) unit dengan formasi cocok & tersedia (berapapun jaraknya)
-            //        + (2) semua unit kerja terdekat dalam radius C1 (default <= 10 km) sebagai informasi tambahan.
+            // STRICT FILTER: Hanya tampilkan unit kerja yang memiliki formasi jabatan sesuai & tersedia.
+            // Jika filter radius aktif, prioritaskan yang berada dalam radius; jika tidak ada yang masuk radius,
+            // fallback tampilkan seluruh unit yang memiliki formasi sesuai (tanpa memunculkan unit yang tidak sesuai).
             $isAllRadius = ($radiusParam === 'all');
             $activeRadiusKm = $isAllRadius ? null : max(1.0, (float)$radiusParam);
             $fallbackUsed = false;
 
+            $matchingUnits = $unitsEvaluated->filter(function ($row) {
+                return ($row['formasi_eval']['status'] ?? '') === 'Tersedia';
+            })->values();
+
             if ($isAllRadius) {
-                $filteredUnits = $unitsEvaluated;
+                $filteredUnits = $matchingUnits;
             } else {
-                $filteredUnits = $unitsEvaluated->filter(function ($row) use ($activeRadiusKm) {
-                    return $row['formasi_eval']['status'] === 'Tersedia' || $row['jarak'] <= $activeRadiusKm;
+                $filteredUnits = $matchingUnits->filter(function ($row) use ($activeRadiusKm) {
+                    return $row['jarak'] <= $activeRadiusKm;
                 })->values();
 
-                // Jika tidak ada satupun unit yang cocok maupun dalam radius, fallback tampilkan semua unit terdekat
-                if ($filteredUnits->isEmpty() && $unitsEvaluated->isNotEmpty()) {
-                    $filteredUnits = $unitsEvaluated;
+                // Jika tidak ada unit berformasi cocok di dalam radius, tampilkan semua unit berformasi cocok
+                if ($filteredUnits->isEmpty() && $matchingUnits->isNotEmpty()) {
+                    $filteredUnits = $matchingUnits;
                     $fallbackUsed = true;
                 }
             }
@@ -203,7 +208,7 @@ class TopsisController extends Controller
                 'total_unit_lain' => $allCandidateUnits->count(),
                 'unit_dalam_radius' => count($alternatives),
                 'unit_cocok_formasi' => $unitTersediaCount,
-                'radius_label' => $isAllRadius ? 'Semua Unit Kerja' : "Formasi Cocok + Radius ≤ {$activeRadiusKm} km",
+                'radius_label' => $isAllRadius ? 'Formasi Sesuai (Semua Jarak)' : "Formasi Sesuai (Radius ≤ {$activeRadiusKm} km)",
                 'fallback_used' => $fallbackUsed,
                 'nearest_km' => $unitsEvaluated->first()['jarak'] ?? null,
                 'aturan_match' => $this->mutasiRule->deskripsiAturanMatch($selectedAsn),
