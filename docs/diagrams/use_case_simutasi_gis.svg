@@ -77,7 +77,7 @@
 <text x="435" y="297" text-anchor="middle" class="uc-text">Unit Kerja &amp; Formasi</text>
 <ellipse cx="435" cy="365" rx="130" ry="28" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
 <text x="435" y="362" text-anchor="middle" class="uc-text">Atur Bobot &amp; Subkriteria</text>
-<text x="435" y="377" text-anchor="middle" class="uc-text">TOPSIS (C1-C5)</text>
+<text x="435" y="377" text-anchor="middle" class="uc-text">TOPSIS (C1-C4)</text>
 <ellipse cx="435" cy="455" rx="135" ry="32" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
 <text x="435" y="452" text-anchor="middle" class="uc-text">Jalankan SPK TOPSIS</text>
 <text x="435" y="467" text-anchor="middle" class="uc-text">(Mode 1 &amp; Mode 2)</text>

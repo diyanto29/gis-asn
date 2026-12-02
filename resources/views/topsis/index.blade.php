@@ -23,7 +23,7 @@
         <a href="{{ route('topsis.index', ['mode' => 'pns_to_dinas']) }}"
            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'pns_to_dinas' ? 'bg-blue-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
             <i data-lucide="user-check" class="w-4 h-4"></i>
-            <span>Mode 1: PNS ➔ Dinas (5 Kriteria)</span>
+            <span>Mode 1: PNS ➔ Dinas (4 Kriteria)</span>
         </a>
         <a href="{{ route('topsis.index', ['mode' => 'dinas_to_pns']) }}"
            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'dinas_to_pns' ? 'bg-indigo-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
@@ -116,7 +116,7 @@
                     </div>
                 </div>
                 <div>
-                    <span class="text-slate-400 block font-semibold text-[10px] uppercase">Unit Kerja Saat Ini (C5 &bull; Hak Prerogatif)</span>
+                    <span class="text-slate-400 block font-semibold text-[10px] uppercase">Unit Kerja Saat Ini (C4 &bull; Hak Prerogatif)</span>
                     <span class="font-bold text-blue-900 block mt-0.5">{{ $selectedAsn->unitSaatIni->nama_unit ?? '-' }}</span>
                     @if($unitAsalEval)
                     <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -171,14 +171,14 @@
             @endif
         </div>
 
-        <!-- Panel 5 Kriteria Aktif Mode 1 -->
+        <!-- Panel 4 Kriteria Aktif Mode 1 -->
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
             <div class="flex items-center justify-between mb-3">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                    <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> 5 Kriteria Penilaian SPK PNS ➔ Dinas (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
+                    <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> 4 Kriteria Penilaian SPK PNS ➔ Dinas (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
                 </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 @foreach ($kriteriaModels as $k)
                     <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50">
                         <div class="flex items-center justify-between">
@@ -260,8 +260,7 @@
                             <th class="px-4 py-3.5 text-right">C1: Jarak</th>
                             <th class="px-4 py-3.5 text-center">C2: Masa Jabatan</th>
                             <th class="px-4 py-3.5 text-center">C3: Masa Kerja</th>
-                            <th class="px-4 py-3.5 text-center">C4: Formasi Jabatan</th>
-                            <th class="px-4 py-3.5 text-center">C5: Unit Saat Ini</th>
+                            <th class="px-4 py-3.5 text-center">C4: Unit Saat Ini</th>
                             <th class="px-4 py-3.5 text-center font-mono font-bold text-blue-900">Nilai V<sub>i</sub></th>
                             <th class="px-4 py-3.5 text-center no-sort">Peta</th>
                         </tr>
@@ -299,23 +298,6 @@
                                     <span class="inline-block px-1.5 py-0.2 rounded text-[9px] font-bold {{ !empty($item['masa_kerja_keluar_ok']) ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200' }}">
                                         {{ !empty($item['masa_kerja_keluar_ok']) ? 'Bisa Keluar (>'.$item['min_masa_kerja_keluar_tahun'].' Th)' : 'Dalam Daerah' }}
                                     </span>
-                                </td>
-                                <td class="px-4 py-3.5 text-center text-xs">
-                                    @php $fe = $item['formasi_eval'] ?? null; @endphp
-                                    @if ($fe)
-                                        <span class="inline-block px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $fe['badge_class'] }}">
-                                            {{ $fe['status'] }} (Skor {{ $fe['skor'] }})
-                                        </span>
-                                        @if (!empty($fe['labels']))
-                                            <div class="mt-1 flex flex-wrap justify-center gap-1">
-                                                @foreach ($fe['labels'] as $fl)
-                                                    <span class="px-1.5 py-0.5 rounded font-medium bg-blue-50 text-blue-700 border border-blue-200 text-[10px]">{{ $fl }}</span>
-                                                @endforeach
-                                            </div>
-                                        @endif
-                                    @else
-                                        <span class="text-slate-400">Tidak Tersedia</span>
-                                    @endif
                                 </td>
                                 <td class="px-4 py-3.5 text-center text-xs">
                                     @php $ue = $item['unit_asal_eval'] ?? null; @endphp

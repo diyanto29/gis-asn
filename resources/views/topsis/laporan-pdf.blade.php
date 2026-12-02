@@ -53,7 +53,7 @@
 
         <div class="meta">
             <div>
-                <strong>Mode Analisis:</strong> {{ $isMode1 ? 'Mode 1 — PNS ke Dinas (5 Kriteria)' : 'Mode 2 — Dinas ke PNS (4 Kriteria)' }}<br>
+                <strong>Mode Analisis:</strong> {{ $isMode1 ? 'Mode 1 — PNS ke Dinas (4 Kriteria)' : 'Mode 2 — Dinas ke PNS (4 Kriteria)' }}<br>
                 <strong>Target Analisis:</strong> {{ $record->target_label }}<br>
                 <strong>Keterangan Target:</strong> {{ $record->target_sublabel ?? '-' }}
             </div>
@@ -96,12 +96,7 @@
                     <th class="num">C1: Jarak (Km)</th>
                     <th class="num">C2: Masa Jabatan</th>
                     <th class="num">C3: Masa Kerja</th>
-                    @if ($isMode1)
-                        <th>C4: Formasi Jabatan</th>
-                        <th>C5: Unit Saat Ini</th>
-                    @else
-                        <th>C4: Unit Saat Ini</th>
-                    @endif
+                    <th>C4: Unit Saat Ini</th>
                     <th class="num">D<sup>+</sup></th>
                     <th class="num">D<sup>&minus;</sup></th>
                     <th class="num">Nilai V<sub>i</sub></th>
@@ -116,12 +111,7 @@
                         <td class="num">{{ number_format((float)($row['c1_jarak'] ?? 0), 2) }}</td>
                         <td class="num">{{ number_format((float)($row['c2_masa_jabatan'] ?? 0), 1) }} Th</td>
                         <td class="num">{{ number_format((float)($row['c3_masa_kerja'] ?? 0), 1) }} Th</td>
-                        @if ($isMode1)
-                            <td>{{ $row['c4_formasi'] ?? '-' }}</td>
-                            <td>{{ $row['c5_unit_asal'] ?? '-' }}</td>
-                        @else
-                            <td>{{ $row['c4_unit_asal'] ?? '-' }}</td>
-                        @endif
+                        <td>{{ $row['c4_unit_asal'] ?? $row['c5_unit_asal'] ?? '-' }}</td>
                         <td class="num">{{ number_format((float)($row['d_positive'] ?? 0), 4) }}</td>
                         <td class="num">{{ number_format((float)($row['d_negative'] ?? 0), 4) }}</td>
                         <td class="num"><strong>{{ number_format((float)($row['vi'] ?? 0), 4) }}</strong></td>
