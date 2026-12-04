@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1480" viewBox="0 0 2160 1480">
+<rect width="2160" height="1480" fill="#ffffff"/>
+<defs>
+  <marker id="arrow-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.6"/>
+  </marker>
+  <marker id="arrow-assoc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#111827" stroke-width="1.6"/>
+  </marker>
+</defs>
+<style>
+  .pkg-title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; fill: #334155; letter-spacing: 0.4px; }
+  .stereo { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: italic; fill: #475569; }
+  .cls-name { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+  .member { font-family: Consolas, 'Courier New', monospace; font-size: 11.2px; fill: #1e293b; }
+  .rel-lbl { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; font-style: italic; fill: #334155; }
+  .card { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+</style>
+<rect x="30" y="35" width="2100" height="260" rx="8" fill="#f8fafc" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="46" y="57" class="pkg-title">&lt;&lt;Package&gt;&gt; Presentation / HTTP Controllers</text>
+<rect x="30" y="375" width="2100" height="255" rx="8" fill="#f0fdf4" fill-opacity="0.45" stroke="#bbf7d0" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="46" y="397" class="pkg-title">&lt;&lt;Package&gt;&gt; Business Logic &amp; Algorithm Services</text>
+<rect x="30" y="675" width="2100" height="740" rx="8" fill="#fffbeb" fill-opacity="0.45" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="6,4"/>
+<text x="46" y="697" class="pkg-title">&lt;&lt;Package&gt;&gt; Domain Models (Eloquent ORM)</text>
+<polyline points="225.0,300 225.0,335 250.0,335 250.0,415" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="211.5" y="320" width="52" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="237.5" y="331" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="285.0,300 285.0,320 707.5,320 707.5,415" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<polyline points="590.0,246 590.0,355 380.0,355 380.0,415" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<polyline points="670.0,246 670.0,338 807.5,338 807.5,415" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="712.75" y="323" width="52" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="738.75" y="334" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="745.0,246 745.0,308 1277.5,308 1277.5,415" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<polyline points="1385.0,264 1385.0,340 1417.5,340 1417.5,415" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="1375.25" y="325" width="52" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1401.25" y="336" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="1770.0,246 1770.0,325 1517.5,325 1517.5,415" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="1617.75" y="310" width="52" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1643.75" y="321" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="1685,471.0 1625,489.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="1629.0" y="464" width="52" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1655" y="475" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="1037.5,250 1037.5,362 50,362 50,662 257.5,662 257.5,715" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="135.0" y="647" width="70" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="170" y="658" text-anchor="middle" class="rel-lbl">&lt;&lt;manage&gt;&gt;</text>
+<polyline points="135.0,300 135.0,362 72,362 72,646 542.5,646 542.5,715" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<polyline points="907.5,639 907.5,650 950.0,650 950.0,715" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="887.75" y="635" width="82" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="928.75" y="646" text-anchor="middle" class="rel-lbl">&lt;&lt;evaluate&gt;&gt;</text>
+<polyline points="1485.0,264 1485.0,355 1650,355 1650,650 1407.5,650 1407.5,715" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<polyline points="1860.0,246 1860.0,362 2075,362 2075,650 1497.5,650 1497.5,715" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="1825.0" y="635" width="70" height="15" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+<text x="1860" y="646" text-anchor="middle" class="rel-lbl">&lt;&lt;verify&gt;&gt;</text>
+<polyline points="1670,823.0 1620,841.0" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="1648" y="800" class="card">1</text>
+<text x="1626" y="800" class="card">0..*</text>
+<polyline points="1255,841.0 1205,862.0" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="1230" y="845" class="card">0..*</text>
+<text x="1212" y="845" class="card">1</text>
+<polyline points="1835.0,715 1835.0,688 632.5,688 632.5,715" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="1841.0" y="706" class="card">1</text>
+<text x="638.5" y="706" class="card">0..*</text>
+<polyline points="1785.0,971 1785.0,1065 1230,1065 1230,977.0 1205,977.0" fill="none" stroke="#111827" stroke-width="1.5"/>
+<text x="1791.0" y="1020" class="card">0..1</text>
+<text x="1212" y="971.0" class="card">0..1</text>
+<polyline points="980.0,1079 980.0,1125" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="986.0" y="1095" class="card">0..*</text>
+<text x="986.0" y="1117" class="card">1</text>
+<polyline points="560.0,1125 560.0,1085 880.0,1085 880.0,1079" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="566.0" y="1117" class="card">1</text>
+<text x="886.0" y="1095" class="card">0..*</text>
+<polyline points="740,1244.0 815,1271.0" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="748" y="1228" class="card">1</text>
+<text x="785" y="1228" class="card">0..*</text>
+<polyline points="1275,1262.0 1205,1271.0" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="1255" y="1245" class="card">1</text>
+<text x="1212" y="1245" class="card">0..*</text>
+<polyline points="1120.0,1079 1120.0,1085 1395.0,1085 1395.0,1125" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="1126.0" y="1095" class="card">0..*</text>
+<text x="1401.0" y="1117" class="card">1</text>
+<polyline points="1635,1262.0 1700,1253.0" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="1642" y="1235" class="card">1</text>
+<text x="1672" y="1235" class="card">0..*</text>
+<polyline points="1160.0,1079 1160.0,1098 1807.5,1098 1807.5,1125" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#arrow-assoc)"/>
+<text x="1166.0" y="1095" class="card">1</text>
+<text x="1813.5" y="1117" class="card">0..*</text>
+<rect x="55" y="80" width="380" height="220" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<rect x="55" y="80" width="380" height="44" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<line x1="55" y1="124" x2="435" y2="124" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="245.0" y="96" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
+<text x="245.0" y="115" text-anchor="middle" class="cls-name">TopsisController</text>
+<text x="65" y="144" class="member">- topsis : TopsisService</text>
+<text x="65" y="162" class="member">- haversine : HaversineService</text>
+<text x="65" y="180" class="member">- mutasiRule : MutasiRuleService</text>
+<line x1="55" y1="194" x2="435" y2="194" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="65" y="214" class="member">+ index(req : Request) : View</text>
+<text x="65" y="232" class="member">+ simpanRiwayatTopsis(req : Request) : Redirect</text>
+<text x="65" y="250" class="member">+ exportLaporanPdf(id : int) : View</text>
+<text x="65" y="268" class="member">+ exportLaporanExcel(id : int) : Response</text>
+<text x="65" y="286" class="member">+ destroyRiwayatTopsis(id : int) : Redirect</text>
+<rect x="470" y="80" width="360" height="166" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<rect x="470" y="80" width="360" height="44" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<line x1="470" y1="124" x2="830" y2="124" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="650.0" y="96" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
+<text x="650.0" y="115" text-anchor="middle" class="cls-name">SimulasiMandiriController</text>
+<text x="480" y="144" class="member">- topsis : TopsisService</text>
+<text x="480" y="162" class="member">- haversine : HaversineService</text>
+<text x="480" y="180" class="member">- mutasiRule : MutasiRuleService</text>
+<line x1="470" y1="194" x2="830" y2="194" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="480" y="214" class="member">+ index(req : Request) : View</text>
+<text x="480" y="232" class="member">+ ajukan(req : Request) : Redirect</text>
+<rect x="865" y="80" width="345" height="170" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<rect x="865" y="80" width="345" height="44" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<line x1="865" y1="124" x2="1210" y2="124" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="1037.5" y="96" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
+<text x="1037.5" y="115" text-anchor="middle" class="cls-name">KriteriaController</text>
+<line x1="865" y1="144" x2="1210" y2="144" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="875" y="164" class="member">+ index(req : Request) : View</text>
+<text x="875" y="182" class="member">+ store(req : Request) : Redirect</text>
+<text x="875" y="200" class="member">+ update(req : Request, id : int) : Redirect</text>
+<text x="875" y="218" class="member">+ updateBobot(req : Request) : Redirect</text>
+<text x="875" y="236" class="member">+ toggle(id : int) : Redirect</text>
+<rect x="1245" y="80" width="360" height="184" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<rect x="1245" y="80" width="360" height="44" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<line x1="1245" y1="124" x2="1605" y2="124" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="1425.0" y="96" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
+<text x="1425.0" y="115" text-anchor="middle" class="cls-name">AsnController</text>
+<text x="1255" y="144" class="member">- haversine : HaversineService</text>
+<line x1="1245" y1="158" x2="1605" y2="158" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="1255" y="178" class="member">+ index(req : Request) : View</text>
+<text x="1255" y="196" class="member">+ store(req : Request) : Redirect</text>
+<text x="1255" y="214" class="member">+ update(req : Request, id : int) : Redirect</text>
+<text x="1255" y="232" class="member">+ editLokasi(id : int) : View</text>
+<text x="1255" y="250" class="member">+ updateLokasi(req : Request, id : int) : Redirect</text>
+<rect x="1640" y="80" width="360" height="166" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<rect x="1640" y="80" width="360" height="44" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8" rx="3"/>
+<line x1="1640" y1="124" x2="2000" y2="124" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="1820.0" y="96" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
+<text x="1820.0" y="115" text-anchor="middle" class="cls-name">VerifikasiLokasiController</text>
+<text x="1650" y="144" class="member">- haversine : HaversineService</text>
+<line x1="1640" y1="158" x2="2000" y2="158" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="1650" y="178" class="member">+ index(req : Request) : View</text>
+<text x="1650" y="196" class="member">+ approve(req : Request, id : int) : Redirect</text>
+<text x="1650" y="214" class="member">+ reject(req : Request, id : int) : Redirect</text>
+<text x="1650" y="232" class="member">+ showKtp(id : int) : Response</text>
+<rect x="95" y="415" width="430" height="98" fill="#ffffff" stroke="#065f46" stroke-width="1.8" rx="3"/>
+<rect x="95" y="415" width="430" height="44" fill="#ecfdf5" stroke="#065f46" stroke-width="1.8" rx="3"/>
+<line x1="95" y1="459" x2="525" y2="459" stroke="#065f46" stroke-width="1.5"/>
+<text x="310.0" y="431" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
+<text x="310.0" y="450" text-anchor="middle" class="cls-name">TopsisService</text>
+<line x1="95" y1="479" x2="525" y2="479" stroke="#065f46" stroke-width="1.2"/>
+<text x="105" y="499" class="member">+ calculate(alternatives : array, criteria : array) : array</text>
+<rect x="585" y="415" width="525" height="224" fill="#ffffff" stroke="#065f46" stroke-width="1.8" rx="3"/>
+<rect x="585" y="415" width="525" height="44" fill="#ecfdf5" stroke="#065f46" stroke-width="1.8" rx="3"/>
+<line x1="585" y1="459" x2="1110" y2="459" stroke="#065f46" stroke-width="1.5"/>
+<text x="847.5" y="431" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
+<text x="847.5" y="450" text-anchor="middle" class="cls-name">MutasiRuleService</text>
+<line x1="585" y1="479" x2="1110" y2="479" stroke="#065f46" stroke-width="1.2"/>
+<text x="595" y="499" class="member">+ getRules() : array</text>
+<text x="595" y="517" class="member">+ saveRules(minJab : float, minKerja : int, extra : array) : array</text>
+<text x="595" y="535" class="member">+ hitungMasaJabatanTahun(asn : AsnMaster) : float</text>
+<text x="595" y="553" class="member">+ hitungMasaKerjaTahun(asn : AsnMaster) : float</text>
+<text x="595" y="571" class="member">+ evaluasiUnitAsal(unit : UnitKerja, cache : array) : array</text>
+<text x="595" y="589" class="member">+ cariFormasiCocok(asn : AsnMaster, formasis : Collection) : Collection</text>
+<text x="595" y="607" class="member">+ evaluasiFormasiUnitTujuan(asn : AsnMaster, formasis : Collection) : array</text>
+<text x="595" y="625" class="member">+ cekKelayakanAsn(asn : AsnMaster) : array</text>
+<rect x="1170" y="415" width="455" height="148" fill="#ffffff" stroke="#065f46" stroke-width="1.8" rx="3"/>
+<rect x="1170" y="415" width="455" height="44" fill="#ecfdf5" stroke="#065f46" stroke-width="1.8" rx="3"/>
+<line x1="1170" y1="459" x2="1625" y2="459" stroke="#065f46" stroke-width="1.5"/>
+<text x="1397.5" y="431" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
+<text x="1397.5" y="450" text-anchor="middle" class="cls-name">HaversineService</text>
+<text x="1180" y="479" class="member">+ EARTH_RADIUS_KM : float = 6371.0</text>
+<line x1="1170" y1="493" x2="1625" y2="493" stroke="#065f46" stroke-width="1.2"/>
+<text x="1180" y="513" class="member">+ calculateDistance(lat1, lng1, lat2, lng2) : float</text>
+<text x="1180" y="531" class="member">+ classifyZone(distanceKm : float) : string</text>
+<text x="1180" y="549" class="member">+ getZoneColor(zone : string) : string</text>
+<rect x="1685" y="415" width="360" height="112" fill="#ffffff" stroke="#065f46" stroke-width="1.8" rx="3"/>
+<rect x="1685" y="415" width="360" height="44" fill="#ecfdf5" stroke="#065f46" stroke-width="1.8" rx="3"/>
+<line x1="1685" y1="459" x2="2045" y2="459" stroke="#065f46" stroke-width="1.5"/>
+<text x="1865.0" y="431" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
+<text x="1865.0" y="450" text-anchor="middle" class="cls-name">SwapMatchService</text>
+<text x="1695" y="479" class="member">- haversine : HaversineService</text>
+<line x1="1685" y1="493" x2="2045" y2="493" stroke="#065f46" stroke-width="1.2"/>
+<text x="1695" y="513" class="member">+ findMutualSwaps() : array</text>
+<rect x="55" y="715" width="325" height="256" fill="#ffffff" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<rect x="55" y="715" width="325" height="44" fill="#fefce8" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<line x1="55" y1="759" x2="380" y2="759" stroke="#713f12" stroke-width="1.5"/>
+<text x="217.5" y="731" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="217.5" y="750" text-anchor="middle" class="cls-name">TopsisKriteria</text>
+<text x="65" y="779" class="member">+ id : bigint</text>
+<text x="65" y="797" class="member">+ kode_kriteria : string</text>
+<text x="65" y="815" class="member">+ kategori_mode : string</text>
+<text x="65" y="833" class="member">+ parameter_key : string</text>
+<text x="65" y="851" class="member">+ nama_kriteria : string</text>
+<text x="65" y="869" class="member">+ bobot : decimal</text>
+<text x="65" y="887" class="member">+ atribut : enum('cost','benefit')</text>
+<text x="65" y="905" class="member">+ is_active : boolean</text>
+<line x1="55" y1="919" x2="380" y2="919" stroke="#713f12" stroke-width="1.2"/>
+<text x="65" y="939" class="member">+ scopePnsToDinas(q)</text>
+<text x="65" y="957" class="member">+ scopeDinasToPns(q)</text>
+<rect x="420" y="715" width="345" height="238" fill="#ffffff" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<rect x="420" y="715" width="345" height="44" fill="#fefce8" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<line x1="420" y1="759" x2="765" y2="759" stroke="#713f12" stroke-width="1.5"/>
+<text x="592.5" y="731" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="592.5" y="750" text-anchor="middle" class="cls-name">RiwayatTopsis</text>
+<text x="430" y="779" class="member">+ id : bigint</text>
+<text x="430" y="797" class="member">+ user_id : bigint</text>
+<text x="430" y="815" class="member">+ mode : string</text>
+<text x="430" y="833" class="member">+ target_id : bigint</text>
+<text x="430" y="851" class="member">+ target_label : string</text>
+<text x="430" y="869" class="member">+ kriteria_snapshot : array</text>
+<text x="430" y="887" class="member">+ hasil_ranking : array</text>
+<text x="430" y="905" class="member">+ top1_vi : decimal</text>
+<line x1="420" y1="919" x2="765" y2="919" stroke="#713f12" stroke-width="1.2"/>
+<text x="430" y="939" class="member">+ user() : BelongsTo</text>
+<rect x="815" y="715" width="390" height="364" fill="#ffffff" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<rect x="815" y="715" width="390" height="44" fill="#fefce8" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<line x1="815" y1="759" x2="1205" y2="759" stroke="#713f12" stroke-width="1.5"/>
+<text x="1010.0" y="731" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="1010.0" y="750" text-anchor="middle" class="cls-name">AsnMaster</text>
+<text x="825" y="779" class="member">+ id : bigint</text>
+<text x="825" y="797" class="member">+ nip : string</text>
+<text x="825" y="815" class="member">+ nama : string</text>
+<text x="825" y="833" class="member">+ id_unit_saat_ini : bigint</text>
+<text x="825" y="851" class="member">+ id_master_jabatan : bigint</text>
+<text x="825" y="869" class="member">+ id_formasi_jabatan : bigint</text>
+<text x="825" y="887" class="member">+ jenis_jabatan : enum</text>
+<text x="825" y="905" class="member">+ tingkat_pendidikan : string</text>
+<text x="825" y="923" class="member">+ domisili_lat / domisili_lng : decimal</text>
+<text x="825" y="941" class="member">+ jarak_ke_kantor_km : decimal</text>
+<text x="825" y="959" class="member">+ zona_jarak : enum</text>
+<line x1="815" y1="973" x2="1205" y2="973" stroke="#713f12" stroke-width="1.2"/>
+<text x="825" y="993" class="member">+ unitSaatIni() : BelongsTo</text>
+<text x="825" y="1011" class="member">+ masterJabatan() : BelongsTo</text>
+<text x="825" y="1029" class="member">+ formasiJabatan() : BelongsTo</text>
+<text x="825" y="1047" class="member">+ pengajuanLokasi() : HasMany</text>
+<text x="825" y="1065" class="member">+ rekomendasi() : HasMany</text>
+<rect x="1255" y="715" width="365" height="292" fill="#ffffff" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<rect x="1255" y="715" width="365" height="44" fill="#fefce8" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<line x1="1255" y1="759" x2="1620" y2="759" stroke="#713f12" stroke-width="1.5"/>
+<text x="1437.5" y="731" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="1437.5" y="750" text-anchor="middle" class="cls-name">PengajuanUbahLokasi</text>
+<text x="1265" y="779" class="member">+ id : bigint</text>
+<text x="1265" y="797" class="member">+ id_asn : bigint</text>
+<text x="1265" y="815" class="member">+ user_id : bigint</text>
+<text x="1265" y="833" class="member">+ lat_lama / lng_lama : decimal</text>
+<text x="1265" y="851" class="member">+ lat_baru / lng_baru : decimal</text>
+<text x="1265" y="869" class="member">+ jarak_baru_km : decimal</text>
+<text x="1265" y="887" class="member">+ ktp_path : string</text>
+<text x="1265" y="905" class="member">+ status : enum</text>
+<text x="1265" y="923" class="member">+ verified_by : bigint</text>
+<line x1="1255" y1="937" x2="1620" y2="937" stroke="#713f12" stroke-width="1.2"/>
+<text x="1265" y="957" class="member">+ asn() : BelongsTo</text>
+<text x="1265" y="975" class="member">+ pengaju() : BelongsTo</text>
+<text x="1265" y="993" class="member">+ verifikator() : BelongsTo</text>
+<rect x="1670" y="715" width="330" height="256" fill="#ffffff" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<rect x="1670" y="715" width="330" height="44" fill="#fefce8" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<line x1="1670" y1="759" x2="2000" y2="759" stroke="#713f12" stroke-width="1.5"/>
+<text x="1835.0" y="731" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="1835.0" y="750" text-anchor="middle" class="cls-name">User</text>
+<text x="1680" y="779" class="member">+ id : bigint</text>
+<text x="1680" y="797" class="member">+ name : string</text>
+<text x="1680" y="815" class="member">+ nip : string</text>
+<text x="1680" y="833" class="member">+ email : string</text>
+<text x="1680" y="851" class="member">+ password : string</text>
+<text x="1680" y="869" class="member">+ role : enum('admin','asn')</text>
+<text x="1680" y="887" class="member">+ asn_id : bigint</text>
+<line x1="1670" y1="901" x2="2000" y2="901" stroke="#713f12" stroke-width="1.2"/>
+<text x="1680" y="921" class="member">+ asn() : BelongsTo</text>
+<text x="1680" y="939" class="member">+ isAdmin() : bool</text>
+<text x="1680" y="957" class="member">+ isAsn() : bool</text>
+<rect x="380" y="1125" width="360" height="238" fill="#ffffff" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<rect x="380" y="1125" width="360" height="44" fill="#fefce8" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<line x1="380" y1="1169" x2="740" y2="1169" stroke="#713f12" stroke-width="1.5"/>
+<text x="560.0" y="1141" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="560.0" y="1160" text-anchor="middle" class="cls-name">MasterJabatan</text>
+<text x="390" y="1189" class="member">+ id : bigint</text>
+<text x="390" y="1207" class="member">+ kode_jabatan : string</text>
+<text x="390" y="1225" class="member">+ siasn_id : string</text>
+<text x="390" y="1243" class="member">+ nama_jabatan : string</text>
+<text x="390" y="1261" class="member">+ jenis_jabatan : enum</text>
+<text x="390" y="1279" class="member">+ jenjang_jabatan : string</text>
+<text x="390" y="1297" class="member">+ kualifikasi_pendidikan : text</text>
+<line x1="380" y1="1311" x2="740" y2="1311" stroke="#713f12" stroke-width="1.2"/>
+<text x="390" y="1331" class="member">+ asns() : HasMany</text>
+<text x="390" y="1349" class="member">+ formasis() : HasMany</text>
+<rect x="815" y="1125" width="390" height="292" fill="#ffffff" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<rect x="815" y="1125" width="390" height="44" fill="#fefce8" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<line x1="815" y1="1169" x2="1205" y2="1169" stroke="#713f12" stroke-width="1.5"/>
+<text x="1010.0" y="1141" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="1010.0" y="1160" text-anchor="middle" class="cls-name">FormasiJabatan</text>
+<text x="825" y="1189" class="member">+ id : bigint</text>
+<text x="825" y="1207" class="member">+ id_unit_kerja : bigint</text>
+<text x="825" y="1225" class="member">+ id_master_jabatan : bigint</text>
+<text x="825" y="1243" class="member">+ tahun_anggaran : int</text>
+<text x="825" y="1261" class="member">+ kebutuhan_abk : int</text>
+<text x="825" y="1279" class="member">+ bezetting_riil : int</text>
+<text x="825" y="1297" class="member">+ kuota_lowong : int</text>
+<text x="825" y="1315" class="member">+ status : enum</text>
+<line x1="815" y1="1329" x2="1205" y2="1329" stroke="#713f12" stroke-width="1.2"/>
+<text x="825" y="1349" class="member">+ unitKerja() : BelongsTo</text>
+<text x="825" y="1367" class="member">+ masterJabatan() : BelongsTo</text>
+<text x="825" y="1385" class="member">+ asns() : HasMany</text>
+<text x="825" y="1403" class="member">+ recalculateBezetting() : void</text>
+<rect x="1275" y="1125" width="360" height="274" fill="#ffffff" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<rect x="1275" y="1125" width="360" height="44" fill="#fefce8" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<line x1="1275" y1="1169" x2="1635" y2="1169" stroke="#713f12" stroke-width="1.5"/>
+<text x="1455.0" y="1141" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="1455.0" y="1160" text-anchor="middle" class="cls-name">UnitKerja</text>
+<text x="1285" y="1189" class="member">+ id : bigint</text>
+<text x="1285" y="1207" class="member">+ kode_unit : string</text>
+<text x="1285" y="1225" class="member">+ nama_unit : string</text>
+<text x="1285" y="1243" class="member">+ kategori : string</text>
+<text x="1285" y="1261" class="member">+ kantor_lat / kantor_lng : decimal</text>
+<text x="1285" y="1279" class="member">+ kuota_formasi_kosong : int</text>
+<text x="1285" y="1297" class="member">+ bezetting_saat_ini : int</text>
+<text x="1285" y="1315" class="member">+ kebutuhan_abk : int</text>
+<line x1="1275" y1="1329" x2="1635" y2="1329" stroke="#713f12" stroke-width="1.2"/>
+<text x="1285" y="1349" class="member">+ pegawai() : HasMany</text>
+<text x="1285" y="1367" class="member">+ formasiJabatan() : HasMany</text>
+<text x="1285" y="1385" class="member">+ syncKuotaFormasi(tahun : int) : void</text>
+<rect x="1700" y="1125" width="335" height="256" fill="#ffffff" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<rect x="1700" y="1125" width="335" height="44" fill="#fefce8" stroke="#713f12" stroke-width="1.8" rx="3"/>
+<line x1="1700" y1="1169" x2="2035" y2="1169" stroke="#713f12" stroke-width="1.5"/>
+<text x="1867.5" y="1141" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="1867.5" y="1160" text-anchor="middle" class="cls-name">RekomendasiMutasi</text>
+<text x="1710" y="1189" class="member">+ id : bigint</text>
+<text x="1710" y="1207" class="member">+ id_asn : bigint</text>
+<text x="1710" y="1225" class="member">+ id_unit_asal / id_unit_tujuan : bigint</text>
+<text x="1710" y="1243" class="member">+ jarak_asal_km / jarak_baru_km : decimal</text>
+<text x="1710" y="1261" class="member">+ nilai_preferensi_v : decimal</text>
+<text x="1710" y="1279" class="member">+ ranking : int</text>
+<text x="1710" y="1297" class="member">+ status_usulan : enum</text>
+<line x1="1700" y1="1311" x2="2035" y2="1311" stroke="#713f12" stroke-width="1.2"/>
+<text x="1710" y="1331" class="member">+ asn() : BelongsTo</text>
+<text x="1710" y="1349" class="member">+ unitAsal() : BelongsTo</text>
+<text x="1710" y="1367" class="member">+ unitTujuan() : BelongsTo</text>
+<text x="1080.0" y="1456" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0f172a">UML Class Diagram — Sistem Informasi Pemetaan Spasial &amp; Rekomendasi Mutasi ASN (SIMUTASI-GIS)</text>
+</svg>

@@ -303,6 +303,10 @@ erDiagram
 
 ## 4. Class Diagram (Model, Service, Controller)
 
+> **File Gambar Class Diagram Siap Insert ke MS Word:**
+> - Versi PNG Resolusi Tinggi: [`docs/diagrams/class_diagram_simutasi_gis.png`](./diagrams/class_diagram_simutasi_gis.png)
+> - Versi Vektor SVG (Tajam saat Diperbesar): [`docs/diagrams/class_diagram_simutasi_gis.svg`](./diagrams/class_diagram_simutasi_gis.svg)
+
 ```mermaid
 classDiagram
     class TopsisService {
