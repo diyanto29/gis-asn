@@ -593,3 +593,29 @@ flowchart TD
 | 6 | SPK TOPSIS Mode 1 | Pilih PNS + Radius C1 (`≤ 10 km`) | Menampilkan gabungan unit berformasi cocok + unit terdekat dalam radius, lengkap dengan 6 tab rincian TOPSIS. | **Valid** |
 | 7 | SPK TOPSIS Mode 2 | Pilih Dinas A | Menampilkan hanya PNS yang bertugas di Dinas A (lolos syarat masa jabatan) dengan 4 kriteria TOPSIS. | **Valid** |
 | 8 | Arsip & Laporan | Klik Simpan ke Laporan → Export PDF & Export Excel | Record tersimpan di `riwayat_topsis`, halaman cetak PDF rapi berkop BKPSDM, file `.xls` terunduh sempurna. | **Valid** |
+
+---
+
+## 9. Penjelasan Teknis Haversine Formula vs OSRM (Siap Kutip Bab 3 & Bab 4)
+
+> **Versi PDF Siap Cetak / Kirim:** [`docs/PANDUAN_SKRIPSI_HAVERSINE_VS_OSRM.pdf`](./PANDUAN_SKRIPSI_HAVERSINE_VS_OSRM.pdf)
+
+### 9.1 Peran Hybrid Spasial pada SIMUTASI-GIS
+1. **Backend PHP (`app/Services/HaversineService.php`) — Formula Haversine ($R = 6.371,0\text{ km}$):**
+   Digunakan untuk menghitung jarak seluruh pasangan alternatif secara lokal dan cepat pada matriks kriteria `C1` (TOPSIS Mode 1 & Mode 2), penghitungan jarak awal pegawai, serta klasifikasi zona (`Dekat < 5 km`, `Sedang 5–20 km`, `Jauh > 20 km`).
+2. **Frontend Peta GIS (Leaflet JS) — OSRM (*Open Source Routing Machine*):**
+   Digunakan pada peta interaktif melalui endpoint `https://router.project-osrm.org/route/v1/driving/{lng1},{lat1};{lng2},{lat2}?overview=full&geometries=geojson` untuk menampilkan rute jalan raya riil, jarak tempuh jalan raya (`route.distance / 1000`), dan estimasi waktu tempuh (`Math.round(route.duration / 60)` menit). Apabila API OSRM tidak terjangkau, peta melakukan *fallback* ke garis lurus Haversine.
+
+### 9.2 Dari Mana Angka Jarak OSRM Berasal?
+OSRM tidak memakai rumus trigonometri tunggal, melainkan **graf jaringan jalan OpenStreetMap** $G=(V,E)$:
+1. Koordinat asal dan tujuan di-*snap* (*map matching*) ke simpul ruas jalan terdekat pada graf OSM.
+2. Mesin OSRM mencari lintasan jalan raya terpendek ($P^*$) dengan algoritma *Contraction Hierarchies / Dijkstra* dan menjumlahkan panjang seluruh segmen jalan dalam satuan meter: $d_{\text{OSRM}} = \sum_{e \in P^*} \text{length}(e)$.
+3. Nilai `routes[0].distance` (meter) dibagi `1000` pada JavaScript sehingga menghasilkan jarak dalam kilometer.
+
+### 9.3 Tabel Perbandingan Uji Nyata (Haversine vs OSRM)
+
+| No | Pegawai (Titik Asal) | Unit Kerja (Tujuan) | Haversine (Garis Lurus) | OSRM (Rute Jalan) | Waktu Tempuh | Selisih Rute |
+|:---:|:---|:---|---:|---:|---:|---:|
+| 1 | Ipang Abdul Gaffar Wahid (`-6.834504, 108.228304`) | SMP Negeri 2 Tukdana (`-6.582781, 108.295160`) | `28,95 km` | `40,44 km` | `44 menit` | `+11,49 km` |
+| 2 | Eva Midiawati (`-6.708856, 108.551108`) | SD Negeri Cidempet 2 (`-6.351423, 108.268286`) | `50,56 km` | `60,20 km` | `53 menit` | `+9,64 km` |
+| 3 | Elia Tri Budiarintoko (`-6.708724, 108.552356`) | SMP Negeri 2 Sliyeg (`-6.481814, 108.341628`) | `34,33 km` | `44,25 km` | `37 menit` | `+9,92 km` |
