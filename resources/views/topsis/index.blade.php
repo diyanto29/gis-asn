@@ -257,7 +257,7 @@
                         <tr>
                             <th class="px-4 py-3.5 text-center w-12 no-sort">Rank</th>
                             <th class="px-4 py-3.5">Unit Kerja Tujuan</th>
-                            <th class="px-4 py-3.5 text-right">C1: Jarak (Haversine)</th>
+                            <th class="px-4 py-3.5 text-right">C1: Jarak (km)</th>
                             <th class="px-4 py-3.5 text-right">Jarak OSRM</th>
                             <th class="px-4 py-3.5 text-center">C2: Masa Jabatan</th>
                             <th class="px-4 py-3.5 text-center">C3: Masa Kerja</th>
@@ -614,7 +614,7 @@
                             <th class="px-4 py-3.5 text-center w-12 no-sort">Rank</th>
                             <th class="px-4 py-3.5">Pegawai PNS</th>
                             <th class="px-4 py-3.5">Jabatan &amp; Kelas</th>
-                            <th class="px-4 py-3.5 text-right">C1: Jarak (Haversine)</th>
+                            <th class="px-4 py-3.5 text-right">C1: Jarak (km)</th>
                             <th class="px-4 py-3.5 text-right">Jarak OSRM</th>
                             <th class="px-4 py-3.5 text-center">C2: Masa Jabatan</th>
                             <th class="px-4 py-3.5 text-center">C3: Masa Kerja</th>
