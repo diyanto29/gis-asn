@@ -257,7 +257,8 @@
                         <tr>
                             <th class="px-4 py-3.5 text-center w-12 no-sort">Rank</th>
                             <th class="px-4 py-3.5">Unit Kerja Tujuan</th>
-                            <th class="px-4 py-3.5 text-right">C1: Jarak</th>
+                            <th class="px-4 py-3.5 text-right">C1: Jarak (Haversine)</th>
+                            <th class="px-4 py-3.5 text-right">Jarak OSRM</th>
                             <th class="px-4 py-3.5 text-center">C2: Masa Jabatan</th>
                             <th class="px-4 py-3.5 text-center">C3: Masa Kerja</th>
                             <th class="px-4 py-3.5 text-center">C4: Unit Saat Ini</th>
@@ -289,6 +290,13 @@
                                     @if ($item['hemat_jarak_km'] > 0)
                                         <div class="text-[10px] font-bold text-emerald-600">+{{ number_format($item['hemat_jarak_km'], 2) }} km hemat</div>
                                     @endif
+                                </td>
+                                <td class="px-4 py-3.5 text-right whitespace-nowrap text-xs osrm-cell"
+                                    data-src-lat="{{ $selectedAsn->domisili_lat ?? '' }}"
+                                    data-src-lng="{{ $selectedAsn->domisili_lng ?? '' }}"
+                                    data-dst-lat="{{ $item['unit']->kantor_lat ?? '' }}"
+                                    data-dst-lng="{{ $item['unit']->kantor_lng ?? '' }}">
+                                    <span class="text-[11px] text-slate-400 italic">Menghitung...</span>
                                 </td>
                                 <td class="px-4 py-3.5 text-center text-xs whitespace-nowrap">
                                     <div class="font-bold text-slate-800">{{ number_format($item['masa_jabatan_tahun'] ?? 0, 1) }} Thn</div>
@@ -606,7 +614,8 @@
                             <th class="px-4 py-3.5 text-center w-12 no-sort">Rank</th>
                             <th class="px-4 py-3.5">Pegawai PNS</th>
                             <th class="px-4 py-3.5">Jabatan &amp; Kelas</th>
-                            <th class="px-4 py-3.5 text-right">C1: Jarak</th>
+                            <th class="px-4 py-3.5 text-right">C1: Jarak (Haversine)</th>
+                            <th class="px-4 py-3.5 text-right">Jarak OSRM</th>
                             <th class="px-4 py-3.5 text-center">C2: Masa Jabatan</th>
                             <th class="px-4 py-3.5 text-center">C3: Masa Kerja</th>
                             <th class="px-4 py-3.5 text-center">C4: Unit Saat Ini</th>
@@ -646,6 +655,13 @@
                                     </div>
                                 </td>
                                 <td class="px-4 py-3.5 text-right font-bold text-slate-800 text-xs whitespace-nowrap">{{ number_format($item['jarak_ke_dinas_km'], 2) }} km</td>
+                                <td class="px-4 py-3.5 text-right whitespace-nowrap text-xs osrm-cell"
+                                    data-src-lat="{{ $item['asn']->domisili_lat ?? '' }}"
+                                    data-src-lng="{{ $item['asn']->domisili_lng ?? '' }}"
+                                    data-dst-lat="{{ $selectedUnit->kantor_lat ?? '' }}"
+                                    data-dst-lng="{{ $selectedUnit->kantor_lng ?? '' }}">
+                                    <span class="text-[11px] text-slate-400 italic">Menghitung...</span>
+                                </td>
                                 <td class="px-4 py-3.5 text-center text-xs whitespace-nowrap">
                                     <div class="font-bold text-slate-800">{{ number_format($item['masa_jabatan_tahun'], 1) }} Thn</div>
                                     <span class="inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">&ge; {{ $item['min_masa_jabatan_tahun'] ?? 2 }} Thn</span>
@@ -898,3 +914,38 @@
 </script>
 @endpush
 @endif
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    const osrmCells = Array.from(document.querySelectorAll('.osrm-cell'));
+    if (!osrmCells.length) return;
+
+    for (const cell of osrmCells) {
+        const sLat = cell.dataset.srcLat;
+        const sLng = cell.dataset.srcLng;
+        const dLat = cell.dataset.dstLat;
+        const dLng = cell.dataset.dstLng;
+        if (!sLat || !sLng || !dLat || !dLng) {
+            cell.innerHTML = '<span class="text-slate-400">-</span>';
+            continue;
+        }
+        try {
+            const url = `https://router.project-osrm.org/route/v1/driving/${sLng},${sLat};${dLng},${dLat}?overview=false`;
+            const res = await fetch(url);
+            const data = await res.json();
+            if (data.code === 'Ok' && data.routes && data.routes.length > 0) {
+                const km = (data.routes[0].distance / 1000).toFixed(2);
+                const mnt = Math.round(data.routes[0].duration / 60);
+                cell.innerHTML = `<div class="font-bold text-blue-800">${km} km</div><div class="text-[10px] text-slate-500">~${mnt} mnt (Jalan)</div>`;
+            } else {
+                cell.innerHTML = '<span class="text-[10px] text-amber-600">Fallback Haversine</span>';
+            }
+        } catch (e) {
+            cell.innerHTML = '<span class="text-[10px] text-amber-600">Offline (Haversine)</span>';
+        }
+        await new Promise(r => setTimeout(r, 120));
+    }
+});
+</script>
+@endpush
