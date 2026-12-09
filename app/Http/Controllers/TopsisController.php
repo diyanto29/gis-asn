@@ -331,7 +331,7 @@ class TopsisController extends Controller
                 $asnKey = 'asn_' . $asn->id;
                 $alternatives[$asnKey] = [
                     'id' => $asn->id,
-                    'label_alt' => $asn->nama . ' (' . $asn->nip . ')',
+                    'label_alt' => $asn->nama,
                     'nama' => $asn->nama,
                     'nip' => $asn->nip,
                     'jabatan' => $asn->jabatan,
