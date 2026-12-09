@@ -13,7 +13,7 @@
 <body>
     <table>
         <tr><td colspan="{{ $isMode1 ? 11 : 10 }}" class="title">LAPORAN HASIL PERHITUNGAN SPK TOPSIS — BKPSDM KABUPATEN XYZ</td></tr>
-        <tr><td colspan="{{ $isMode1 ? 11 : 10 }}" class="meta">Mode: {{ $isMode1 ? 'Mode 1 (PNS ke Dinas - 5 Kriteria)' : 'Mode 2 (Dinas ke PNS - 4 Kriteria)' }}</td></tr>
+        <tr><td colspan="{{ $isMode1 ? 11 : 10 }}" class="meta">Mode: {{ $isMode1 ? 'Mode 1 (PNS ke Dinas - 4 Kriteria)' : 'Mode 2 (Dinas ke PNS - 4 Kriteria)' }}</td></tr>
         <tr><td colspan="{{ $isMode1 ? 11 : 10 }}" class="meta">Target: {{ $record->target_label }} ({{ $record->target_sublabel ?? '-' }})</td></tr>
         <tr><td colspan="{{ $isMode1 ? 11 : 10 }}" class="meta">Tanggal Rekam: {{ $record->created_at->format('d/m/Y H:i') }} WIB | Cakupan: {{ $record->radius_label ?? '-' }}</td></tr>
         <tr><td colspan="{{ $isMode1 ? 11 : 10 }}" class="meta"></td></tr>

@@ -23,7 +23,7 @@
         <a href="{{ route('topsis.index', ['mode' => 'pns_to_dinas']) }}"
            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'pns_to_dinas' ? 'bg-blue-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
             <i data-lucide="user-check" class="w-4 h-4"></i>
-            <span>Mode 1: PNS ➔ Dinas (5 Kriteria)</span>
+            <span>Mode 1: PNS ➔ Dinas (4 Kriteria)</span>
         </a>
         <a href="{{ route('topsis.index', ['mode' => 'dinas_to_pns']) }}"
            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'dinas_to_pns' ? 'bg-indigo-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
@@ -171,18 +171,19 @@
             @endif
         </div>
 
-        <!-- Panel 5 Kriteria Aktif Mode 1 -->
+        <!-- Panel 4 Kriteria Aktif Mode 1 -->
+        @php $visibleKriteriaMode1 = $kriteriaModels->where('parameter_key', '!=', 'formasi_jabatan')->values(); @endphp
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
             <div class="flex items-center justify-between mb-3">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                    <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> 5 Kriteria Penilaian SPK PNS ➔ Dinas (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
+                    <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> 4 Kriteria Penilaian SPK PNS ➔ Dinas (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
                 </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                @foreach ($kriteriaModels as $k)
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                @foreach ($visibleKriteriaMode1 as $k)
                     <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50">
                         <div class="flex items-center justify-between">
-                            <span class="font-mono font-bold text-xs text-blue-900">{{ $k->kode_kriteria }}</span>
+                            <span class="font-mono font-bold text-xs text-blue-900">C{{ $loop->iteration }}</span>
                             <span class="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase {{ $k->atribut === 'cost' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
                                 {{ $k->atribut }}
                             </span>
