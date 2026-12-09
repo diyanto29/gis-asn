@@ -311,8 +311,8 @@
                                 <td class="px-4 py-3.5 text-center text-xs">
                                     @php $ue = $item['unit_asal_eval'] ?? null; @endphp
                                     @if ($ue)
-                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $ue['badge_class'] }}">{{ $ue['status'] }} ({{ $ue['persentase'] }}%)</span>
-                                        <div class="text-[10px] text-slate-400 mt-0.5">Bez {{ $ue['bezetting'] }} / ABK {{ $ue['abk'] }} ({{ $ue['lowong'] }})</div>
+                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $ue['badge_class'] }}">Selisih {{ $ue['selisih_abk'] ?? 0 }} &bull; {{ $ue['status'] }}</span>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">Bez {{ $ue['bezetting'] }} / ABK {{ $ue['abk'] }} ({{ $ue['persentase'] }}%)</div>
                                     @else
                                         <span class="text-slate-400">-</span>
                                     @endif
@@ -675,8 +675,8 @@
                                 <td class="px-4 py-3.5 text-center text-xs">
                                     @php $ue = $item['unit_asal_eval'] ?? null; @endphp
                                     @if ($ue)
-                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $ue['badge_class'] }}">{{ $ue['status'] }} ({{ $ue['persentase'] }}%)</span>
-                                        <div class="text-[10px] text-slate-400 mt-0.5">Bez {{ $ue['bezetting'] }} / ABK {{ $ue['abk'] }} ({{ $ue['lowong'] }})</div>
+                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $ue['badge_class'] }}">Selisih {{ $ue['selisih_abk'] ?? 0 }} &bull; {{ $ue['status'] }}</span>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">Bez {{ $ue['bezetting'] }} / ABK {{ $ue['abk'] }} ({{ $ue['persentase'] }}%)</div>
                                     @else
                                         <span class="text-slate-400">-</span>
                                     @endif

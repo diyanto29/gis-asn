@@ -161,9 +161,9 @@
                                     @elseif (str_contains((string)$k->parameter_key, 'kebutuhan_unit_asal'))
                                         <div class="mt-2 p-2 rounded-lg bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                                             <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
-                                                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Lengkap (&ge;{{ $mutasiRules['unit_lengkap_min_pct'] ?? 100 }}% / Skor {{ $mutasiRules['unit_lengkap_skor'] ?? 3 }})</span>
-                                                <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Cukup (&ge;{{ $mutasiRules['unit_cukup_min_pct'] ?? 50 }}% / Skor {{ $mutasiRules['unit_cukup_skor'] ?? 2 }})</span>
-                                                <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Kurang (&lt;{{ $mutasiRules['unit_cukup_min_pct'] ?? 50 }}% / Skor {{ $mutasiRules['unit_kurang_skor'] ?? 1 }})</span>
+                                                <span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 font-bold">Cost: Selisih = max(0, ABK &minus; Bezetting)</span>
+                                                <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Selisih 0 (Prioritas Tertinggi)</span>
+                                                <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">Selisih Besar (Prioritas Rendah)</span>
                                             </div>
                                             <button type="button" onclick='openEditCriteriaModal(@json($k))' class="px-2 py-0.5 rounded bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-[10px] font-bold transition inline-flex items-center gap-1">
                                                 <i data-lucide="edit-2" class="w-3 h-3"></i> Edit Subkriteria

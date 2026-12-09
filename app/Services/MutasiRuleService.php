@@ -137,20 +137,20 @@ class MutasiRuleService
     }
 
     /**
-     * Mengevaluasi kondisi Kebutuhan Pegawai Unit Kerja Saat Ini (Unit Asal) — Kriteria C5.
+     * Mengevaluasi kondisi Kebutuhan Pegawai Unit Kerja Saat Ini (Unit Asal) — Kriteria Cost.
      *
-     * Formula:
-     *   persentase = (bezetting / abk) * 100
-     *   lowong     = bezetting - abk  (negatif = kekurangan pegawai, contoh: 10 - 12 = -2)
+     * FORMULASI MATEMATIS (OPSI A — COST BERBASIS SELISIH ABK & BEZETTING):
+     * ---------------------------------------------------------------------
+     *   selisih_abk = max(0, ABK - Bezetting)
+     *   lowong      = Bezetting - ABK  (negatif = kekurangan pegawai, contoh: 10 - 12 = -2)
+     *   persentase  = (Bezetting / ABK) * 100
      *
-     * Klasifikasi:
-     *   - >= 100% : Lengkap (skor 3.0)
-     *   - >= 50%  : Cukup   (skor 2.0)
-     *   - < 50%   : Kurang  (skor 1.0)
+     * Semakin kecil / mendekati 0 nilai `selisih_abk`, unit kerja semakin terpenuhi
+     * sehingga pegawai dari unit tersebut semakin diprioritaskan untuk mutasi (Atribut: COST).
      *
      * @param UnitKerja|null $unit
      * @param array<int, array{bezetting:int, abk:int}>|null $unitStatsCache Cache agregasi formasi per unit_id
-     * @return array{bezetting:int, abk:int, lowong:int, persentase:float, status:string, skor:float, badge_class:string}
+     * @return array{bezetting:int, abk:int, lowong:int, selisih_abk:int, persentase:float, status:string, skor:float, badge_class:string}
      */
     public function evaluasiUnitAsal(?UnitKerja $unit, ?array $unitStatsCache = null): array
     {
@@ -159,9 +159,10 @@ class MutasiRuleService
                 'bezetting' => 0,
                 'abk' => 0,
                 'lowong' => 0,
+                'selisih_abk' => 0,
                 'persentase' => 100.0,
                 'status' => 'Lengkap',
-                'skor' => 3.0,
+                'skor' => 0.0,
                 'badge_class' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
             ];
         }
@@ -182,32 +183,33 @@ class MutasiRuleService
             }
         }
 
-        // Lowong negatif menandakan kekurangan pegawai (contoh: Bezetting 10, ABK 12 -> Lowong -2)
+        // Langkah 1: Hitung selisih kekurangan pegawai terhadap ABK (Cost: mendekati 0 = prioritas tertinggi)
         $rules = self::getRules();
         $lowong = $bezetting - $abk;
+        $selisihAbk = max(0, $abk - $bezetting);
         $persentase = $abk > 0 ? round(($bezetting / $abk) * 100, 1) : 100.0;
 
-        if ($persentase >= $rules['unit_lengkap_min_pct']) {
+        // Langkah 2: Klasifikasi label status visual untuk informasi pendukung di UI
+        if ($selisihAbk === 0 || $persentase >= $rules['unit_lengkap_min_pct']) {
             $status = 'Lengkap';
-            $skor = (float)$rules['unit_lengkap_skor'];
             $badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
         } elseif ($persentase >= $rules['unit_cukup_min_pct']) {
             $status = 'Cukup';
-            $skor = (float)$rules['unit_cukup_skor'];
             $badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
         } else {
             $status = 'Kurang';
-            $skor = (float)$rules['unit_kurang_skor'];
             $badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
         }
 
+        // Langkah 3: Nilai kriteria TOPSIS (Cost) = selisih_abk (semakin kecil / mendekati 0 semakin diprioritaskan)
         return [
             'bezetting' => $bezetting,
             'abk' => $abk,
             'lowong' => $lowong,
+            'selisih_abk' => $selisihAbk,
             'persentase' => $persentase,
             'status' => $status,
-            'skor' => $skor,
+            'skor' => (float)$selisihAbk,
             'badge_class' => $badgeClass,
         ];
     }

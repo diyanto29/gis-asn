@@ -146,7 +146,7 @@ class SimulasiMandiriController extends Controller
                 'C2' => ['bobot' => 0.20, 'atribut' => 'benefit'],
                 'C3' => ['bobot' => 0.15, 'atribut' => 'benefit'],
                 'C4' => ['bobot' => 0.15, 'atribut' => 'benefit'],
-                'C5' => ['bobot' => 0.15, 'atribut' => 'benefit'],
+                'C5' => ['bobot' => 0.15, 'atribut' => 'cost'],
             ];
         }
 

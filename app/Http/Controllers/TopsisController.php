@@ -198,7 +198,7 @@ class TopsisController extends Controller
                     'C2' => (float)$kelayakan['masa_jabatan_tahun'], // Benefit: Masa Jabatan
                     'C3' => (float)$kelayakan['masa_kerja_tahun'],   // Benefit: Masa Kerja
                     'C4' => (float)$formasiEval['skor'],             // Benefit: Formasi (2=Tersedia, 1=Penuh, 0=Tidak Tersedia)
-                    'C5' => (float)$unitAsalEval['skor'],            // Benefit: Kebutuhan Pegawai Unit Saat Ini
+                    'C5' => (float)$unitAsalEval['skor'],            // Cost: Selisih ABK - Bezetting (mendekati 0 = prioritas)
                 ];
 
                 $unitDetails[$unit->id] = $unit;
@@ -566,7 +566,7 @@ class TopsisController extends Controller
                     'c2_masa_jabatan' => $item['masa_jabatan_tahun'] ?? 0,
                     'c3_masa_kerja' => $item['masa_kerja_tahun'] ?? 0,
                     'c4_formasi' => ($fe['status'] ?? '-') . (!empty($fe['labels']) ? ' — ' . implode('; ', $fe['labels']) : ''),
-                    'c5_unit_asal' => isset($ue['status']) ? "{$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
+                    'c5_unit_asal' => isset($ue['status']) ? "Selisih " . ($ue['selisih_abk'] ?? 0) . " — {$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
                     'd_positive' => $item['d_positive'] ?? 0,
                     'd_negative' => $item['d_negative'] ?? 0,
                     'vi' => $item['vi'] ?? 0,
@@ -614,7 +614,7 @@ class TopsisController extends Controller
                     'c1_jarak' => $item['jarak_ke_dinas_km'] ?? 0,
                     'c2_masa_jabatan' => $item['masa_jabatan_tahun'] ?? 0,
                     'c3_masa_kerja' => $item['masa_kerja_tahun'] ?? 0,
-                    'c4_unit_asal' => isset($ue['status']) ? "{$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
+                    'c4_unit_asal' => isset($ue['status']) ? "Selisih " . ($ue['selisih_abk'] ?? 0) . " — {$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
                     'd_positive' => $item['d_positive'] ?? 0,
                     'd_negative' => $item['d_negative'] ?? 0,
                     'vi' => $item['vi'] ?? 0,
