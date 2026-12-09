@@ -104,7 +104,74 @@ class MutasiRuleService
     }
 
     /**
-     * Menghitung Masa Jabatan PNS saat ini (dalam tahun, 2 desimal).
+     * Menghitung pecahan tahun kalender persis rumus Excel YEARFRAC(start, end, 1) (Actual/Actual).
+     *
+     * Menggunakan tanggal murni (Y-m-d) dengan presisi penuh (tanpa pembulatan 2 desimal
+     * sebelum perhitungan TOPSIS) agar hasil Matriks R, Matriks Y, D+, D-, dan Vi
+     * identik 100% dengan perhitungan manual Microsoft Excel.
+     *
+     * @param mixed $startDate Tanggal mulai (Carbon|DateTimeInterface|string)
+     * @param string|null $endDateStr Tanggal acuan Y-m-d (default: hari ini)
+     * @return float Pecahan tahun presisi penuh
+     */
+    public function hitungYearFracActualActual($startDate, ?string $endDateStr = null): float
+    {
+        if (!$startDate) {
+            return 0.0;
+        }
+
+        try {
+            $startStr = ($startDate instanceof \DateTimeInterface)
+                ? $startDate->format('Y-m-d')
+                : substr((string)$startDate, 0, 10);
+            $start = new \DateTimeImmutable($startStr);
+            $end = new \DateTimeImmutable($endDateStr ?? date('Y-m-d'));
+        } catch (\Throwable $e) {
+            return 0.0;
+        }
+
+        if ($end <= $start) {
+            return 0.0;
+        }
+
+        $isLeap = static fn (int $y): bool => ($y % 4 === 0 && $y % 100 !== 0) || ($y % 400 === 0);
+
+        $days = (int)$start->diff($end)->days;
+        $y1 = (int)$start->format('Y');
+        $y2 = (int)$end->format('Y');
+
+        $isWithinOneYear = ($y1 === $y2) || (
+            $y2 === $y1 + 1 && (
+                (int)$end->format('n') < (int)$start->format('n') ||
+                ((int)$end->format('n') === (int)$start->format('n') && (int)$end->format('j') <= (int)$start->format('j'))
+            )
+        );
+
+        if ($isWithinOneYear) {
+            if ($y1 === $y2) {
+                $denom = $isLeap($y1) ? 366.0 : 365.0;
+            } else {
+                $feb29 = null;
+                if ($isLeap($y1)) {
+                    $feb29 = new \DateTimeImmutable("{$y1}-02-29");
+                } elseif ($isLeap($y2)) {
+                    $feb29 = new \DateTimeImmutable("{$y2}-02-29");
+                }
+                $denom = ($feb29 && $feb29 >= $start && $feb29 <= $end) ? 366.0 : 365.0;
+            }
+        } else {
+            $totalDays = 0;
+            for ($y = $y1; $y <= $y2; $y++) {
+                $totalDays += $isLeap($y) ? 366 : 365;
+            }
+            $denom = $totalDays / ($y2 - $y1 + 1);
+        }
+
+        return max(0.0, $days / $denom);
+    }
+
+    /**
+     * Menghitung Masa Jabatan PNS saat ini (dalam tahun, presisi penuh Excel YEARFRAC basis 1).
      */
     public function hitungMasaJabatanTahun(AsnMaster $asn): float
     {
@@ -113,24 +180,16 @@ class MutasiRuleService
             return 0.0;
         }
 
-        $timestamp = is_object($tglJabatan) ? $tglJabatan->getTimestamp() : strtotime((string)$tglJabatan);
-        if (!$timestamp) {
-            return 0.0;
-        }
-
-        return max(0.0, round((time() - $timestamp) / (365.25 * 86400), 2));
+        return $this->hitungYearFracActualActual($tglJabatan);
     }
 
     /**
-     * Menghitung Masa Kerja PNS sejak TMT CPNS (dalam tahun, 2 desimal).
+     * Menghitung Masa Kerja PNS sejak TMT CPNS (dalam tahun, presisi penuh Excel YEARFRAC basis 1).
      */
     public function hitungMasaKerjaTahun(AsnMaster $asn): float
     {
         if ($asn->tgl_cpns) {
-            $timestamp = is_object($asn->tgl_cpns) ? $asn->tgl_cpns->getTimestamp() : strtotime((string)$asn->tgl_cpns);
-            if ($timestamp) {
-                return max(0.0, round((time() - $timestamp) / (365.25 * 86400), 2));
-            }
+            return $this->hitungYearFracActualActual($asn->tgl_cpns);
         }
 
         return (float)($asn->masa_kerja_tahun ?: $asn->masa_pengabdian_tahun);
