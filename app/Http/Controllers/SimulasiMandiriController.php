@@ -117,12 +117,12 @@ class SimulasiMandiriController extends Controller
                 'c3_hemat' => (float)$hematJarak,
                 'formasi_tersedia' => $formasiTersedia,
 
-                // 5 Kriteria TOPSIS standar BKPSDM
+                // Matriks Kriteria TOPSIS Mode 1 (C1-C4 aktif default; C5 Formasi opsional ON/OFF)
                 'C1' => (float)$jarakBaru,
                 'C2' => (float)$kelayakan['masa_jabatan_tahun'],
                 'C3' => (float)$kelayakan['masa_kerja_tahun'],
-                'C4' => (float)$formasiEval['skor'],
-                'C5' => (float)$unitAsalEval['skor'],
+                'C4' => (float)$unitAsalEval['skor'],
+                'C5' => (float)$formasiEval['skor'],
             ];
         }
 
@@ -145,8 +145,7 @@ class SimulasiMandiriController extends Controller
                 'C1' => ['bobot' => 0.35, 'atribut' => 'cost'],
                 'C2' => ['bobot' => 0.20, 'atribut' => 'benefit'],
                 'C3' => ['bobot' => 0.15, 'atribut' => 'benefit'],
-                'C4' => ['bobot' => 0.15, 'atribut' => 'benefit'],
-                'C5' => ['bobot' => 0.15, 'atribut' => 'cost'],
+                'C4' => ['bobot' => 0.30, 'atribut' => 'cost'],
             ];
         }
 

@@ -193,12 +193,12 @@ class TopsisController extends Controller
                     'formasi_eval' => $formasiEval,
                     'unit_asal_eval' => $unitAsalEval,
 
-                    // Matriks 5 Kriteria TOPSIS (unit berformasi cocok + unit terdekat dalam radius)
+                    // Matriks Kriteria TOPSIS Mode 1 (C1-C4 aktif default; C5 Formasi opsional ON/OFF)
                     'C1' => (float)$jarakBaru,                       // Cost: Jarak
                     'C2' => (float)$kelayakan['masa_jabatan_tahun'], // Benefit: Masa Jabatan
                     'C3' => (float)$kelayakan['masa_kerja_tahun'],   // Benefit: Masa Kerja
-                    'C4' => (float)$formasiEval['skor'],             // Benefit: Formasi (2=Tersedia, 1=Penuh, 0=Tidak Tersedia)
-                    'C5' => (float)$unitAsalEval['skor'],            // Cost: Selisih ABK - Bezetting (mendekati 0 = prioritas)
+                    'C4' => (float)$unitAsalEval['skor'],            // Cost: Selisih ABK - Bezetting (mendekati 0 = prioritas)
+                    'C5' => (float)$formasiEval['skor'],             // Benefit (Opsional ON/OFF): Formasi (2=Tersedia, 1=Penuh, 0=Tidak Tersedia)
                 ];
 
                 $unitDetails[$unit->id] = $unit;

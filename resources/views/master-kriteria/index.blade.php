@@ -118,7 +118,7 @@
                         @foreach ($kriteria as $k)
                             <tr class="table-row-standard group {{ $k->is_active ? '' : 'bg-slate-50/50 opacity-60' }}">
                                 <td class="px-5 py-3.5 font-bold font-mono text-slate-900 text-xs">
-                                    <span class="px-2 py-1 bg-slate-100 rounded text-slate-700 border border-slate-200">C{{ $loop->iteration }}</span>
+                                    <span class="px-2 py-1 bg-slate-100 rounded text-slate-700 border border-slate-200">{{ $k->kode_kriteria }}</span>
                                 </td>
                                 <td class="px-5 py-3.5">
                                     <div class="font-bold text-slate-900">{{ $k->nama_kriteria }}</div>
@@ -226,8 +226,8 @@
                                         <button type="button" onclick="document.getElementById('toggleForm_{{ $k->id }}').submit();" class="p-1.5 rounded-lg border text-xs transition {{ $k->is_active ? 'border-amber-200 text-amber-700 hover:bg-amber-50' : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50' }}" title="{{ $k->is_active ? 'Nonaktifkan Kriteria' : 'Aktifkan Kriteria' }}">
                                             <i data-lucide="{{ $k->is_active ? 'pause' : 'play' }}" class="w-3.5 h-3.5"></i>
                                         </button>
-                                        <!-- Delete Button (Only for custom C5+) -->
-                                        @if (!in_array($k->kode_kriteria, ['C1', 'C2', 'C3', 'C4']) && $k->parameter_key !== 'kebutuhan_unit_asal')
+                                        <!-- Delete Button (Only for custom C5+ selain kriteria bawaan) -->
+                                        @if (!in_array($k->kode_kriteria, ['C1', 'C2', 'C3', 'C4']) && !in_array($k->parameter_key, ['kebutuhan_unit_asal', 'formasi_jabatan']))
                                             <button type="button" onclick="if(confirm('Hapus kriteria {{ $k->nama_kriteria }}?')) document.getElementById('deleteForm_{{ $k->id }}').submit();" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Hapus Kriteria">
                                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                             </button>
@@ -525,8 +525,6 @@
             document.getElementById('editCriteriaModal').classList.add('hidden');
         };
 
-        const hiddenBobot = {{ number_format($hiddenBobot ?? 0, 4, '.', '') }};
-
         window.updateTotal = function() {
             let sum = 0;
             inputs.forEach(input => {
@@ -540,7 +538,7 @@
                 }
             });
 
-            const total = Math.round((sum + hiddenBobot) * 100) / 100;
+            const total = Math.round(sum * 100) / 100;
             const percent = Math.round(total * 100);
 
             badge.innerText = percent + '% (' + total.toFixed(2) + ')';
@@ -583,15 +581,14 @@
             });
             if (sum <= 0) return;
 
-            const targetVisible = Math.max(0, Math.round((1.00 - hiddenBobot) * 100) / 100);
             let runningSum = 0;
             inputs.forEach((input, index) => {
                 if (index === inputs.length - 1) {
-                    let lastVal = Math.round((targetVisible - runningSum) * 100) / 100;
+                    let lastVal = Math.round((1.00 - runningSum) * 100) / 100;
                     input.value = Math.max(0, lastVal).toFixed(2);
                 } else {
                     let val = parseFloat(input.value) || 0;
-                    let norm = Math.round((val / sum) * targetVisible * 100) / 100;
+                    let norm = Math.round((val / sum) * 100) / 100;
                     input.value = norm.toFixed(2);
                     runningSum += norm;
                 }

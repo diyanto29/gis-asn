@@ -144,19 +144,18 @@
         @endif
     </div>
 
-    <!-- Panel 4 Kriteria Aktif Mode 1 -->
-    @php $visibleKriteriaMode1 = $kriteriaModels->where('parameter_key', '!=', 'formasi_jabatan')->values(); @endphp
+    <!-- Panel Kriteria Aktif Mode 1 -->
     <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
         <div class="flex items-center justify-between mb-3">
             <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> 4 Kriteria Penilaian SPK PNS ➔ Dinas (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
+                <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> {{ $kriteriaModels->count() }} Kriteria Penilaian SPK PNS ➔ Dinas (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
             </div>
             <a href="{{ route('master-kriteria.index', ['mode' => 'pns_to_dinas']) }}" class="text-xs text-blue-700 hover:underline font-semibold flex items-center gap-1">
                 <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Atur Kriteria &amp; Subkriteria
             </a>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            @foreach ($visibleKriteriaMode1 as $k)
+        <div class="grid grid-cols-2 {{ $kriteriaModels->count() >= 5 ? 'sm:grid-cols-5' : 'sm:grid-cols-4' }} gap-2">
+            @foreach ($kriteriaModels as $k)
                 <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50/50">
                     <div class="flex items-center justify-between">
                         <span class="font-mono font-bold text-xs text-blue-900">{{ $k->kode_kriteria }}</span>
