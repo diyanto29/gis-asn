@@ -101,7 +101,7 @@
                     @else
                         <th class="num">C2: Masa Jabatan</th>
                         <th class="num">C3: Masa Kerja</th>
-                        <th>C4: Kebutuhan Org. Awal</th>
+                        <th>C4: Wilayah</th>
                     @endif
                     <th class="num">D<sup>+</sup></th>
                     <th class="num">D<sup>&minus;</sup></th>
@@ -122,7 +122,7 @@
                         @else
                             <td class="num">{{ number_format((float)($row['c2_masa_jabatan'] ?? 0), 2) }} Th</td>
                             <td class="num">{{ number_format((float)($row['c3_masa_kerja'] ?? 0), 2) }} Th</td>
-                            <td>{{ $row['c4_unit_asal'] ?? '-' }}</td>
+                            <td>{{ $row['c4_wilayah'] ?? ($row['c4_unit_asal'] ?? '-') }}</td>
                         @endif
                         <td class="num">{{ number_format((float)($row['d_positive'] ?? 0), 4) }}</td>
                         <td class="num">{{ number_format((float)($row['d_negative'] ?? 0), 4) }}</td>

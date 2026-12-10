@@ -654,6 +654,85 @@ class MutasiRuleService
     }
 
     /**
+     * Mengevaluasi Wilayah domisili PNS terhadap Unit Kerja saat ini (Kriteria C4 Mode 2 — Atribut COST).
+     *
+     * FORMULASI EXCEL ACUAN ("TOPSIS_Rekomendasi BKPSDM_XYZ mencari PNS (2).xlsx"):
+     *   - Di luar Kabupaten (Kab/Kota PNS != Kab/Kota Unit)  -> Skor 1 (paling diprioritaskan mutasi keluar)
+     *   - Beda Kecamatan    (Kab sama, Kecamatan berbeda)    -> Skor 2
+     *   - Masih Satu Kecamatan (Kab & Kecamatan sama)        -> Skor 3 (paling tidak prioritas mutasi keluar)
+     *
+     * @return array{skor:float, label:string, asn_kab:string, asn_kec:string, unit_kab:string, unit_kec:string, badge_class:string}
+     */
+    public function evaluasiWilayahMode2(AsnMaster $asn, UnitKerja $unit): array
+    {
+        $normKab = static function (?string $str): string {
+            if (!$str) {
+                return '';
+            }
+            $s = mb_strtolower(trim($str));
+            $s = preg_replace('/^(kab\.?|kabupaten|kota)\s+/i', '', $s);
+            return trim(preg_replace('/\s+/', ' ', $s));
+        };
+
+        $normKec = static function (?string $str): string {
+            if (!$str) {
+                return '';
+            }
+            $s = mb_strtolower(trim($str));
+            $s = preg_replace('/^(kec\.?|kecamatan)\s+/i', '', $s);
+            return trim(preg_replace('/\s+/', ' ', $s));
+        };
+
+        $asnKab = $normKab($asn->kabupaten_kota);
+        $asnKec = $normKec($asn->kecamatan);
+
+        $unitKab = $normKab($unit->kabupaten_kota);
+        $unitKec = $normKec($unit->kecamatan);
+
+        if (!$unitKab && !empty($unit->alamat_kantor)) {
+            if (preg_match('/(?:kabupaten|kab\.?|kota)\s+([^,]+)/i', $unit->alamat_kantor, $m)) {
+                $unitKab = $normKab($m[1]);
+            }
+        }
+        if (!$unitKab) {
+            $unitKab = 'indramayu';
+        }
+
+        if (!$unitKec && !empty($unit->alamat_kantor)) {
+            if (preg_match('/(?:kec\.?|kecamatan)\s+([^,]+)/i', $unit->alamat_kantor, $m)) {
+                $unitKec = $normKec($m[1]);
+            }
+        }
+        if (!$unitKec) {
+            $unitKec = 'indramayu';
+        }
+
+        if ($asnKab !== '' && $asnKab !== $unitKab) {
+            $skor = 1.0;
+            $label = 'Di luar Kabupaten';
+            $badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
+        } elseif ($asnKec !== '' && $asnKec === $unitKec) {
+            $skor = 3.0;
+            $label = 'Satu Kecamatan';
+            $badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else {
+            $skor = 2.0;
+            $label = 'Beda Kecamatan';
+            $badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
+        }
+
+        return [
+            'skor' => $skor,
+            'label' => $label,
+            'asn_kab' => $asn->kabupaten_kota ?: ($asnKab ? ucwords($asnKab) : '-'),
+            'asn_kec' => $asn->kecamatan ?: ($asnKec ? ucwords($asnKec) : '-'),
+            'unit_kab' => $unit->kabupaten_kota ?: ucwords($unitKab),
+            'unit_kec' => $unit->kecamatan ?: ucwords($unitKec),
+            'badge_class' => $badgeClass,
+        ];
+    }
+
+    /**
      * Mengecek syarat mutlak masa jabatan (>= min_masa_jabatan_tahun) & masa kerja keluar instansi.
      */
     public function cekKelayakanAsn(AsnMaster $asn): array

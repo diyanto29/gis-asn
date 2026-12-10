@@ -601,7 +601,7 @@
                         <i data-lucide="award" class="w-4 h-4 text-amber-500"></i> Pemeringkatan Pegawai PNS pada {{ $selectedUnit->nama_unit }}
                     </h3>
                     <p class="text-xs text-slate-500 mt-0.5">
-                        Pegawai PNS pada unit ini diurutkan menggunakan 4 kriteria TOPSIS: Jarak (C1), Masa Jabatan (C2), Masa Kerja (C3), dan Kebutuhan Pegawai Unit Saat Ini (C4).
+                        Pegawai PNS pada unit ini diurutkan menggunakan 4 kriteria TOPSIS: Jarak (C1), Masa Jabatan (C2), Masa Kerja (C3), dan Wilayah (C4).
                     </p>
                 </div>
                 <div class="text-xs text-slate-500">
@@ -620,7 +620,7 @@
                             <th class="px-4 py-3.5 text-right">Jarak OSRM</th>
                             <th class="px-4 py-3.5 text-center">C2: Masa Jabatan</th>
                             <th class="px-4 py-3.5 text-center">C3: Masa Kerja</th>
-                            <th class="px-4 py-3.5 text-center">C4: Unit Saat Ini</th>
+                            <th class="px-4 py-3.5 text-center">C4: Wilayah</th>
                             <th class="px-4 py-3.5 text-center font-mono font-bold text-indigo-900">Nilai V<sub>i</sub></th>
                             <th class="px-4 py-3.5 text-center no-sort">Aksi</th>
                         </tr>
@@ -675,10 +675,10 @@
                                     </span>
                                 </td>
                                 <td class="px-4 py-3.5 text-center text-xs">
-                                    @php $ue = $item['unit_asal_eval'] ?? null; @endphp
-                                    @if ($ue)
-                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $ue['badge_class'] }}">Selisih {{ $ue['selisih_abk'] ?? 0 }} &bull; {{ $ue['status'] }}</span>
-                                        <div class="text-[10px] text-slate-400 mt-0.5">Bez {{ $ue['bezetting'] }} / ABK {{ $ue['abk'] }} ({{ $ue['persentase'] }}%)</div>
+                                    @php $we = $item['wilayah_eval'] ?? null; @endphp
+                                    @if ($we)
+                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $we['badge_class'] }}">{{ $we['label'] }} (Skor {{ (int)($we['skor'] ?? 0) }})</span>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">{{ $we['asn_kec'] }}, {{ $we['asn_kab'] }}</div>
                                     @else
                                         <span class="text-slate-400">-</span>
                                     @endif

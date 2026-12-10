@@ -335,6 +335,8 @@ class TopsisController extends Controller
                     )
                     : (float)($asn->jarak_ke_kantor_km ?: 0.0);
 
+                $wilayahEval = $this->mutasiRule->evaluasiWilayahMode2($asn, $selectedUnit);
+
                 $asnKey = 'asn_' . $asn->id;
                 $alternatives[$asnKey] = [
                     'id' => $asn->id,
@@ -350,13 +352,14 @@ class TopsisController extends Controller
                     'min_masa_jabatan_tahun' => $kelayakan['min_masa_jabatan_tahun'],
                     'min_masa_kerja_keluar_tahun' => $kelayakan['min_masa_kerja_keluar_tahun'],
                     'unit_asal_eval' => $unitTujuanEval,
+                    'wilayah_eval' => $wilayahEval,
                     'kondisi_unit_asal_skor' => $unitTujuanEval['skor'],
 
-                    // Matriks 4 Kriteria TOPSIS Mode 2 (Dinas -> PNS):
-                    'C1' => (float)$jarakKeDinas,
-                    'C2' => (float)$kelayakan['masa_jabatan_tahun'],
-                    'C3' => (float)$kelayakan['masa_kerja_tahun'],
-                    'C4' => (float)$unitTujuanEval['skor'],
+                    // Matriks 4 Kriteria TOPSIS Mode 2 (sesuai Excel Revisi Dinas -> PNS):
+                    'C1' => (float)$jarakKeDinas,                   // Benefit (0.35): Jarak (makin jauh makin prioritas)
+                    'C2' => (float)$kelayakan['masa_jabatan_tahun'], // Benefit (0.20): Masa Jabatan (YEARFRAC)
+                    'C3' => (float)$kelayakan['masa_kerja_tahun'],   // Benefit (0.20): Masa Kerja (YEARFRAC)
+                    'C4' => (float)$wilayahEval['skor'],             // Cost (0.25): Wilayah (Luar Kab:1, Beda Kec:2, Satu Kec:3)
                 ];
 
                 $asnDetails[$asn->id] = $asn;
@@ -396,6 +399,7 @@ class TopsisController extends Controller
                     $item['min_masa_jabatan_tahun'] = $altInfo['min_masa_jabatan_tahun'] ?? 2;
                     $item['min_masa_kerja_keluar_tahun'] = $altInfo['min_masa_kerja_keluar_tahun'] ?? 5;
                     $item['unit_asal_eval'] = $altInfo['unit_asal_eval'] ?? $unitTujuanEval;
+                    $item['wilayah_eval'] = $altInfo['wilayah_eval'] ?? null;
                     $item['kondisi_unit_asal_skor'] = $altInfo['kondisi_unit_asal_skor'] ?? 2;
                 }
                 unset($item);
@@ -613,7 +617,7 @@ class TopsisController extends Controller
             $unit = $data['selectedUnit'];
             $rows = [];
             foreach ($ranked as $item) {
-                $ue = $item['unit_asal_eval'] ?? [];
+                $we = $item['wilayah_eval'] ?? [];
                 $rows[] = [
                     'rank' => $item['rank'],
                     'alternatif' => ($item['asn']->nama ?? '-') . ' (NIP. ' . ($item['asn']->nip ?? '-') . ')',
@@ -621,7 +625,7 @@ class TopsisController extends Controller
                     'c1_jarak' => $item['jarak_ke_dinas_km'] ?? 0,
                     'c2_masa_jabatan' => $item['masa_jabatan_tahun'] ?? 0,
                     'c3_masa_kerja' => $item['masa_kerja_tahun'] ?? 0,
-                    'c4_unit_asal' => isset($ue['status']) ? "Selisih " . ($ue['selisih_abk'] ?? 0) . " — {$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
+                    'c4_wilayah' => isset($we['label']) ? "{$we['label']} (Skor " . (int)($we['skor'] ?? 0) . " — {$we['asn_kec']}, {$we['asn_kab']})" : '-',
                     'd_positive' => $item['d_positive'] ?? 0,
                     'd_negative' => $item['d_negative'] ?? 0,
                     'vi' => $item['vi'] ?? 0,
