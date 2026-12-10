@@ -91,25 +91,25 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Provinsi</label>
-                            <select id="ukProvinsi" class="searchable-select w-full" data-placeholder="-- Pilih Provinsi --">
+                            <select id="ukProvinsi" name="provinsi" class="searchable-select w-full" data-placeholder="-- Pilih Provinsi --">
                                 <option value="">-- Memuat Provinsi... --</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kabupaten / Kota</label>
-                            <select id="ukKabupaten" class="searchable-select w-full" data-placeholder="-- Pilih Kabupaten / Kota --">
+                            <select id="ukKabupaten" name="kabupaten_kota" class="searchable-select w-full" data-placeholder="-- Pilih Kabupaten / Kota --">
                                 <option value="">-- Pilih Provinsi Terlebih Dahulu --</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kecamatan</label>
-                            <select id="ukKecamatan" class="searchable-select w-full" data-placeholder="-- Pilih Kecamatan --">
+                            <select id="ukKecamatan" name="kecamatan" class="searchable-select w-full" data-placeholder="-- Pilih Kecamatan --">
                                 <option value="">-- Pilih Kabupaten / Kota Terlebih Dahulu --</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Desa / Kelurahan</label>
-                            <select id="ukDesa" class="searchable-select w-full" data-placeholder="-- Pilih Desa / Kelurahan --">
+                            <select id="ukDesa" name="kelurahan_desa" class="searchable-select w-full" data-placeholder="-- Pilih Desa / Kelurahan --">
                                 <option value="">-- Pilih Kecamatan Terlebih Dahulu --</option>
                             </select>
                         </div>

@@ -75,25 +75,25 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Provinsi</label>
-                        <select id="ukProvinsi" class="searchable-select w-full" data-placeholder="-- Pilih Provinsi --">
+                        <select id="ukProvinsi" name="provinsi" class="searchable-select w-full" data-placeholder="-- Pilih Provinsi --">
                             <option value="">-- Memuat Provinsi... --</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kabupaten / Kota</label>
-                        <select id="ukKabupaten" class="searchable-select w-full" data-placeholder="-- Pilih Kabupaten / Kota --">
+                        <select id="ukKabupaten" name="kabupaten_kota" class="searchable-select w-full" data-placeholder="-- Pilih Kabupaten / Kota --">
                             <option value="">-- Pilih Provinsi Terlebih Dahulu --</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kecamatan</label>
-                        <select id="ukKecamatan" class="searchable-select w-full" data-placeholder="-- Pilih Kecamatan --">
+                        <select id="ukKecamatan" name="kecamatan" class="searchable-select w-full" data-placeholder="-- Pilih Kecamatan --">
                             <option value="">-- Pilih Kabupaten / Kota Terlebih Dahulu --</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Desa / Kelurahan</label>
-                        <select id="ukDesa" class="searchable-select w-full" data-placeholder="-- Pilih Desa / Kelurahan --">
+                        <select id="ukDesa" name="kelurahan_desa" class="searchable-select w-full" data-placeholder="-- Pilih Desa / Kelurahan --">
                             <option value="">-- Pilih Kecamatan Terlebih Dahulu --</option>
                         </select>
                     </div>
@@ -176,11 +176,36 @@
                 }).catch(() => {});
         }
 
+        // Prefill dari kolom wilayah tersimpan; jika kosong (data lama), parse otomatis dari alamat_kantor
+        let initProv = @json(old('provinsi', $unit->provinsi ?? ''));
+        let initKab  = @json(old('kabupaten_kota', $unit->kabupaten_kota ?? ''));
+        let initKec  = @json(old('kecamatan', $unit->kecamatan ?? ''));
+        let initDesa = @json(old('kelurahan_desa', $unit->kelurahan_desa ?? ''));
+
+        if (!initProv && !initKab && !initKec && !initDesa) {
+            const rawAlamat = @json($unit->alamat_kantor ?? '');
+            const parts = rawAlamat.split(',').map(s => s.trim()).filter(Boolean);
+            if (parts.length >= 4) {
+                initProv = parts[parts.length - 1];
+                initKab  = parts[parts.length - 2];
+                initKec  = parts[parts.length - 3].replace(/^Kec\.?\s*/i, '').trim();
+                initDesa = parts[parts.length - 4];
+            } else if (parts.length === 3) {
+                initProv = parts[2];
+                initKab  = parts[1];
+                initKec  = parts[0].replace(/^Kec\.?\s*/i, '').trim();
+            }
+        }
+
         window.initWilayahCascade({
             provSelector: '#ukProvinsi',
             kabSelector: '#ukKabupaten',
             kecSelector: '#ukKecamatan',
             desaSelector: '#ukDesa',
+            initProv: initProv,
+            initKab: initKab,
+            initKec: initKec,
+            initDesa: initDesa,
             prefixKec: false,
             onRegencyChange: function (kabName, provName) {
                 if (!kabName) return;
