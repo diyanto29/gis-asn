@@ -128,6 +128,26 @@ class KriteriaController extends Controller
             'unit_lengkap_skor' => 'nullable|numeric|min:0.1|max:100',
             'unit_cukup_skor' => 'nullable|numeric|min:0.1|max:100',
             'unit_kurang_skor' => 'nullable|numeric|min:0.1|max:100',
+            // Subkriteria Mode 1 C2: Formasi Jabatan
+            'formasi_pas_max_kuota' => 'nullable|integer|min:1|max:100',
+            'formasi_cukup_max_kuota' => 'nullable|integer|min:2|max:500',
+            'formasi_pas_skor' => 'nullable|numeric|min:0.1|max:100',
+            'formasi_cukup_skor' => 'nullable|numeric|min:0.1|max:100',
+            'formasi_banyak_skor' => 'nullable|numeric|min:0.1|max:100',
+            // Subkriteria Mode 1 C3: Kebutuhan Unit Tujuan
+            'unit_tujuan_sangat_kurang_max_pct' => 'nullable|numeric|min:1|max:100',
+            'unit_tujuan_kurang_max_pct' => 'nullable|numeric|min:1|max:200',
+            'unit_tujuan_sangat_kurang_skor' => 'nullable|numeric|min:0.1|max:100',
+            'unit_tujuan_kurang_skor' => 'nullable|numeric|min:0.1|max:100',
+            'unit_tujuan_cukup_skor' => 'nullable|numeric|min:0.1|max:100',
+            // Subkriteria Mode 1 C4: Kesesuaian Wilayah
+            'wilayah_m1_beda_kec_skor' => 'nullable|numeric|min:0.1|max:100',
+            'wilayah_m1_sama_kec_beda_desa_skor' => 'nullable|numeric|min:0.1|max:100',
+            'wilayah_m1_sama_kec_desa_skor' => 'nullable|numeric|min:0.1|max:100',
+            // Subkriteria Mode 2 C4: Wilayah PNS
+            'wilayah_m2_luar_kab_skor' => 'nullable|numeric|min:0.1|max:100',
+            'wilayah_m2_beda_kec_skor' => 'nullable|numeric|min:0.1|max:100',
+            'wilayah_m2_satu_kec_skor' => 'nullable|numeric|min:0.1|max:100',
         ]);
 
         $k->update([
@@ -170,6 +190,44 @@ class KriteriaController extends Controller
             foreach (['unit_lengkap_min_pct', 'unit_cukup_min_pct', 'unit_lengkap_skor', 'unit_cukup_skor', 'unit_kurang_skor'] as $field) {
                 if ($request->filled($field)) {
                     $extra[$field] = round((float)$validated[$field], 1);
+                    $updatedSub = true;
+                }
+            }
+        }
+        if (str_contains($pKey, 'formasi_jabatan')) {
+            foreach (['formasi_pas_max_kuota', 'formasi_cukup_max_kuota'] as $field) {
+                if ($request->filled($field)) {
+                    $extra[$field] = (int)$validated[$field];
+                    $updatedSub = true;
+                }
+            }
+            foreach (['formasi_pas_skor', 'formasi_cukup_skor', 'formasi_banyak_skor'] as $field) {
+                if ($request->filled($field)) {
+                    $extra[$field] = round((float)$validated[$field], 2);
+                    $updatedSub = true;
+                }
+            }
+        }
+        if (str_contains($pKey, 'kebutuhan_unit_tujuan')) {
+            foreach (['unit_tujuan_sangat_kurang_max_pct', 'unit_tujuan_kurang_max_pct', 'unit_tujuan_sangat_kurang_skor', 'unit_tujuan_kurang_skor', 'unit_tujuan_cukup_skor'] as $field) {
+                if ($request->filled($field)) {
+                    $extra[$field] = round((float)$validated[$field], 2);
+                    $updatedSub = true;
+                }
+            }
+        }
+        if (str_contains($pKey, 'kesesuaian_wilayah')) {
+            foreach (['wilayah_m1_beda_kec_skor', 'wilayah_m1_sama_kec_beda_desa_skor', 'wilayah_m1_sama_kec_desa_skor'] as $field) {
+                if ($request->filled($field)) {
+                    $extra[$field] = round((float)$validated[$field], 2);
+                    $updatedSub = true;
+                }
+            }
+        }
+        if (str_contains($pKey, 'wilayah_pns')) {
+            foreach (['wilayah_m2_luar_kab_skor', 'wilayah_m2_beda_kec_skor', 'wilayah_m2_satu_kec_skor'] as $field) {
+                if ($request->filled($field)) {
+                    $extra[$field] = round((float)$validated[$field], 2);
                     $updatedSub = true;
                 }
             }

@@ -56,6 +56,26 @@ class MutasiRuleService
             'unit_lengkap_skor' => 3.0,
             'unit_cukup_skor' => 2.0,
             'unit_kurang_skor' => 1.0,
+            // Subkriteria Mode 1 C2: Formasi Jabatan (Benefit)
+            'formasi_pas_max_kuota' => 1,
+            'formasi_cukup_max_kuota' => 3,
+            'formasi_pas_skor' => 1.0,
+            'formasi_cukup_skor' => 2.0,
+            'formasi_banyak_skor' => 3.0,
+            // Subkriteria Mode 1 C3: Kebutuhan Pegawai Unit Tujuan (Cost)
+            'unit_tujuan_sangat_kurang_max_pct' => 50.0,
+            'unit_tujuan_kurang_max_pct' => 75.0,
+            'unit_tujuan_sangat_kurang_skor' => 1.0,
+            'unit_tujuan_kurang_skor' => 2.0,
+            'unit_tujuan_cukup_skor' => 3.0,
+            // Subkriteria Mode 1 C4: Kesesuaian Wilayah (Benefit)
+            'wilayah_m1_beda_kec_skor' => 1.0,
+            'wilayah_m1_sama_kec_beda_desa_skor' => 2.0,
+            'wilayah_m1_sama_kec_desa_skor' => 3.0,
+            // Subkriteria Mode 2 C4: Wilayah PNS (Cost)
+            'wilayah_m2_luar_kab_skor' => 1.0,
+            'wilayah_m2_beda_kec_skor' => 2.0,
+            'wilayah_m2_satu_kec_skor' => 3.0,
         ];
 
         $path = storage_path(self::SETTINGS_RELATIVE_PATH);
@@ -79,6 +99,22 @@ class MutasiRuleService
             'unit_lengkap_skor' => max(0.1, (float)($decoded['unit_lengkap_skor'] ?? $defaults['unit_lengkap_skor'])),
             'unit_cukup_skor' => max(0.1, (float)($decoded['unit_cukup_skor'] ?? $defaults['unit_cukup_skor'])),
             'unit_kurang_skor' => max(0.1, (float)($decoded['unit_kurang_skor'] ?? $defaults['unit_kurang_skor'])),
+            'formasi_pas_max_kuota' => max(1, (int)($decoded['formasi_pas_max_kuota'] ?? $defaults['formasi_pas_max_kuota'])),
+            'formasi_cukup_max_kuota' => max(2, (int)($decoded['formasi_cukup_max_kuota'] ?? $defaults['formasi_cukup_max_kuota'])),
+            'formasi_pas_skor' => max(0.1, (float)($decoded['formasi_pas_skor'] ?? $defaults['formasi_pas_skor'])),
+            'formasi_cukup_skor' => max(0.1, (float)($decoded['formasi_cukup_skor'] ?? $defaults['formasi_cukup_skor'])),
+            'formasi_banyak_skor' => max(0.1, (float)($decoded['formasi_banyak_skor'] ?? $defaults['formasi_banyak_skor'])),
+            'unit_tujuan_sangat_kurang_max_pct' => max(1.0, (float)($decoded['unit_tujuan_sangat_kurang_max_pct'] ?? $defaults['unit_tujuan_sangat_kurang_max_pct'])),
+            'unit_tujuan_kurang_max_pct' => max(1.0, (float)($decoded['unit_tujuan_kurang_max_pct'] ?? $defaults['unit_tujuan_kurang_max_pct'])),
+            'unit_tujuan_sangat_kurang_skor' => max(0.1, (float)($decoded['unit_tujuan_sangat_kurang_skor'] ?? $defaults['unit_tujuan_sangat_kurang_skor'])),
+            'unit_tujuan_kurang_skor' => max(0.1, (float)($decoded['unit_tujuan_kurang_skor'] ?? $defaults['unit_tujuan_kurang_skor'])),
+            'unit_tujuan_cukup_skor' => max(0.1, (float)($decoded['unit_tujuan_cukup_skor'] ?? $defaults['unit_tujuan_cukup_skor'])),
+            'wilayah_m1_beda_kec_skor' => max(0.1, (float)($decoded['wilayah_m1_beda_kec_skor'] ?? $defaults['wilayah_m1_beda_kec_skor'])),
+            'wilayah_m1_sama_kec_beda_desa_skor' => max(0.1, (float)($decoded['wilayah_m1_sama_kec_beda_desa_skor'] ?? $defaults['wilayah_m1_sama_kec_beda_desa_skor'])),
+            'wilayah_m1_sama_kec_desa_skor' => max(0.1, (float)($decoded['wilayah_m1_sama_kec_desa_skor'] ?? $defaults['wilayah_m1_sama_kec_desa_skor'])),
+            'wilayah_m2_luar_kab_skor' => max(0.1, (float)($decoded['wilayah_m2_luar_kab_skor'] ?? $defaults['wilayah_m2_luar_kab_skor'])),
+            'wilayah_m2_beda_kec_skor' => max(0.1, (float)($decoded['wilayah_m2_beda_kec_skor'] ?? $defaults['wilayah_m2_beda_kec_skor'])),
+            'wilayah_m2_satu_kec_skor' => max(0.1, (float)($decoded['wilayah_m2_satu_kec_skor'] ?? $defaults['wilayah_m2_satu_kec_skor'])),
         ];
     }
 
@@ -469,8 +505,20 @@ class MutasiRuleService
                 return "{$f->nama_jabatan}{$kls} ({$f->kuota_lowong} lowong)";
             })->values()->toArray();
 
-            $skorExcel = $kuota <= 1 ? 1.0 : ($kuota <= 3 ? 2.0 : 3.0);
-            $kategoriSkor = $kuota <= 1 ? 'Pas' : ($kuota <= 3 ? 'Cukup' : 'Tersedia Banyak');
+            $rules = self::getRules();
+            $pasMax = (int)$rules['formasi_pas_max_kuota'];
+            $cukupMax = max($pasMax + 1, (int)$rules['formasi_cukup_max_kuota']);
+
+            if ($kuota <= $pasMax) {
+                $skorExcel = (float)$rules['formasi_pas_skor'];
+                $kategoriSkor = 'Pas';
+            } elseif ($kuota <= $cukupMax) {
+                $skorExcel = (float)$rules['formasi_cukup_skor'];
+                $kategoriSkor = 'Cukup';
+            } else {
+                $skorExcel = (float)$rules['formasi_banyak_skor'];
+                $kategoriSkor = 'Tersedia Banyak';
+            }
 
             return [
                 'status' => 'Tersedia',
@@ -547,19 +595,22 @@ class MutasiRuleService
             }
         }
 
+        $rules = self::getRules();
         $rasio = $abk > 0 ? ($bezetting / $abk) : 1.0;
         $persentase = round($rasio * 100, 1);
+        $sangatKurangMax = ((float)$rules['unit_tujuan_sangat_kurang_max_pct']) / 100.0;
+        $kurangMax = max($sangatKurangMax, ((float)$rules['unit_tujuan_kurang_max_pct']) / 100.0);
 
-        if ($rasio <= 0.50 + 1e-9) {
-            $skor = 1.0;
+        if ($rasio <= $sangatKurangMax + 1e-9) {
+            $skor = (float)$rules['unit_tujuan_sangat_kurang_skor'];
             $status = 'Sangat Kurang';
             $badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
-        } elseif ($rasio <= 0.75 + 1e-9) {
-            $skor = 2.0;
+        } elseif ($rasio <= $kurangMax + 1e-9) {
+            $skor = (float)$rules['unit_tujuan_kurang_skor'];
             $status = 'Kurang';
             $badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
         } else {
-            $skor = 3.0;
+            $skor = (float)$rules['unit_tujuan_cukup_skor'];
             $status = 'Cukup';
             $badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
         }
@@ -626,18 +677,19 @@ class MutasiRuleService
             }
         }
 
+        $rules = self::getRules();
         if ($asnKec !== '' && $unitKec !== '' && $asnKec === $unitKec) {
             if ($asnDesa !== '' && $unitDesa !== '' && $asnDesa === $unitDesa) {
-                $skor = 3.0;
+                $skor = (float)$rules['wilayah_m1_sama_kec_desa_skor'];
                 $label = 'Kecamatan & Desa Sama';
                 $badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
             } else {
-                $skor = 2.0;
+                $skor = (float)$rules['wilayah_m1_sama_kec_beda_desa_skor'];
                 $label = 'Kecamatan Sama, Desa Beda';
                 $badgeClass = 'bg-blue-50 text-blue-700 border-blue-200';
             }
         } else {
-            $skor = 1.0;
+            $skor = (float)$rules['wilayah_m1_beda_kec_skor'];
             $label = 'Beda Kecamatan';
             $badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
         }
@@ -707,16 +759,17 @@ class MutasiRuleService
             $unitKec = 'indramayu';
         }
 
+        $rules = self::getRules();
         if ($asnKab !== '' && $asnKab !== $unitKab) {
-            $skor = 1.0;
+            $skor = (float)$rules['wilayah_m2_luar_kab_skor'];
             $label = 'Di luar Kabupaten';
             $badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
         } elseif ($asnKec !== '' && $asnKec === $unitKec) {
-            $skor = 3.0;
+            $skor = (float)$rules['wilayah_m2_satu_kec_skor'];
             $label = 'Satu Kecamatan';
             $badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
         } else {
-            $skor = 2.0;
+            $skor = (float)$rules['wilayah_m2_beda_kec_skor'];
             $label = 'Beda Kecamatan';
             $badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
         }
