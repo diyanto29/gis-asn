@@ -259,10 +259,9 @@
                             <th class="px-4 py-3.5">Unit Kerja Tujuan</th>
                             <th class="px-4 py-3.5 text-right">C1: Jarak (km)</th>
                             <th class="px-4 py-3.5 text-right">Jarak OSRM</th>
-                            <th class="px-4 py-3.5 text-center">C2: Masa Jabatan</th>
-                            <th class="px-4 py-3.5 text-center">C3: Masa Kerja</th>
-                            <th class="px-4 py-3.5 text-center">C4: Unit Saat Ini</th>
-                            <th class="px-4 py-3.5 text-center">Keterangan</th>
+                            <th class="px-4 py-3.5 text-center">C2: Formasi Jabatan</th>
+                            <th class="px-4 py-3.5 text-center">C3: Kebutuhan Pegawai</th>
+                            <th class="px-4 py-3.5 text-center">C4: Wilayah</th>
                             <th class="px-4 py-3.5 text-center font-mono font-bold text-blue-900">Nilai V<sub>i</sub></th>
                             <th class="px-4 py-3.5 text-center no-sort">Peta</th>
                         </tr>
@@ -298,30 +297,11 @@
                                     data-dst-lng="{{ $item['unit']->kantor_lng ?? '' }}">
                                     <span class="text-[11px] text-slate-400 italic">Menghitung...</span>
                                 </td>
-                                <td class="px-4 py-3.5 text-center text-xs whitespace-nowrap">
-                                    <div class="font-bold text-slate-800">{{ number_format($item['masa_jabatan_tahun'] ?? 0, 1) }} Thn</div>
-                                    <span class="inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">&ge; {{ $item['min_masa_jabatan_tahun'] ?? 2 }} Thn</span>
-                                </td>
-                                <td class="px-4 py-3.5 text-center text-xs whitespace-nowrap">
-                                    <div class="font-bold text-slate-800">{{ number_format($item['masa_kerja_tahun'] ?? 0, 1) }} Thn</div>
-                                    <span class="inline-block px-1.5 py-0.2 rounded text-[9px] font-bold {{ !empty($item['masa_kerja_keluar_ok']) ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200' }}">
-                                        {{ !empty($item['masa_kerja_keluar_ok']) ? 'Bisa Keluar (>'.$item['min_masa_kerja_keluar_tahun'].' Th)' : 'Dalam Daerah' }}
-                                    </span>
-                                </td>
-                                <td class="px-4 py-3.5 text-center text-xs">
-                                    @php $ue = $item['unit_asal_eval'] ?? null; @endphp
-                                    @if ($ue)
-                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $ue['badge_class'] }}">Selisih {{ $ue['selisih_abk'] ?? 0 }} &bull; {{ $ue['status'] }}</span>
-                                        <div class="text-[10px] text-slate-400 mt-0.5">Bez {{ $ue['bezetting'] }} / ABK {{ $ue['abk'] }} ({{ $ue['persentase'] }}%)</div>
-                                    @else
-                                        <span class="text-slate-400">-</span>
-                                    @endif
-                                </td>
                                 <td class="px-4 py-3.5 text-center text-xs">
                                     @php $fe = $item['formasi_eval'] ?? null; @endphp
                                     @if ($fe)
                                         <span class="inline-block px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $fe['badge_class'] }}">
-                                            {{ $fe['status'] }} (Skor {{ $fe['skor'] }})
+                                            {{ $fe['kuota_cocok'] ?? 0 }} Lowong (Skor {{ (int)($fe['skor'] ?? 0) }})
                                         </span>
                                         @if (!empty($fe['labels']))
                                             <div class="mt-1 flex flex-wrap justify-center gap-1">
@@ -331,7 +311,29 @@
                                             </div>
                                         @endif
                                     @else
-                                        <span class="text-slate-400">Tidak Tersedia</span>
+                                        <span class="text-slate-400">-</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3.5 text-center text-xs">
+                                    @php $ke = $item['kebutuhan_tujuan_eval'] ?? null; @endphp
+                                    @if ($ke)
+                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $ke['badge_class'] }}">
+                                            {{ $ke['status'] }} (Skor {{ (int)($ke['skor'] ?? 0) }})
+                                        </span>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">Bez {{ $ke['bezetting'] }} / ABK {{ $ke['abk'] }} ({{ $ke['persentase'] }}%)</div>
+                                    @else
+                                        <span class="text-slate-400">-</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3.5 text-center text-xs">
+                                    @php $we = $item['wilayah_eval'] ?? null; @endphp
+                                    @if ($we)
+                                        <span class="px-2 py-0.5 rounded-full font-bold border text-[10px] {{ $we['badge_class'] }}">
+                                            {{ $we['label'] }} (Skor {{ (int)($we['skor'] ?? 0) }})
+                                        </span>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">{{ $we['unit_desa'] }} / {{ $we['unit_kec'] }}</div>
+                                    @else
+                                        <span class="text-slate-400">-</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3.5 text-center font-mono font-bold text-xs text-blue-900">{{ number_format($item['vi'], 4) }}</td>

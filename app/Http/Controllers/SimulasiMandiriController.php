@@ -93,7 +93,7 @@ class SimulasiMandiriController extends Controller
             $filteredUnits = $matchingUnits;
         }
 
-        // Bentuk matriks 5 kriteria TOPSIS (C1-C5) untuk seluruh unit terpilih
+        // Bentuk matriks 4 kriteria TOPSIS Mode 1 (sesuai Excel Revisi PNS -> Unit Kerja)
         $alternatives = [];
         foreach ($filteredUnits as $row) {
             $unit = $row['unit'];
@@ -101,6 +101,8 @@ class SimulasiMandiriController extends Controller
 
             $hematJarak = round(max(0.0, (float)$asn->jarak_ke_kantor_km - $jarakBaru), 2);
             $formasiEval = $row['formasi_eval'];
+            $kebutuhanTujuanEval = $this->mutasiRule->evaluasiKebutuhanUnitTujuan($unit, $unitStats);
+            $wilayahEval = $this->mutasiRule->evaluasiKesesuaianWilayah($asn, $unit);
 
             $formasiTersedia = !empty($formasiEval['labels'])
                 ? $formasiEval['labels']
@@ -117,12 +119,11 @@ class SimulasiMandiriController extends Controller
                 'c3_hemat' => (float)$hematJarak,
                 'formasi_tersedia' => $formasiTersedia,
 
-                // Matriks Kriteria TOPSIS Mode 1 (C1-C4 aktif default; C5 Formasi opsional ON/OFF)
+                // 4 Kriteria TOPSIS Mode 1 sesuai acuan Excel
                 'C1' => (float)$jarakBaru,
-                'C2' => (float)$kelayakan['masa_jabatan_tahun'],
-                'C3' => (float)$kelayakan['masa_kerja_tahun'],
-                'C4' => (float)$unitAsalEval['skor'],
-                'C5' => (float)$formasiEval['skor'],
+                'C2' => (float)$formasiEval['skor'],
+                'C3' => (float)$kebutuhanTujuanEval['skor'],
+                'C4' => (float)$wilayahEval['skor'],
             ];
         }
 
@@ -144,8 +145,8 @@ class SimulasiMandiriController extends Controller
             $criteria = [
                 'C1' => ['bobot' => 0.35, 'atribut' => 'cost'],
                 'C2' => ['bobot' => 0.20, 'atribut' => 'benefit'],
-                'C3' => ['bobot' => 0.15, 'atribut' => 'benefit'],
-                'C4' => ['bobot' => 0.30, 'atribut' => 'cost'],
+                'C3' => ['bobot' => 0.20, 'atribut' => 'cost'],
+                'C4' => ['bobot' => 0.25, 'atribut' => 'benefit'],
             ];
         }
 

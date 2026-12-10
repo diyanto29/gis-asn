@@ -92,11 +92,16 @@ class TopsisService
         // LANGKAH 2: Membentuk Matriks Ternormalisasi (R) & Matriks Terbobot (Y)
         // Formula: r_ij = x_ij / divisor_j
         // Formula: y_ij = r_ij * w_j
-        // Nilai dibulatkan hingga 6 desimal untuk menjaga presisi floating point.
+        // Perhitungan internal menggunakan presisi floating-point penuh (seperti Excel)
+        // dan baru dibulatkan saat dikembalikan untuk tampilan agar nol galat akumulasi.
         // =========================================================================
+        $rawMatrixR = [];
+        $rawMatrixY = [];
         $matrixR = [];
         $matrixY = [];
         foreach ($alternatives as $i => $alt) {
+            $rawRowR = [];
+            $rawRowY = [];
             $rowR = [];
             $rowY = [];
             foreach ($criteria as $code => $crit) {
@@ -104,9 +109,13 @@ class TopsisService
                 $rVal = $rawVal / $divisors[$code];
                 $yVal = $rVal * (float)$crit['bobot'];
 
+                $rawRowR[$code] = $rVal;
+                $rawRowY[$code] = $yVal;
                 $rowR[$code] = round($rVal, 6);
                 $rowY[$code] = round($yVal, 6);
             }
+            $rawMatrixR[$i] = $rawRowR;
+            $rawMatrixY[$i] = $rawRowY;
             $matrixR[$i] = $rowR;
             $matrixY[$i] = $rowY;
         }
@@ -116,22 +125,26 @@ class TopsisService
         // - Kriteria BENEFIT : A+ mengambil nilai MAX(y_ij), A- mengambil nilai MIN(y_ij)
         // - Kriteria COST    : A+ mengambil nilai MIN(y_ij), A- mengambil nilai MAX(y_ij)
         // =========================================================================
+        $rawIdealPositive = [];
+        $rawIdealNegative = [];
         $idealPositive = [];
         $idealNegative = [];
 
         foreach ($criteria as $code => $crit) {
-            $columnY = array_column($matrixY, $code);
+            $columnY = array_column($rawMatrixY, $code);
             $isCost = (strtolower($crit['atribut']) === 'cost');
 
             if ($isCost) {
-                // Untuk kriteria biaya (jarak): nilai terkecil adalah yang paling ideal
-                $idealPositive[$code] = min($columnY);
-                $idealNegative[$code] = max($columnY);
+                // Untuk kriteria biaya (cost): nilai terkecil adalah yang paling ideal
+                $rawIdealPositive[$code] = min($columnY);
+                $rawIdealNegative[$code] = max($columnY);
             } else {
-                // Untuk kriteria keuntungan (masa kerja, formasi): nilai terbesar adalah ideal
-                $idealPositive[$code] = max($columnY);
-                $idealNegative[$code] = min($columnY);
+                // Untuk kriteria keuntungan (benefit): nilai terbesar adalah ideal
+                $rawIdealPositive[$code] = max($columnY);
+                $rawIdealNegative[$code] = min($columnY);
             }
+            $idealPositive[$code] = round($rawIdealPositive[$code], 6);
+            $idealNegative[$code] = round($rawIdealNegative[$code], 6);
         }
 
         // =========================================================================
@@ -149,9 +162,9 @@ class TopsisService
             $distNegativeSq = 0.0;
 
             foreach ($criteria as $code => $crit) {
-                $yVal = $matrixY[$i][$code];
-                $distPositiveSq += pow($yVal - $idealPositive[$code], 2);
-                $distNegativeSq += pow($yVal - $idealNegative[$code], 2);
+                $yVal = $rawMatrixY[$i][$code];
+                $distPositiveSq += pow($yVal - $rawIdealPositive[$code], 2);
+                $distNegativeSq += pow($yVal - $rawIdealNegative[$code], 2);
             }
 
             $dPositive = sqrt($distPositiveSq);

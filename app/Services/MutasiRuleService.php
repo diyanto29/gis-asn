@@ -469,9 +469,13 @@ class MutasiRuleService
                 return "{$f->nama_jabatan}{$kls} ({$f->kuota_lowong} lowong)";
             })->values()->toArray();
 
+            $skorExcel = $kuota <= 1 ? 1.0 : ($kuota <= 3 ? 2.0 : 3.0);
+            $kategoriSkor = $kuota <= 1 ? 'Pas' : ($kuota <= 3 ? 'Cukup' : 'Tersedia Banyak');
+
             return [
                 'status' => 'Tersedia',
-                'skor' => 2.0,
+                'skor' => $skorExcel,
+                'kategori_skor' => $kategoriSkor,
                 'kuota_cocok' => $kuota,
                 'labels' => $labels,
                 'badge_class' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -494,6 +498,7 @@ class MutasiRuleService
             return [
                 'status' => 'Penuh',
                 'skor' => 1.0,
+                'kategori_skor' => 'Penuh',
                 'kuota_cocok' => 0,
                 'labels' => $labels,
                 'badge_class' => 'bg-amber-50 text-amber-700 border-amber-200',
@@ -504,9 +509,147 @@ class MutasiRuleService
         return [
             'status' => 'Tidak Tersedia',
             'skor' => 0.0,
+            'kategori_skor' => 'Tidak Tersedia',
             'kuota_cocok' => 0,
             'labels' => [],
             'badge_class' => 'bg-slate-100 text-slate-600 border-slate-200',
+        ];
+    }
+
+    /**
+     * Mengevaluasi Kebutuhan Pegawai Unit Kerja Tujuan (Kriteria C3 Mode 1 — Atribut COST).
+     *
+     * FORMULASI EXCEL ACUAN (TOPSIS_Rekomendasi_PNS_Mencari_unit_Kerja_revisi.xlsx):
+     *   persentase = Bezetting / ABK
+     *   - <= 50% (0.50) : Sangat Kurang -> Skor 1 (paling diprioritaskan menerima mutasi masuk)
+     *   - <= 75% (0.75) : Kurang        -> Skor 2
+     *   - >  75%        : Cukup         -> Skor 3
+     *
+     * @param UnitKerja $unit
+     * @param array<int, array{bezetting:int, abk:int}>|null $unitStatsCache
+     * @return array{bezetting:int, abk:int, persentase:float, status:string, skor:float, badge_class:string}
+     */
+    public function evaluasiKebutuhanUnitTujuan(UnitKerja $unit, ?array $unitStatsCache = null): array
+    {
+        if ($unitStatsCache !== null && isset($unitStatsCache[$unit->id])) {
+            $bezetting = (int)$unitStatsCache[$unit->id]['bezetting'];
+            $abk = (int)$unitStatsCache[$unit->id]['abk'];
+        } else {
+            $agg = FormasiJabatan::where('id_unit_kerja', $unit->id)
+                ->selectRaw('COALESCE(SUM(bezetting_riil), 0) as total_bezetting, COALESCE(SUM(kebutuhan_abk), 0) as total_abk')
+                ->first();
+            $bezetting = (int)($agg->total_bezetting ?? 0);
+            $abk = (int)($agg->total_abk ?? 0);
+
+            if ($abk === 0 && ($unit->kebutuhan_abk > 0 || $unit->bezetting_saat_ini > 0)) {
+                $bezetting = (int)$unit->bezetting_saat_ini;
+                $abk = (int)$unit->kebutuhan_abk;
+            }
+        }
+
+        $rasio = $abk > 0 ? ($bezetting / $abk) : 1.0;
+        $persentase = round($rasio * 100, 1);
+
+        if ($rasio <= 0.50 + 1e-9) {
+            $skor = 1.0;
+            $status = 'Sangat Kurang';
+            $badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
+        } elseif ($rasio <= 0.75 + 1e-9) {
+            $skor = 2.0;
+            $status = 'Kurang';
+            $badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
+        } else {
+            $skor = 3.0;
+            $status = 'Cukup';
+            $badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        }
+
+        return [
+            'bezetting' => $bezetting,
+            'abk' => $abk,
+            'persentase' => $persentase,
+            'status' => $status,
+            'skor' => $skor,
+            'badge_class' => $badgeClass,
+        ];
+    }
+
+    /**
+     * Mengevaluasi Kesesuaian Wilayah antara domisili PNS dan Unit Kerja Tujuan (Kriteria C4 Mode 1 — Atribut BENEFIT).
+     *
+     * FORMULASI EXCEL ACUAN (=IF(KecUnit<>KecPNS, 1, IF(DesaUnit<>DesaPNS, 2, 3))):
+     *   - Beda Kecamatan                         -> Skor 1
+     *   - Kecamatan Sama, Kelurahan/Desa Beda    -> Skor 2
+     *   - Kecamatan dan Kelurahan/Desa Sama      -> Skor 3
+     *
+     * @return array{skor:float, label:string, unit_kec:string, unit_desa:string, asn_kec:string, asn_desa:string, badge_class:string}
+     */
+    public function evaluasiKesesuaianWilayah(AsnMaster $asn, UnitKerja $unit): array
+    {
+        $norm = static function (?string $str): string {
+            if (!$str) {
+                return '';
+            }
+            $s = mb_strtolower(trim($str));
+            $s = preg_replace('/^(kec\.?|kecamatan|kel\.?\/desa|kel\.?|kelurahan|desa|ds\.?)\s+/i', '', $s);
+            return trim(preg_replace('/\s+/', ' ', $s));
+        };
+
+        $asnKec = $norm($asn->kecamatan);
+        $asnDesa = $norm($asn->kelurahan_desa);
+
+        // Fallback parse desa/kecamatan dari alamat_detail PNS jika kolom terpisah kosong
+        if ((!$asnKec || !$asnDesa) && !empty($asn->alamat_detail)) {
+            if (!$asnDesa && preg_match('/(?:kel\.?\/desa|kelurahan|desa)\s+([^,]+)/i', $asn->alamat_detail, $m)) {
+                $asnDesa = $norm($m[1]);
+            }
+            if (!$asnKec && preg_match('/(?:kec\.?|kecamatan)\s+([^,]+)/i', $asn->alamat_detail, $m)) {
+                $asnKec = $norm($m[1]);
+            }
+        }
+
+        $unitKec = $norm($unit->kecamatan);
+        $unitDesa = $norm($unit->kelurahan_desa);
+
+        // Fallback parse dari alamat_kantor unit jika kolom kecamatan/kelurahan_desa belum diisi
+        if ((!$unitKec || !$unitDesa) && !empty($unit->alamat_kantor)) {
+            $parts = array_values(array_filter(array_map('trim', explode(',', $unit->alamat_kantor))));
+            if (count($parts) >= 4) {
+                if (!$unitKec) {
+                    $unitKec = $norm($parts[count($parts) - 3]);
+                }
+                if (!$unitDesa) {
+                    $unitDesa = $norm($parts[count($parts) - 4]);
+                }
+            } elseif (!$unitKec && preg_match('/(?:kec\.?|kecamatan)\s+([^,]+)/i', $unit->alamat_kantor, $m)) {
+                $unitKec = $norm($m[1]);
+            }
+        }
+
+        if ($asnKec !== '' && $unitKec !== '' && $asnKec === $unitKec) {
+            if ($asnDesa !== '' && $unitDesa !== '' && $asnDesa === $unitDesa) {
+                $skor = 3.0;
+                $label = 'Kecamatan & Desa Sama';
+                $badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+            } else {
+                $skor = 2.0;
+                $label = 'Kecamatan Sama, Desa Beda';
+                $badgeClass = 'bg-blue-50 text-blue-700 border-blue-200';
+            }
+        } else {
+            $skor = 1.0;
+            $label = 'Beda Kecamatan';
+            $badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+        }
+
+        return [
+            'skor' => $skor,
+            'label' => $label,
+            'unit_kec' => $unit->kecamatan ?: ($unitKec ? ucwords($unitKec) : '-'),
+            'unit_desa' => $unit->kelurahan_desa ?: ($unitDesa ? ucwords($unitDesa) : '-'),
+            'asn_kec' => $asn->kecamatan ?: ($asnKec ? ucwords($asnKec) : '-'),
+            'asn_desa' => $asn->kelurahan_desa ?: ($asnDesa ? ucwords($asnDesa) : '-'),
+            'badge_class' => $badgeClass,
         ];
     }
 

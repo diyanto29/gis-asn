@@ -108,7 +108,8 @@ class TopsisController extends Controller
         $alternativesList = [];
         $rules = MutasiRuleService::getRules();
         $defaultRadiusKm = (float)($rules['radius_terdekat_km'] ?? 10.0);
-        $radiusParam = $request->get('radius', (string)$defaultRadiusKm);
+        // Default 'all' agar seluruh unit dengan formasi cocok tampil utuh seperti acuan Excel Mode 1
+        $radiusParam = $request->get('radius', 'all');
 
         if ($selectedAsnId) {
             $selectedAsn = AsnMaster::with(['unitSaatIni', 'masterJabatan', 'formasiJabatan'])->findOrFail($selectedAsnId);
@@ -173,6 +174,8 @@ class TopsisController extends Controller
                 $unit = $row['unit'];
                 $jarakBaru = (float)$row['jarak'];
                 $formasiEval = $row['formasi_eval'];
+                $kebutuhanTujuanEval = $this->mutasiRule->evaluasiKebutuhanUnitTujuan($unit, $unitStats);
+                $wilayahEval = $this->mutasiRule->evaluasiKesesuaianWilayah($selectedAsn, $unit);
 
                 $jarakLama = (float)($selectedAsn->jarak_ke_kantor_km ?: 15.0);
                 $hematJarak = round(max(0, $jarakLama - $jarakBaru), 2);
@@ -191,14 +194,15 @@ class TopsisController extends Controller
                     'kuota_cocok' => $formasiEval['kuota_cocok'],
                     'formasi_cocok' => $formasiEval['labels'],
                     'formasi_eval' => $formasiEval,
+                    'kebutuhan_tujuan_eval' => $kebutuhanTujuanEval,
+                    'wilayah_eval' => $wilayahEval,
                     'unit_asal_eval' => $unitAsalEval,
 
-                    // Matriks Kriteria TOPSIS Mode 1 (C1-C4 aktif default; C5 Formasi opsional ON/OFF)
-                    'C1' => (float)$jarakBaru,                       // Cost: Jarak
-                    'C2' => (float)$kelayakan['masa_jabatan_tahun'], // Benefit: Masa Jabatan
-                    'C3' => (float)$kelayakan['masa_kerja_tahun'],   // Benefit: Masa Kerja
-                    'C4' => (float)$unitAsalEval['skor'],            // Cost: Selisih ABK - Bezetting (mendekati 0 = prioritas)
-                    'C5' => (float)$formasiEval['skor'],             // Benefit (Opsional ON/OFF): Formasi (2=Tersedia, 1=Penuh, 0=Tidak Tersedia)
+                    // Matriks 4 Kriteria TOPSIS Mode 1 (sesuai Excel Revisi PNS -> Unit Kerja):
+                    'C1' => (float)$jarakBaru,                    // Cost (0.35): Jarak (km)
+                    'C2' => (float)$formasiEval['skor'],          // Benefit (0.20): Formasi Jabatan (<=1:1, 2-3:2, >3:3)
+                    'C3' => (float)$kebutuhanTujuanEval['skor'],  // Cost (0.20): Kebutuhan Pegawai Unit Tujuan (<=50%:1, <=75%:2, >75%:3)
+                    'C4' => (float)$wilayahEval['skor'],          // Benefit (0.25): Wilayah (Beda Kec:1, Sama Kec:2, Sama Kec&Desa:3)
                 ];
 
                 $unitDetails[$unit->id] = $unit;
@@ -245,6 +249,8 @@ class TopsisController extends Controller
                     $item['has_formasi'] = ($altInfo['kuota_cocok'] ?? 0) > 0 ? 1 : 0;
                     $item['formasi_cocok'] = $altInfo['formasi_cocok'] ?? [];
                     $item['formasi_eval'] = $altInfo['formasi_eval'] ?? null;
+                    $item['kebutuhan_tujuan_eval'] = $altInfo['kebutuhan_tujuan_eval'] ?? null;
+                    $item['wilayah_eval'] = $altInfo['wilayah_eval'] ?? null;
                     $item['unit_asal_eval'] = $altInfo['unit_asal_eval'] ?? $unitAsalEval;
                 }
                 unset($item);
@@ -314,9 +320,10 @@ class TopsisController extends Controller
 
             foreach ($candidateAsns as $asn) {
                 $kelayakan = $this->mutasiRule->cekKelayakanAsn($asn);
+                // Seluruh PNS di unit terpilih masuk matriks TOPSIS Mode 2 (sesuai Excel acuan BKPSDM);
+                // status syarat masa jabatan tetap dicatat sebagai informasi kelayakan.
                 if (!$kelayakan['masa_jabatan_ok']) {
                     $skippedMasaJabatan++;
-                    continue;
                 }
 
                 $jarakKeDinas = ($selectedUnit->kantor_lat && $selectedUnit->kantor_lng)
@@ -555,18 +562,18 @@ class TopsisController extends Controller
             $asn = $data['selectedAsn'];
             $rows = [];
             foreach ($ranked as $item) {
-                $ue = $item['unit_asal_eval'] ?? [];
                 $fe = $item['formasi_eval'] ?? [];
+                $ke = $item['kebutuhan_tujuan_eval'] ?? [];
+                $we = $item['wilayah_eval'] ?? [];
                 $rows[] = [
                     'rank' => $item['rank'],
                     'alternatif' => $item['unit']->nama_unit ?? '-',
                     'sub_info' => $item['unit']->kategori ?? '-',
                     'c1_jarak' => $item['jarak_baru_km'] ?? 0,
                     'hemat_jarak' => $item['hemat_jarak_km'] ?? 0,
-                    'c2_masa_jabatan' => $item['masa_jabatan_tahun'] ?? 0,
-                    'c3_masa_kerja' => $item['masa_kerja_tahun'] ?? 0,
-                    'c4_formasi' => ($fe['status'] ?? '-') . (!empty($fe['labels']) ? ' — ' . implode('; ', $fe['labels']) : ''),
-                    'c5_unit_asal' => isset($ue['status']) ? "Selisih " . ($ue['selisih_abk'] ?? 0) . " — {$ue['status']} ({$ue['persentase']}%, Bez {$ue['bezetting']}/ABK {$ue['abk']})" : '-',
+                    'c2_formasi' => ($fe['kuota_cocok'] ?? 0) . ' lowong (Skor ' . (int)($fe['skor'] ?? 0) . ')' . (!empty($fe['labels']) ? ' — ' . implode('; ', $fe['labels']) : ''),
+                    'c3_kebutuhan_unit' => isset($ke['persentase']) ? "{$ke['persentase']}% — {$ke['status']} (Skor " . (int)($ke['skor'] ?? 0) . ", Bez {$ke['bezetting']}/ABK {$ke['abk']})" : '-',
+                    'c4_wilayah' => isset($we['label']) ? "{$we['unit_desa']} / {$we['unit_kec']} ({$we['label']}, Skor " . (int)($we['skor'] ?? 0) . ')' : '-',
                     'd_positive' => $item['d_positive'] ?? 0,
                     'd_negative' => $item['d_negative'] ?? 0,
                     'vi' => $item['vi'] ?? 0,

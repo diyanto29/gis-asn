@@ -94,13 +94,14 @@
                     <th>{{ $isMode1 ? 'Unit Kerja Tujuan' : 'Pegawai PNS' }}</th>
                     <th>{{ $isMode1 ? 'Kategori' : 'Jabatan' }}</th>
                     <th class="num">C1: Jarak (Km)</th>
-                    <th class="num">C2: Masa Jabatan</th>
-                    <th class="num">C3: Masa Kerja</th>
                     @if ($isMode1)
-                        <th>C4: Unit Saat Ini</th>
-                        <th>Keterangan</th>
+                        <th>C2: Formasi Jabatan</th>
+                        <th>C3: Kebutuhan Pegawai</th>
+                        <th>C4: Wilayah</th>
                     @else
-                        <th>C4: Unit Saat Ini</th>
+                        <th class="num">C2: Masa Jabatan</th>
+                        <th class="num">C3: Masa Kerja</th>
+                        <th>C4: Kebutuhan Org. Awal</th>
                     @endif
                     <th class="num">D<sup>+</sup></th>
                     <th class="num">D<sup>&minus;</sup></th>
@@ -114,12 +115,13 @@
                         <td>{{ $row['alternatif'] ?? '-' }}</td>
                         <td>{{ $row['sub_info'] ?? '-' }}</td>
                         <td class="num">{{ number_format((float)($row['c1_jarak'] ?? 0), 2) }}</td>
-                        <td class="num">{{ number_format((float)($row['c2_masa_jabatan'] ?? 0), 1) }} Th</td>
-                        <td class="num">{{ number_format((float)($row['c3_masa_kerja'] ?? 0), 1) }} Th</td>
                         @if ($isMode1)
-                            <td>{{ $row['c5_unit_asal'] ?? $row['c4_unit_asal'] ?? '-' }}</td>
-                            <td>{{ $row['c4_formasi'] ?? '-' }}</td>
+                            <td>{{ $row['c2_formasi'] ?? ($row['c4_formasi'] ?? '-') }}</td>
+                            <td>{{ $row['c3_kebutuhan_unit'] ?? ($row['c5_unit_asal'] ?? '-') }}</td>
+                            <td>{{ $row['c4_wilayah'] ?? '-' }}</td>
                         @else
+                            <td class="num">{{ number_format((float)($row['c2_masa_jabatan'] ?? 0), 2) }} Th</td>
+                            <td class="num">{{ number_format((float)($row['c3_masa_kerja'] ?? 0), 2) }} Th</td>
                             <td>{{ $row['c4_unit_asal'] ?? '-' }}</td>
                         @endif
                         <td class="num">{{ number_format((float)($row['d_positive'] ?? 0), 4) }}</td>
