@@ -85,14 +85,31 @@ class TopsisController extends Controller
     }
 
     /**
+     * Memvalidasi & mengambil tanggal cut-off acuan perhitungan Masa Jabatan & Masa Kerja (Y-m-d).
+     */
+    protected function resolveCutOffDate(Request $request): string
+    {
+        $raw = trim((string)$request->input('tanggal_cutoff', ''));
+        if ($raw !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $raw)) {
+            $dt = \DateTimeImmutable::createFromFormat('Y-m-d', $raw);
+            if ($dt && $dt->format('Y-m-d') === $raw) {
+                return $raw;
+            }
+        }
+
+        return date('Y-m-d');
+    }
+
+    /**
      * =========================================================================
-     * BUILDER MODE 1: REKOMENDASI SPK "PNS TO DINAS" (5 KRITERIA)
+     * BUILDER MODE 1: REKOMENDASI SPK "PNS TO DINAS" (4 KRITERIA)
      * =========================================================================
      */
     protected function buildPnsToDinasData(Request $request): array
     {
         $asnList = AsnMaster::with(['unitSaatIni', 'masterJabatan'])->orderBy('nama')->get();
         $selectedAsnId = $request->get('asn_id');
+        $cutOffDate = $this->resolveCutOffDate($request);
 
         $kriteriaModels = TopsisKriteria::where('kategori_mode', 'pns_to_dinas')
             ->where('is_active', true)
@@ -115,7 +132,7 @@ class TopsisController extends Controller
             $selectedAsn = AsnMaster::with(['unitSaatIni', 'masterJabatan', 'formasiJabatan'])->findOrFail($selectedAsnId);
 
             $unitStats = $this->mutasiRule->getAllUnitStats();
-            $kelayakan = $this->mutasiRule->cekKelayakanAsn($selectedAsn);
+            $kelayakan = $this->mutasiRule->cekKelayakanAsn($selectedAsn, $cutOffDate);
             $unitAsalEval = $this->mutasiRule->evaluasiUnitAsal($selectedAsn->unitSaatIni, $unitStats);
 
             // Ambil SEMUA Unit Kerja tujuan selain unit saat ini beserta seluruh formasinya
@@ -268,7 +285,8 @@ class TopsisController extends Controller
             'unitAsalEval',
             'filterSummary',
             'defaultRadiusKm',
-            'radiusParam'
+            'radiusParam',
+            'cutOffDate'
         );
     }
 
@@ -281,6 +299,7 @@ class TopsisController extends Controller
     {
         $unitList = UnitKerja::orderBy('nama_unit')->get();
         $selectedUnitId = $request->get('unit_id');
+        $cutOffDate = $this->resolveCutOffDate($request);
 
         $kriteriaModels = TopsisKriteria::where('kategori_mode', 'dinas_to_pns')
             ->where('is_active', true)
@@ -319,7 +338,7 @@ class TopsisController extends Controller
             $skippedMasaJabatan = 0;
 
             foreach ($candidateAsns as $asn) {
-                $kelayakan = $this->mutasiRule->cekKelayakanAsn($asn);
+                $kelayakan = $this->mutasiRule->cekKelayakanAsn($asn, $cutOffDate);
                 // Seluruh PNS di unit terpilih masuk matriks TOPSIS Mode 2 (sesuai Excel acuan BKPSDM);
                 // status syarat masa jabatan tetap dicatat sebagai informasi kelayakan.
                 if (!$kelayakan['masa_jabatan_ok']) {
@@ -415,7 +434,8 @@ class TopsisController extends Controller
             'alternativesList',
             'unitTujuanEval',
             'openFormasiUnit',
-            'filterSummary'
+            'filterSummary',
+            'cutOffDate'
         );
     }
 
@@ -548,10 +568,13 @@ class TopsisController extends Controller
             'asn_id' => 'nullable|integer|exists:asn_master,id',
             'unit_id' => 'nullable|integer|exists:unit_kerja,id',
             'radius' => 'nullable|string|max:20',
+            'tanggal_cutoff' => 'nullable|date_format:Y-m-d',
             'catatan' => 'nullable|string|max:500',
         ]);
 
         $mode = $validated['mode'];
+        $cutOffDate = $this->resolveCutOffDate($request);
+        $cutOffFormatted = \Carbon\Carbon::createFromFormat('Y-m-d', $cutOffDate)->format('d/m/Y');
 
         if ($mode === 'pns_to_dinas') {
             if (empty($validated['asn_id'])) {
@@ -591,7 +614,7 @@ class TopsisController extends Controller
                 'target_id' => $asn->id,
                 'target_label' => $asn->nama . ' (NIP. ' . $asn->nip . ')',
                 'target_sublabel' => ($asn->jabatan ?? '-') . ' — ' . ($asn->unitSaatIni->nama_unit ?? '-'),
-                'radius_label' => $data['filterSummary']['radius_label'] ?? null,
+                'radius_label' => ($data['filterSummary']['radius_label'] ?? 'Formasi Sesuai') . " • Cut-Off: {$cutOffFormatted}",
                 'total_alternatif' => count($rows),
                 'top1_label' => $top1['alternatif'] ?? null,
                 'top1_vi' => $top1['vi'] ?? null,
@@ -639,7 +662,7 @@ class TopsisController extends Controller
                 'target_id' => $unit->id,
                 'target_label' => $unit->nama_unit,
                 'target_sublabel' => $unit->kategori ?? 'OPD',
-                'radius_label' => 'PNS Unit Terpilih (4 Kriteria)',
+                'radius_label' => "PNS Unit Terpilih (4 Kriteria) • Cut-Off: {$cutOffFormatted}",
                 'total_alternatif' => count($rows),
                 'top1_label' => $top1['alternatif'] ?? null,
                 'top1_vi' => $top1['vi'] ?? null,

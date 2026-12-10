@@ -88,8 +88,15 @@
                             <option value="all" {{ (string)($radiusParam ?? '') === 'all' ? 'selected' : '' }}>Semua Unit Kerja</option>
                         </select>
                     </div>
+                    <div class="sm:w-44 shrink-0">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" title="Tanggal acuan perhitungan Masa Jabatan & Masa Kerja (Cut-Off)">
+                            Tanggal Cut-Off
+                        </label>
+                        <input type="date" name="tanggal_cutoff" value="{{ $cutOffDate ?? date('Y-m-d') }}"
+                            class="w-full text-xs font-semibold font-mono rounded-xl border-slate-300 focus:border-blue-600 focus:ring-blue-600 px-2.5 py-2 border bg-white h-[42px]">
+                    </div>
                     <button type="submit" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-2 shrink-0 h-[42px]">
-                        <i data-lucide="map-pin" class="w-4 h-4"></i> Tampilkan Peta &amp; Ranking
+                        <i data-lucide="play-circle" class="w-4 h-4"></i> Jalankan SPK
                     </button>
                 </div>
             </form>
@@ -197,9 +204,12 @@
         @if ($selectedAsn && count($ranked) > 0)
         <!-- Action Bar Simpan Riwayat Laporan & Hide/Show Hasil -->
         <div class="bg-white rounded-xl border border-slate-200 px-5 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
-            <div class="text-xs text-slate-600 flex items-center gap-2">
+            <div class="text-xs text-slate-600 flex flex-wrap items-center gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
                 <span>Hasil TOPSIS siap: <strong>{{ count($ranked) }} unit</strong> teranalisis.</span>
+                <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-mono font-bold text-[10px]">
+                    Cut-Off: {{ \Carbon\Carbon::parse($cutOffDate ?? date('Y-m-d'))->format('d/m/Y') }}
+                </span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="toggleHasilSpk('hasilMode1Wrap', this)"
@@ -211,6 +221,7 @@
                     <input type="hidden" name="mode" value="pns_to_dinas">
                     <input type="hidden" name="asn_id" value="{{ $selectedAsn->id }}">
                     <input type="hidden" name="radius" value="{{ $radiusParam ?? ($defaultRadiusKm ?? 10) }}">
+                    <input type="hidden" name="tanggal_cutoff" value="{{ $cutOffDate ?? date('Y-m-d') }}">
                     <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-xs inline-flex items-center gap-1.5">
                         <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan ke Laporan (PDF / Excel)
                     </button>
@@ -481,8 +492,15 @@
                             @endforeach
                         </select>
                     </div>
+                    <div class="sm:w-44 shrink-0">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" title="Tanggal acuan perhitungan Masa Jabatan (C2) & Masa Kerja (C3)">
+                            Tanggal Cut-Off
+                        </label>
+                        <input type="date" name="tanggal_cutoff" value="{{ $cutOffDate ?? date('Y-m-d') }}"
+                            class="w-full text-xs font-semibold font-mono rounded-xl border-slate-300 focus:border-indigo-600 focus:ring-indigo-600 px-2.5 py-2 border bg-white h-[42px]">
+                    </div>
                     <button type="submit" class="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-2 shrink-0 h-[42px]">
-                        <i data-lucide="map-pin" class="w-4 h-4"></i> Tampilkan Peta &amp; Ranking PNS
+                        <i data-lucide="play-circle" class="w-4 h-4"></i> Jalankan SPK
                     </button>
                 </div>
             </form>
@@ -557,9 +575,12 @@
         @if ($selectedUnit && count($ranked) > 0)
         <!-- Action Bar Simpan Riwayat Laporan & Hide/Show Hasil Mode 2 -->
         <div class="bg-white rounded-xl border border-slate-200 px-5 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
-            <div class="text-xs text-slate-600 flex items-center gap-2">
+            <div class="text-xs text-slate-600 flex flex-wrap items-center gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
                 <span>Hasil TOPSIS siap: <strong>{{ count($ranked) }} PNS</strong> teranalisis pada unit ini.</span>
+                <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono font-bold text-[10px]">
+                    Cut-Off: {{ \Carbon\Carbon::parse($cutOffDate ?? date('Y-m-d'))->format('d/m/Y') }}
+                </span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
                 <button type="button" onclick="toggleHasilSpk('hasilMode2Wrap', this)"
@@ -570,6 +591,7 @@
                     @csrf
                     <input type="hidden" name="mode" value="dinas_to_pns">
                     <input type="hidden" name="unit_id" value="{{ $selectedUnit->id }}">
+                    <input type="hidden" name="tanggal_cutoff" value="{{ $cutOffDate ?? date('Y-m-d') }}">
                     <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-xs inline-flex items-center gap-1.5">
                         <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan ke Laporan (PDF / Excel)
                     </button>

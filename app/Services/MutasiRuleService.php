@@ -208,24 +208,30 @@ class MutasiRuleService
 
     /**
      * Menghitung Masa Jabatan PNS saat ini (dalam tahun, presisi penuh Excel YEARFRAC basis 1).
+     *
+     * @param AsnMaster $asn
+     * @param string|null $cutOffDate Tanggal cut-off acuan format Y-m-d (default: hari ini)
      */
-    public function hitungMasaJabatanTahun(AsnMaster $asn): float
+    public function hitungMasaJabatanTahun(AsnMaster $asn, ?string $cutOffDate = null): float
     {
         $tglJabatan = $asn->tgl_jabatan ?: $asn->tmt_kerja_unit;
         if (!$tglJabatan) {
             return 0.0;
         }
 
-        return $this->hitungYearFracActualActual($tglJabatan);
+        return $this->hitungYearFracActualActual($tglJabatan, $cutOffDate);
     }
 
     /**
      * Menghitung Masa Kerja PNS sejak TMT CPNS (dalam tahun, presisi penuh Excel YEARFRAC basis 1).
+     *
+     * @param AsnMaster $asn
+     * @param string|null $cutOffDate Tanggal cut-off acuan format Y-m-d (default: hari ini)
      */
-    public function hitungMasaKerjaTahun(AsnMaster $asn): float
+    public function hitungMasaKerjaTahun(AsnMaster $asn, ?string $cutOffDate = null): float
     {
         if ($asn->tgl_cpns) {
-            return $this->hitungYearFracActualActual($asn->tgl_cpns);
+            return $this->hitungYearFracActualActual($asn->tgl_cpns, $cutOffDate);
         }
 
         return (float)($asn->masa_kerja_tahun ?: $asn->masa_pengabdian_tahun);
@@ -786,18 +792,26 @@ class MutasiRuleService
     }
 
     /**
-     * Mengecek syarat mutlak masa jabatan (>= min_masa_jabatan_tahun) & masa kerja keluar instansi.
+     * Mengecek syarat mutlak masa jabatan (>= min_masa_jabatan_tahun) & masa kerja keluar instansi
+     * pada tanggal cut-off acuan yang dipilih (default: hari ini).
+     *
+     * @param AsnMaster $asn
+     * @param string|null $cutOffDate Tanggal cut-off acuan format Y-m-d
      */
-    public function cekKelayakanAsn(AsnMaster $asn): array
+    public function cekKelayakanAsn(AsnMaster $asn, ?string $cutOffDate = null): array
     {
         $rules = self::getRules();
-        $masaJabatan = $this->hitungMasaJabatanTahun($asn);
-        $masaKerja = $this->hitungMasaKerjaTahun($asn);
+        $effectiveDate = ($cutOffDate && preg_match('/^\d{4}-\d{2}-\d{2}$/', $cutOffDate))
+            ? $cutOffDate
+            : date('Y-m-d');
+        $masaJabatan = $this->hitungMasaJabatanTahun($asn, $effectiveDate);
+        $masaKerja = $this->hitungMasaKerjaTahun($asn, $effectiveDate);
 
         $masaJabatanOk = $masaJabatan >= $rules['min_masa_jabatan_tahun'];
         $masaKerjaKeluarOk = $masaKerja >= $rules['min_masa_kerja_keluar_tahun'];
 
         return [
+            'tanggal_cutoff' => $effectiveDate,
             'masa_jabatan_tahun' => $masaJabatan,
             'masa_kerja_tahun' => $masaKerja,
             'min_masa_jabatan_tahun' => $rules['min_masa_jabatan_tahun'],
@@ -805,7 +819,7 @@ class MutasiRuleService
             'masa_jabatan_ok' => $masaJabatanOk,
             'masa_kerja_keluar_ok' => $masaKerjaKeluarOk,
             'alasan_tidak_layak' => !$masaJabatanOk
-                ? "Masa jabatan saat ini ({$masaJabatan} tahun) belum memenuhi syarat mutlak minimal {$rules['min_masa_jabatan_tahun']} tahun."
+                ? "Masa jabatan per {$effectiveDate} (" . number_format($masaJabatan, 2) . " tahun) belum memenuhi syarat mutlak minimal {$rules['min_masa_jabatan_tahun']} tahun."
                 : null,
         ];
     }
