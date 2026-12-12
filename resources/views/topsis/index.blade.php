@@ -63,21 +63,21 @@
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-4">
             <form method="GET" action="{{ route('topsis.index') }}" class="space-y-4">
                 <input type="hidden" name="mode" value="pns_to_dinas">
-                <div class="flex flex-col sm:flex-row sm:items-end gap-3">
-                    <div class="flex-1">
+                <div class="flex flex-col lg:flex-row lg:items-end gap-3">
+                    <div class="flex-1 min-w-0">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                             Pilih Pegawai PNS (Target Pemohon Rotasi) <span class="text-rose-500">*</span>
                         </label>
-                        <select name="asn_id" required class="searchable-select w-full text-sm rounded-xl border-slate-300 focus:border-blue-600 focus:ring-blue-600 p-2.5 border bg-white shadow-2xs" placeholder="-- Cari Nama / NIP Pegawai PNS --">
+                        <select name="asn_id" required class="searchable-select w-full max-w-full text-sm rounded-xl border-slate-300 focus:border-blue-600 focus:ring-blue-600 p-2.5 border bg-white shadow-2xs" placeholder="-- Cari Nama / NIP Pegawai PNS --">
                             <option value="">-- Pilih salah satu Pegawai PNS --</option>
                             @foreach ($asnList as $a)
                                 <option value="{{ $a->id }}" {{ (string)$a->id === (string)request('asn_id') ? 'selected' : '' }}>
-                                    {{ $a->nama }} (NIP. {{ $a->nip }}) - {{ $a->jabatan }} [{{ $a->unitSaatIni->nama_unit ?? 'Unit Asal' }}]
+                                    {{ $a->nama }} ({{ $a->nip }})
                                 </option>
                             @endforeach
                         </select>
                     </div>
-                    <div class="sm:w-44 shrink-0">
+                    <div class="w-full sm:w-44 lg:w-44 shrink-0">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Radius Unit (C1)</label>
                         <select name="radius" class="w-full text-xs font-semibold rounded-xl border-slate-300 focus:border-blue-600 focus:ring-blue-600 p-2.5 border bg-white h-[42px]">
                             <option value="{{ $defaultRadiusKm ?? 10 }}" {{ (string)($radiusParam ?? 10) === (string)($defaultRadiusKm ?? 10) ? 'selected' : '' }}>Subkriteria (&le; {{ $defaultRadiusKm ?? 10 }} km)</option>
@@ -88,14 +88,14 @@
                             <option value="all" {{ (string)($radiusParam ?? '') === 'all' ? 'selected' : '' }}>Semua Unit Kerja</option>
                         </select>
                     </div>
-                    <div class="sm:w-44 shrink-0">
+                    <div class="w-full sm:w-40 lg:w-40 shrink-0">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" title="Tanggal acuan perhitungan Masa Jabatan & Masa Kerja (Cut-Off)">
                             Tanggal Cut-Off
                         </label>
                         <input type="date" name="tanggal_cutoff" value="{{ $cutOffDate ?? date('Y-m-d') }}"
                             class="w-full text-xs font-semibold font-mono rounded-xl border-slate-300 focus:border-blue-600 focus:ring-blue-600 px-2.5 py-2 border bg-white h-[42px]">
                     </div>
-                    <button type="submit" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-2 shrink-0 h-[42px]">
+                    <button type="submit" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-2 shrink-0 h-[42px] whitespace-nowrap">
                         <i data-lucide="play-circle" class="w-4 h-4"></i> Jalankan SPK
                     </button>
                 </div>
@@ -478,12 +478,12 @@
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-4">
             <form method="GET" action="{{ route('topsis.index') }}" class="space-y-4">
                 <input type="hidden" name="mode" value="dinas_to_pns">
-                <div class="flex flex-col sm:flex-row sm:items-end gap-3">
-                    <div class="flex-1">
+                <div class="flex flex-col lg:flex-row lg:items-end gap-3">
+                    <div class="flex-1 min-w-0">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                             Pilih Dinas / Unit Kerja (Menampilkan PNS pada Unit Tersebut) <span class="text-rose-500">*</span>
                         </label>
-                        <select name="unit_id" required class="searchable-select w-full text-sm rounded-xl border-slate-300 focus:border-blue-600 focus:ring-blue-600 p-2.5 border bg-white shadow-2xs" placeholder="-- Cari Nama Dinas / Unit Kerja --">
+                        <select name="unit_id" required class="searchable-select w-full max-w-full text-sm rounded-xl border-slate-300 focus:border-blue-600 focus:ring-blue-600 p-2.5 border bg-white shadow-2xs" placeholder="-- Cari Nama Dinas / Unit Kerja --">
                             <option value="">-- Pilih salah satu Unit Kerja / Instansi --</option>
                             @foreach ($unitList as $u)
                                 <option value="{{ $u->id }}" {{ (string)$u->id === (string)request('unit_id') ? 'selected' : '' }}>
@@ -492,14 +492,14 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="sm:w-44 shrink-0">
+                    <div class="w-full sm:w-40 lg:w-40 shrink-0">
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5" title="Tanggal acuan perhitungan Masa Jabatan (C2) & Masa Kerja (C3)">
                             Tanggal Cut-Off
                         </label>
                         <input type="date" name="tanggal_cutoff" value="{{ $cutOffDate ?? date('Y-m-d') }}"
                             class="w-full text-xs font-semibold font-mono rounded-xl border-slate-300 focus:border-indigo-600 focus:ring-indigo-600 px-2.5 py-2 border bg-white h-[42px]">
                     </div>
-                    <button type="submit" class="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-2 shrink-0 h-[42px]">
+                    <button type="submit" class="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-2 shrink-0 h-[42px] whitespace-nowrap">
                         <i data-lucide="play-circle" class="w-4 h-4"></i> Jalankan SPK
                     </button>
                 </div>
