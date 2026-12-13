@@ -99,24 +99,32 @@ class SimulasiMandiriController extends Controller
             return [
                 'unit' => $u,
                 'jarak' => (float)($route['jarak_km'] ?? 0.0),
+                'haversine_km' => (float)($route['haversine_km'] ?? 0.0),
+                'durasi_menit' => $route['durasi_menit'] ?? null,
                 'formasi_eval' => $row['formasi_eval'],
             ];
         })->sortBy('jarak')->values();
 
-        $filteredUnits = $matchingUnits->filter(function ($row) use ($radiusKm) {
-            return $row['jarak'] <= $radiusKm;
-        })->values();
-        if ($filteredUnits->isEmpty()) {
-            $filteredUnits = $matchingUnits;
-        }
+        // Samakan dengan SPK Mode 1 Admin: tampilkan seluruh unit kerja yang memiliki formasi cocok & tersedia (tanpa dipotong radius 10 km)
+        $filteredUnits = $matchingUnits;
 
-        // Bentuk matriks 4 kriteria TOPSIS Mode 1 (sesuai Excel Revisi PNS -> Unit Kerja)
+        // Hitung jarak lama (domisili -> kantor saat ini) menggunakan OSRM agar seragam dengan C1
+        $jarakLamaOsrm = ($asn->domisili_lat && $asn->domisili_lng && $asn->unitSaatIni && $asn->unitSaatIni->kantor_lat && $asn->unitSaatIni->kantor_lng)
+            ? (float)$this->osrm->calculateRoute(
+                (float)$asn->domisili_lat,
+                (float)$asn->domisili_lng,
+                (float)$asn->unitSaatIni->kantor_lat,
+                (float)$asn->unitSaatIni->kantor_lng
+            )['jarak_km']
+            : (float)$asn->jarak_ke_kantor_km;
+
+        // Bentuk matriks 4 kriteria TOPSIS Mode 1 (sesuai SPK Admin & Excel Revisi PNS -> Unit Kerja)
         $alternatives = [];
         foreach ($filteredUnits as $row) {
             $unit = $row['unit'];
             $jarakBaru = (float)$row['jarak'];
 
-            $hematJarak = round(max(0.0, (float)$asn->jarak_ke_kantor_km - $jarakBaru), 2);
+            $hematJarak = round(max(0.0, $jarakLamaOsrm - $jarakBaru), 2);
             $formasiEval = $row['formasi_eval'];
             $kebutuhanTujuanEval = $this->mutasiRule->evaluasiKebutuhanUnitTujuan($unit, $unitStats);
             $wilayahEval = $this->mutasiRule->evaluasiKesesuaianWilayah($asn, $unit);
@@ -133,10 +141,12 @@ class SimulasiMandiriController extends Controller
                 'kantor_lng' => (float)$unit->kantor_lng,
                 'kuota' => $formasiEval['kuota_cocok'],
                 'c1_jarak' => (float)$jarakBaru,
+                'haversine_km' => (float)$row['haversine_km'],
+                'durasi_menit' => $row['durasi_menit'],
                 'c3_hemat' => (float)$hematJarak,
                 'formasi_tersedia' => $formasiTersedia,
 
-                // 4 Kriteria TOPSIS Mode 1 sesuai acuan Excel
+                // 4 Kriteria TOPSIS Mode 1 sesuai acuan Excel & SPK Admin
                 'C1' => (float)$jarakBaru,
                 'C2' => (float)$formasiEval['skor'],
                 'C3' => (float)$kebutuhanTujuanEval['skor'],
@@ -177,6 +187,7 @@ class SimulasiMandiriController extends Controller
             'statusKomitmen' => $asn->status_komitmen_10_tahun,
             'kelayakan' => $kelayakan,
             'unitAsalEval' => $unitAsalEval,
+            'jarakLamaOsrm' => $jarakLamaOsrm,
             'message' => null,
         ]);
     }

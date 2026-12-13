@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PengajuanUbahLokasi;
 use App\Services\HaversineService;
+use App\Services\OsrmService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +23,8 @@ use Symfony\Component\HttpFoundation\Response;
 class VerifikasiLokasiController extends Controller
 {
     public function __construct(
-        protected HaversineService $haversine
+        protected HaversineService $haversine,
+        protected OsrmService $osrm
     ) {}
 
     /**
@@ -72,15 +74,15 @@ class VerifikasiLokasiController extends Controller
             return back()->with('error', 'Data pegawai ASN terkait tidak ditemukan.');
         }
 
-        // Hitung ulang jarak & zona secara akurat terhadap kantor saat ini
+        // Hitung ulang jarak OSRM & zona secara akurat terhadap kantor saat ini
         $jarak = $pengajuan->jarak_baru_km;
         if ($asn->unitSaatIni && $asn->unitSaatIni->kantor_lat && $asn->unitSaatIni->kantor_lng) {
-            $jarak = $this->haversine->calculateDistance(
+            $jarak = $this->osrm->calculateRoute(
                 (float)$pengajuan->lat_baru,
                 (float)$pengajuan->lng_baru,
                 (float)$asn->unitSaatIni->kantor_lat,
                 (float)$asn->unitSaatIni->kantor_lng
-            );
+            )['jarak_km'];
         }
         $zona = $this->haversine->classifyZone((float)$jarak);
 

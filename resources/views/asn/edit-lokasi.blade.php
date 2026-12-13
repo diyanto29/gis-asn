@@ -84,7 +84,7 @@
                     <div class="mt-0.5 text-amber-800">
                         Diajukan pada <strong>{{ $pendingPengajuan->created_at->format('d/m/Y H:i') }}</strong> &bull;
                         Pin Usulan: <span class="font-mono">{{ number_format($pendingPengajuan->lat_baru, 5) }}, {{ number_format($pendingPengajuan->lng_baru, 5) }}</span>
-                        ({{ number_format($pendingPengajuan->jarak_baru_km, 2) }} km).
+                        ({{ number_format($pendingPengajuan->jarak_baru_osrm_km ?? $pendingPengajuan->jarak_baru_km, 2) }} km OSRM).
                         Koordinat resmi pada profil akan berubah otomatis setelah disetujui Admin.
                     </div>
                 </div>
@@ -267,7 +267,7 @@
                         <th class="px-4 py-3">Tanggal Ajuan</th>
                         <th class="px-4 py-3">Pin Lama &rarr; Pin Baru</th>
                         <th class="px-4 py-3">Wilayah Baru</th>
-                        <th class="px-4 py-3 text-center">Jarak</th>
+                        <th class="px-4 py-3 text-center">Jarak (OSRM)</th>
                         <th class="px-4 py-3 text-center">Bukti KTP</th>
                         <th class="px-4 py-3 text-center">Status Verifikasi</th>
                         <th class="px-4 py-3">Catatan Admin</th>
@@ -288,9 +288,13 @@
                                 <div class="text-slate-400">{{ $rw->kabupaten_kota_baru ?? '' }} {{ $rw->provinsi_baru ? '— ' . $rw->provinsi_baru : '' }}</div>
                             </td>
                             <td class="px-4 py-3 text-center whitespace-nowrap">
-                                <span class="text-slate-400">{{ $rw->jarak_lama_km !== null ? number_format($rw->jarak_lama_km, 1) . ' km' : '-' }}</span>
+                                @php
+                                    $jLama = $rw->jarak_lama_osrm_km ?? $rw->jarak_lama_km;
+                                    $jBaru = $rw->jarak_baru_osrm_km ?? $rw->jarak_baru_km;
+                                @endphp
+                                <span class="text-slate-400">{{ $jLama !== null ? number_format($jLama, 2) . ' km' : '-' }}</span>
                                 <span class="mx-1">&rarr;</span>
-                                <span class="font-bold text-blue-800">{{ $rw->jarak_baru_km !== null ? number_format($rw->jarak_baru_km, 1) . ' km' : '-' }}</span>
+                                <span class="font-bold text-blue-800">{{ $jBaru !== null ? number_format($jBaru, 2) . ' km' : '-' }}</span>
                             </td>
                             <td class="px-4 py-3 text-center">
                                 @if ($rw->ktp_path)

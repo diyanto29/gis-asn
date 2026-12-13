@@ -10,6 +10,7 @@ use App\Models\PengajuanUbahLokasi;
 use App\Models\UnitKerja;
 use App\Models\User;
 use App\Services\HaversineService;
+use App\Services\OsrmService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -19,7 +20,8 @@ use Illuminate\View\View;
 class AsnController extends Controller
 {
     public function __construct(
-        protected HaversineService $haversine
+        protected HaversineService $haversine,
+        protected OsrmService $osrm
     ) {}
 
     public function index(Request $request): View
@@ -338,6 +340,41 @@ class AsnController extends Controller
             ->where('id_asn', $asn->id)
             ->latest()
             ->get();
+
+        // Hitung jarak OSRM (rute jalan raya) secara paralel & ter-cache untuk riwayat pergantian pin
+        if ($asn->unitSaatIni && $asn->unitSaatIni->kantor_lat && $asn->unitSaatIni->kantor_lng && $riwayatLokasi->isNotEmpty()) {
+            $kLat = (float)$asn->unitSaatIni->kantor_lat;
+            $kLng = (float)$asn->unitSaatIni->kantor_lng;
+            $pairs = [];
+            foreach ($riwayatLokasi as $rw) {
+                if ($rw->lat_lama && $rw->lng_lama) {
+                    $pairs["lama_{$rw->id}"] = [
+                        'lat1' => (float)$rw->lat_lama,
+                        'lng1' => (float)$rw->lng_lama,
+                        'lat2' => $kLat,
+                        'lng2' => $kLng,
+                    ];
+                }
+                if ($rw->lat_baru && $rw->lng_baru) {
+                    $pairs["baru_{$rw->id}"] = [
+                        'lat1' => (float)$rw->lat_baru,
+                        'lng1' => (float)$rw->lng_baru,
+                        'lat2' => $kLat,
+                        'lng2' => $kLng,
+                    ];
+                }
+            }
+            $osrmRes = !empty($pairs) ? $this->osrm->calculateBatchRoutes($pairs) : [];
+            foreach ($riwayatLokasi as $rw) {
+                $rw->jarak_lama_osrm_km = isset($osrmRes["lama_{$rw->id}"])
+                    ? (float)$osrmRes["lama_{$rw->id}"]['jarak_km']
+                    : $rw->jarak_lama_km;
+                $rw->jarak_baru_osrm_km = isset($osrmRes["baru_{$rw->id}"])
+                    ? (float)$osrmRes["baru_{$rw->id}"]['jarak_km']
+                    : $rw->jarak_baru_km;
+            }
+        }
+
         $pendingPengajuan = $riwayatLokasi->firstWhere('status', 'pending');
 
         return view('asn.edit-lokasi', compact('asn', 'kecamatans', 'riwayatLokasi', 'pendingPengajuan'));
@@ -375,13 +412,24 @@ class AsnController extends Controller
             'ktp_file.max' => 'Ukuran file KTP maksimal 5 MB.',
         ]);
 
-        // Hitung jarak baru ke unit kerja saat ini
-        $jarak = $this->haversine->calculateDistance(
-            (float)$validated['domisili_lat'],
-            (float)$validated['domisili_lng'],
-            (float)$asn->unitSaatIni->kantor_lat,
-            (float)$asn->unitSaatIni->kantor_lng
-        );
+        // Hitung jarak lama & jarak baru via OSRM (rute jalan raya, fallback Haversine jika offline)
+        $jarakLamaOsrm = ($asn->domisili_lat && $asn->domisili_lng && $asn->unitSaatIni && $asn->unitSaatIni->kantor_lat && $asn->unitSaatIni->kantor_lng)
+            ? $this->osrm->calculateRoute(
+                (float)$asn->domisili_lat,
+                (float)$asn->domisili_lng,
+                (float)$asn->unitSaatIni->kantor_lat,
+                (float)$asn->unitSaatIni->kantor_lng
+            )['jarak_km']
+            : (float)$asn->jarak_ke_kantor_km;
+
+        $jarak = ($asn->unitSaatIni && $asn->unitSaatIni->kantor_lat && $asn->unitSaatIni->kantor_lng)
+            ? $this->osrm->calculateRoute(
+                (float)$validated['domisili_lat'],
+                (float)$validated['domisili_lng'],
+                (float)$asn->unitSaatIni->kantor_lat,
+                (float)$asn->unitSaatIni->kantor_lng
+            )['jarak_km']
+            : 0.0;
 
         $zona = $this->haversine->classifyZone($jarak);
 
@@ -409,7 +457,7 @@ class AsnController extends Controller
                 'lat_lama' => $asn->domisili_lat,
                 'lng_lama' => $asn->domisili_lng,
                 'alamat_lama' => $alamatLama,
-                'jarak_lama_km' => $asn->jarak_ke_kantor_km,
+                'jarak_lama_km' => $jarakLamaOsrm,
                 'lat_baru' => (float)$validated['domisili_lat'],
                 'lng_baru' => (float)$validated['domisili_lng'],
                 'provinsi_baru' => $validated['provinsi'] ?? $asn->provinsi,
@@ -428,14 +476,14 @@ class AsnController extends Controller
         }
 
         // FLOW ADMIN: Langsung perbarui koordinat & catat otomatis di riwayat sebagai disetujui
-        DB::transaction(function () use ($asn, $user, $validated, $jarak, $zona, $alamatLama, $ktpPath) {
+        DB::transaction(function () use ($asn, $user, $validated, $jarakLamaOsrm, $jarak, $zona, $alamatLama, $ktpPath) {
             PengajuanUbahLokasi::create([
                 'id_asn' => $asn->id,
                 'user_id' => $user->id,
                 'lat_lama' => $asn->domisili_lat,
                 'lng_lama' => $asn->domisili_lng,
                 'alamat_lama' => $alamatLama,
-                'jarak_lama_km' => $asn->jarak_ke_kantor_km,
+                'jarak_lama_km' => $jarakLamaOsrm,
                 'lat_baru' => (float)$validated['domisili_lat'],
                 'lng_baru' => (float)$validated['domisili_lng'],
                 'provinsi_baru' => $validated['provinsi'] ?? $asn->provinsi,

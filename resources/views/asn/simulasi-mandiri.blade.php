@@ -34,7 +34,7 @@
                     <div class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-y-1 gap-x-4">
                         <span><strong>Jabatan:</strong> {{ $asn->jabatan }} ({{ ucfirst($asn->jenis_jabatan) }}@if($asn->masterJabatan?->kelas_jabatan), Kelas {{ $asn->masterJabatan->kelas_jabatan }}@endif)</span>
                         <span><strong>Kantor Saat Ini:</strong> {{ $asn->unitSaatIni->nama_unit ?? '-' }}</span>
-                        <span><strong>Jarak Lama:</strong> <span class="text-rose-600 font-bold">{{ $asn->jarak_ke_kantor_km }} km</span> ({{ ucfirst($asn->zona_jarak) }})</span>
+                        <span><strong>Jarak Lama (OSRM):</strong> <span class="text-rose-600 font-bold">{{ number_format($jarakLamaOsrm ?? $asn->jarak_ke_kantor_km, 2) }} km</span> ({{ ucfirst($asn->zona_jarak) }})</span>
                         @if(isset($kelayakan))
                         <span><strong>Masa Jabatan:</strong> <span class="font-bold {{ $kelayakan['masa_jabatan_ok'] ? 'text-emerald-700' : 'text-rose-600' }}">{{ number_format($kelayakan['masa_jabatan_tahun'], 1) }} Thn</span></span>
                         @endif
@@ -105,7 +105,7 @@
                     </span>
                     <span class="flex items-center gap-1.5">
                         <span class="w-3 h-3 rounded-full bg-slate-400 inline-block"></span>
-                        Kantor Lama ({{ $asn->jarak_ke_kantor_km }} km)
+                        Kantor Lama ({{ number_format($jarakLamaOsrm ?? $asn->jarak_ke_kantor_km, 2) }} km OSRM)
                     </span>
                     <span class="flex items-center gap-1.5">
                         <span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span>
@@ -177,12 +177,15 @@
                         <!-- Metrik Jarak & Penghematan -->
                         <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
                             <div class="p-2 bg-slate-50 rounded-lg border border-slate-100">
-                                <div class="text-[10px] text-slate-400">Jarak Baru</div>
-                                <div class="font-bold text-slate-800">{{ $unit['c1_jarak'] }} km</div>
+                                <div class="text-[10px] text-slate-400">Jarak Baru (OSRM)</div>
+                                <div class="font-bold text-blue-800">{{ number_format($unit['c1_jarak'], 2) }} km @if(!empty($unit['durasi_menit']))<span class="font-normal text-[10px] text-slate-500">(~{{ $unit['durasi_menit'] }} mnt)</span>@endif</div>
+                                @if(isset($unit['haversine_km']))
+                                    <div class="text-[10px] text-slate-400">Haversine: {{ number_format($unit['haversine_km'], 2) }} km</div>
+                                @endif
                             </div>
                             <div class="p-2 bg-emerald-50/60 rounded-lg border border-emerald-100">
-                                <div class="text-[10px] text-emerald-600">Efisiensi Jarak</div>
-                                <div class="font-bold text-emerald-700">+{{ $unit['c3_hemat'] }} km hemat</div>
+                                <div class="text-[10px] text-emerald-600">Efisiensi Jarak (OSRM)</div>
+                                <div class="font-bold text-emerald-700">+{{ number_format($unit['c3_hemat'], 2) }} km hemat</div>
                             </div>
                         </div>
 
@@ -391,7 +394,7 @@
 
         L.marker([officeLat, officeLng], { icon: oldOfficeIcon })
             .addTo(map)
-            .bindPopup(`<strong>Kantor Lama:</strong><br>{{ addslashes($asn->unitSaatIni->nama_unit ?? '') }}<br>Jarak: {{ $asn->jarak_ke_kantor_km }} km`);
+            .bindPopup(`<strong>Kantor Lama:</strong><br>{{ addslashes($asn->unitSaatIni->nama_unit ?? '') }}<br>Jarak OSRM: {{ number_format($jarakLamaOsrm ?? $asn->jarak_ke_kantor_km, 2) }} km`);
 
         // Marker Unit-Unit Rekomendasi
         alternatives.forEach(item => {
