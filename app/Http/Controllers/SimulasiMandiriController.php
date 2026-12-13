@@ -9,6 +9,7 @@ use App\Models\TopsisKriteria;
 use App\Models\UnitKerja;
 use App\Services\HaversineService;
 use App\Services\MutasiRuleService;
+use App\Services\OsrmService;
 use App\Services\TopsisService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,7 +21,7 @@ use Illuminate\View\View;
  *
  * Mengelola SPK TOPSIS Portal PNS: Rekomendasi Lokasi Penempatan Optimal
  * bagi Pegawai ASN ke Unit Kerja dengan formasi jabatan yang cocok & tersedia,
- * menggunakan 5 kriteria standar BKPSDM dan syarat mutlak (Poin 1-3).
+ * menggunakan 4 kriteria standar BKPSDM dan jarak rute jalan raya OSRM.
  *
  * @package App\Http\Controllers
  */
@@ -28,6 +29,7 @@ class SimulasiMandiriController extends Controller
 {
     public function __construct(
         protected HaversineService $haversine,
+        protected OsrmService $osrm,
         protected TopsisService $topsis,
         protected MutasiRuleService $mutasiRule
     ) {}
@@ -70,21 +72,36 @@ class SimulasiMandiriController extends Controller
             ->whereNotNull('kantor_lng')
             ->get();
 
-        $unitsEvaluated = $allCandidateUnits->map(function ($unit) use ($asn) {
-            $jarak = $this->haversine->calculateDistance(
-                (float)$asn->domisili_lat,
-                (float)$asn->domisili_lng,
-                (float)$unit->kantor_lat,
-                (float)$unit->kantor_lng
-            );
+        // STRICT FILTER: Evaluasi formasi terlebih dahulu agar OSRM hanya dipanggil untuk unit berformasi cocok
+        $matchingRaw = $allCandidateUnits->map(function ($unit) use ($asn) {
             $formasiEval = $this->mutasiRule->evaluasiFormasiUnitTujuan($asn, $unit->formasiJabatan);
-            return ['unit' => $unit, 'jarak' => $jarak, 'formasi_eval' => $formasiEval];
-        })->sortBy('jarak')->values();
-
-        // STRICT FILTER: Hanya tampilkan unit kerja yang memiliki formasi jabatan sesuai & tersedia
-        $matchingUnits = $unitsEvaluated->filter(function ($row) {
+            return ['unit' => $unit, 'formasi_eval' => $formasiEval];
+        })->filter(function ($row) {
             return ($row['formasi_eval']['status'] ?? '') === 'Tersedia';
         })->values();
+
+        // Hitung jarak rute jalan raya riil via OSRM secara paralel (fallback Haversine jika offline)
+        $osrmPairs = [];
+        foreach ($matchingRaw as $row) {
+            $u = $row['unit'];
+            $osrmPairs[$u->id] = [
+                'lat1' => (float)$asn->domisili_lat,
+                'lng1' => (float)$asn->domisili_lng,
+                'lat2' => (float)$u->kantor_lat,
+                'lng2' => (float)$u->kantor_lng,
+            ];
+        }
+        $osrmRoutes = $this->osrm->calculateBatchRoutes($osrmPairs);
+
+        $matchingUnits = $matchingRaw->map(function ($row) use ($osrmRoutes) {
+            $u = $row['unit'];
+            $route = $osrmRoutes[$u->id] ?? null;
+            return [
+                'unit' => $u,
+                'jarak' => (float)($route['jarak_km'] ?? 0.0),
+                'formasi_eval' => $row['formasi_eval'],
+            ];
+        })->sortBy('jarak')->values();
 
         $filteredUnits = $matchingUnits->filter(function ($row) use ($radiusKm) {
             return $row['jarak'] <= $radiusKm;

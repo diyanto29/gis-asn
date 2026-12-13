@@ -10,6 +10,7 @@ use App\Models\TopsisKriteria;
 use App\Models\UnitKerja;
 use App\Services\HaversineService;
 use App\Services\MutasiRuleService;
+use App\Services\OsrmService;
 use App\Services\TopsisService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,6 +22,7 @@ class TopsisController extends Controller
 {
     public function __construct(
         protected HaversineService $haversine,
+        protected OsrmService $osrm,
         protected TopsisService $topsis,
         protected MutasiRuleService $mutasiRule
     ) {}
@@ -142,32 +144,48 @@ class TopsisController extends Controller
                 ->whereNotNull('kantor_lng')
                 ->get();
 
-            // Hitung jarak & evaluasi formasi seluruh unit dari domisili PNS
-            $unitsEvaluated = $allCandidateUnits->map(function ($unit) use ($selectedAsn) {
-                $jarak = $this->haversine->calculateDistance(
-                    (float)$selectedAsn->domisili_lat,
-                    (float)$selectedAsn->domisili_lng,
-                    (float)$unit->kantor_lat,
-                    (float)$unit->kantor_lng
-                );
+            // STRICT FILTER: Evaluasi formasi terlebih dahulu agar request OSRM hanya untuk unit yang cocok & tersedia
+            $matchingRaw = $allCandidateUnits->map(function ($unit) use ($selectedAsn) {
                 $formasiEval = $this->mutasiRule->evaluasiFormasiUnitTujuan($selectedAsn, $unit->formasiJabatan);
                 return [
                     'unit' => $unit,
-                    'jarak' => $jarak,
                     'formasi_eval' => $formasiEval,
+                ];
+            })->filter(function ($row) {
+                return ($row['formasi_eval']['status'] ?? '') === 'Tersedia';
+            })->values();
+
+            // Hitung jarak rute jalan raya riil via OSRM secara paralel (dengan cache 30 hari & fallback Haversine)
+            $osrmPairs = [];
+            foreach ($matchingRaw as $row) {
+                $u = $row['unit'];
+                $osrmPairs[$u->id] = [
+                    'lat1' => (float)$selectedAsn->domisili_lat,
+                    'lng1' => (float)$selectedAsn->domisili_lng,
+                    'lat2' => (float)$u->kantor_lat,
+                    'lng2' => (float)$u->kantor_lng,
+                ];
+            }
+            $osrmRoutes = $this->osrm->calculateBatchRoutes($osrmPairs);
+
+            $matchingUnits = $matchingRaw->map(function ($row) use ($osrmRoutes) {
+                $u = $row['unit'];
+                $route = $osrmRoutes[$u->id] ?? null;
+                return [
+                    'unit' => $u,
+                    'jarak' => (float)($route['jarak_km'] ?? 0.0),
+                    'durasi_menit' => $route['durasi_menit'] ?? null,
+                    'sumber_jarak' => $route['sumber'] ?? 'osrm',
+                    'haversine_km' => (float)($route['haversine_km'] ?? 0.0),
+                    'formasi_eval' => $row['formasi_eval'],
                 ];
             })->sortBy('jarak')->values();
 
-            // STRICT FILTER: Hanya tampilkan unit kerja yang memiliki formasi jabatan sesuai & tersedia.
             // Jika filter radius aktif, prioritaskan yang berada dalam radius; jika tidak ada yang masuk radius,
             // fallback tampilkan seluruh unit yang memiliki formasi sesuai (tanpa memunculkan unit yang tidak sesuai).
             $isAllRadius = ($radiusParam === 'all');
             $activeRadiusKm = $isAllRadius ? null : max(1.0, (float)$radiusParam);
             $fallbackUsed = false;
-
-            $matchingUnits = $unitsEvaluated->filter(function ($row) {
-                return ($row['formasi_eval']['status'] ?? '') === 'Tersedia';
-            })->values();
 
             if ($isAllRadius) {
                 $filteredUnits = $matchingUnits;
@@ -231,7 +249,7 @@ class TopsisController extends Controller
                 'unit_cocok_formasi' => $unitTersediaCount,
                 'radius_label' => $isAllRadius ? 'Formasi Sesuai (Semua Jarak)' : "Formasi Sesuai (Radius ≤ {$activeRadiusKm} km)",
                 'fallback_used' => $fallbackUsed,
-                'nearest_km' => $unitsEvaluated->first()['jarak'] ?? null,
+                'nearest_km' => $matchingUnits->first()['jarak'] ?? null,
                 'aturan_match' => $this->mutasiRule->deskripsiAturanMatch($selectedAsn),
             ];
 
@@ -337,6 +355,22 @@ class TopsisController extends Controller
             $asnDetails = [];
             $skippedMasaJabatan = 0;
 
+            // Hitung jarak rute jalan raya riil via OSRM secara paralel untuk seluruh PNS unit terpilih
+            $osrmPairsMode2 = [];
+            if ($selectedUnit->kantor_lat && $selectedUnit->kantor_lng) {
+                foreach ($candidateAsns as $asn) {
+                    $osrmPairsMode2[$asn->id] = [
+                        'lat1' => (float)$asn->domisili_lat,
+                        'lng1' => (float)$asn->domisili_lng,
+                        'lat2' => (float)$selectedUnit->kantor_lat,
+                        'lng2' => (float)$selectedUnit->kantor_lng,
+                    ];
+                }
+            }
+            $osrmRoutesMode2 = !empty($osrmPairsMode2)
+                ? $this->osrm->calculateBatchRoutes($osrmPairsMode2)
+                : [];
+
             foreach ($candidateAsns as $asn) {
                 $kelayakan = $this->mutasiRule->cekKelayakanAsn($asn, $cutOffDate);
                 // Seluruh PNS di unit terpilih masuk matriks TOPSIS Mode 2 (sesuai Excel acuan BKPSDM);
@@ -345,13 +379,8 @@ class TopsisController extends Controller
                     $skippedMasaJabatan++;
                 }
 
-                $jarakKeDinas = ($selectedUnit->kantor_lat && $selectedUnit->kantor_lng)
-                    ? $this->haversine->calculateDistance(
-                        (float)$asn->domisili_lat,
-                        (float)$asn->domisili_lng,
-                        (float)$selectedUnit->kantor_lat,
-                        (float)$selectedUnit->kantor_lng
-                    )
+                $jarakKeDinas = isset($osrmRoutesMode2[$asn->id])
+                    ? (float)$osrmRoutesMode2[$asn->id]['jarak_km']
                     : (float)($asn->jarak_ke_kantor_km ?: 0.0);
 
                 $wilayahEval = $this->mutasiRule->evaluasiWilayahMode2($asn, $selectedUnit);
