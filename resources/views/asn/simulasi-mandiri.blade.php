@@ -112,8 +112,14 @@
                         Kantor Rekomendasi (ABK > 0)
                     </span>
                 </div>
-                <div class="text-slate-400 font-mono text-[10px]">
-                    OSRM Driving Route Engine
+                <div class="flex items-center gap-3">
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold cursor-pointer hover:bg-rose-50 transition select-none text-[11px]">
+                        <input type="checkbox" id="toggleHaversineSimulasi" onchange="syncHaversineSimulasi()" class="rounded border-rose-300 text-rose-600 focus:ring-rose-500 w-3.5 h-3.5">
+                        <span>Garis Haversine</span>
+                    </label>
+                    <div class="text-slate-400 font-mono text-[10px]">
+                        OSRM Driving Route Engine
+                    </div>
                 </div>
             </div>
         </div>
@@ -310,6 +316,30 @@
 <script>
     let map;
     let routePolyline = null;
+    let haversineSimLine = null;
+    let activeSimTarget = null;
+
+    function calcHavKmSim(lat1, lng1, lat2, lng2) {
+        const R = 6371.0;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLng = (lng2 - lng1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+        return (2 * R * Math.asin(Math.sqrt(a))).toFixed(2);
+    }
+
+    window.syncHaversineSimulasi = function () {
+        if (!map) return;
+        if (haversineSimLine) {
+            map.removeLayer(haversineSimLine);
+            haversineSimLine = null;
+        }
+        const cb = document.getElementById('toggleHaversineSimulasi');
+        if (!cb || !cb.checked || !activeSimTarget) return;
+        const havKm = calcHavKmSim(homeLat, homeLng, activeSimTarget.lat, activeSimTarget.lng);
+        haversineSimLine = L.polyline([[homeLat, homeLng], [activeSimTarget.lat, activeSimTarget.lng]], {
+            color: '#e11d48', weight: 3, dashArray: '7, 7', opacity: 0.9
+        }).addTo(map).bindTooltip(`Haversine (Garis Lurus): <strong>${havKm} km</strong>`, { sticky: true });
+    };
 
     const homeLat = {{ $asn->domisili_lat ?? -6.326350 }};
     const homeLng = {{ $asn->domisili_lng ?? 108.324200 }};
@@ -398,6 +428,8 @@
 
     // Menggambar Garis Rute Riil OSRM dari Rumah ke Kantor Rekomendasi
     function focusRoute(destLat, destLng, destName, distanceKm) {
+        activeSimTarget = { lat: destLat, lng: destLng, name: destName };
+        syncHaversineSimulasi();
         document.getElementById('routeStatus').innerHTML = `🚗 Menghitung rute ke ${destName}...`;
 
         const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${homeLng},${homeLat};${destLng},${destLat}?overview=full&geometries=geojson`;

@@ -225,6 +225,9 @@ class TopsisController extends Controller
                     'label_alt' => $unit->nama_unit,
                     'nama_unit' => $unit->nama_unit,
                     'jarak_baru_km' => $jarakBaru,
+                    'haversine_km' => (float)($row['haversine_km'] ?? 0.0),
+                    'durasi_menit' => $row['durasi_menit'] ?? null,
+                    'sumber_jarak' => $row['sumber_jarak'] ?? 'osrm',
                     'hemat_jarak_km' => $hematJarak,
                     'kuota_cocok' => $formasiEval['kuota_cocok'],
                     'formasi_cocok' => $formasiEval['labels'],
@@ -274,6 +277,9 @@ class TopsisController extends Controller
                     $item['unit'] = $unitDetails[$altId] ?? null;
                     $altInfo = $alternatives['unit_' . $altId] ?? null;
                     $item['jarak_baru_km'] = $altInfo['jarak_baru_km'] ?? 0;
+                    $item['haversine_km'] = $altInfo['haversine_km'] ?? 0;
+                    $item['durasi_menit'] = $altInfo['durasi_menit'] ?? null;
+                    $item['sumber_jarak'] = $altInfo['sumber_jarak'] ?? 'osrm';
                     $item['hemat_jarak_km'] = $altInfo['hemat_jarak_km'] ?? 0;
                     $item['masa_jabatan_tahun'] = $kelayakan['masa_jabatan_tahun'];
                     $item['masa_kerja_tahun'] = $kelayakan['masa_kerja_tahun'];
@@ -379,9 +385,15 @@ class TopsisController extends Controller
                     $skippedMasaJabatan++;
                 }
 
-                $jarakKeDinas = isset($osrmRoutesMode2[$asn->id])
-                    ? (float)$osrmRoutesMode2[$asn->id]['jarak_km']
+                $routeM2 = $osrmRoutesMode2[$asn->id] ?? null;
+                $jarakKeDinas = $routeM2 !== null
+                    ? (float)$routeM2['jarak_km']
                     : (float)($asn->jarak_ke_kantor_km ?: 0.0);
+                $haversineM2 = $routeM2 !== null
+                    ? (float)($routeM2['haversine_km'] ?? 0.0)
+                    : (float)($asn->jarak_ke_kantor_km ?: 0.0);
+                $durasiM2 = $routeM2['durasi_menit'] ?? null;
+                $sumberM2 = $routeM2['sumber'] ?? 'osrm';
 
                 $wilayahEval = $this->mutasiRule->evaluasiWilayahMode2($asn, $selectedUnit);
 
@@ -393,6 +405,9 @@ class TopsisController extends Controller
                     'nip' => $asn->nip,
                     'jabatan' => $asn->jabatan,
                     'jarak_ke_dinas_km' => $jarakKeDinas,
+                    'haversine_km' => $haversineM2,
+                    'durasi_menit' => $durasiM2,
+                    'sumber_jarak' => $sumberM2,
                     'hemat_jarak_km' => 0.0,
                     'masa_jabatan_tahun' => $kelayakan['masa_jabatan_tahun'],
                     'masa_kerja_tahun' => $kelayakan['masa_kerja_tahun'],
@@ -440,6 +455,9 @@ class TopsisController extends Controller
                     $item['asn'] = $asnDetails[$altId] ?? null;
                     $altInfo = $alternatives['asn_' . $altId] ?? null;
                     $item['jarak_ke_dinas_km'] = $altInfo['jarak_ke_dinas_km'] ?? 0;
+                    $item['haversine_km'] = $altInfo['haversine_km'] ?? 0;
+                    $item['durasi_menit'] = $altInfo['durasi_menit'] ?? null;
+                    $item['sumber_jarak'] = $altInfo['sumber_jarak'] ?? 'osrm';
                     $item['hemat_jarak_km'] = $altInfo['hemat_jarak_km'] ?? 0;
                     $item['masa_jabatan_tahun'] = $altInfo['masa_jabatan_tahun'] ?? 0;
                     $item['masa_kerja_tahun'] = $altInfo['masa_kerja_tahun'] ?? 0;

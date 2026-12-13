@@ -241,6 +241,10 @@
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span> Domisili PNS</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-500 inline-block"></span> Kantor Asal</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> Top 10 Dinas Rekomendasi</span>
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold cursor-pointer hover:bg-rose-50 transition select-none">
+                        <input type="checkbox" id="toggleHaversineMap1" onchange="syncHaversineLine1()" class="rounded border-rose-300 text-rose-600 focus:ring-rose-500 w-3.5 h-3.5">
+                        <span>Garis Haversine</span>
+                    </label>
                 </div>
             </div>
             <div id="spkMapPnsToDinas" style="height: 400px;" class="w-full relative z-0"></div>
@@ -268,8 +272,8 @@
                         <tr>
                             <th class="px-4 py-3.5 text-center w-12 no-sort">Rank</th>
                             <th class="px-4 py-3.5">Unit Kerja Tujuan</th>
-                            <th class="px-4 py-3.5 text-right">C1: Jarak (km)</th>
-                            <th class="px-4 py-3.5 text-right">Jarak OSRM</th>
+                            <th class="px-4 py-3.5 text-right">C1: Jarak OSRM (km)</th>
+                            <th class="px-4 py-3.5 text-right">Jarak Haversine</th>
                             <th class="px-4 py-3.5 text-center">C2: Formasi Jabatan</th>
                             <th class="px-4 py-3.5 text-center">C3: Kebutuhan Pegawai</th>
                             <th class="px-4 py-3.5 text-center">C4: Wilayah</th>
@@ -296,17 +300,16 @@
                                     <span class="inline-block mt-0.5 px-1.5 py-0.2 bg-slate-100 text-slate-600 rounded text-[10px] font-medium">{{ $item['unit']->kategori ?? 'OPD' }}</span>
                                 </td>
                                 <td class="px-4 py-3.5 text-right whitespace-nowrap text-xs">
-                                    <div class="font-bold text-slate-800">{{ number_format($item['jarak_baru_km'], 2) }} km</div>
-                                    @if ($item['hemat_jarak_km'] > 0)
+                                    <div class="font-bold text-blue-800">{{ number_format($item['jarak_baru_km'], 2) }} km</div>
+                                    @if (!empty($item['durasi_menit']))
+                                        <div class="text-[10px] text-slate-500">~{{ $item['durasi_menit'] }} mnt (OSRM)</div>
+                                    @elseif ($item['hemat_jarak_km'] > 0)
                                         <div class="text-[10px] font-bold text-emerald-600">+{{ number_format($item['hemat_jarak_km'], 2) }} km hemat</div>
                                     @endif
                                 </td>
-                                <td class="px-4 py-3.5 text-right whitespace-nowrap text-xs osrm-cell"
-                                    data-src-lat="{{ $selectedAsn->domisili_lat ?? '' }}"
-                                    data-src-lng="{{ $selectedAsn->domisili_lng ?? '' }}"
-                                    data-dst-lat="{{ $item['unit']->kantor_lat ?? '' }}"
-                                    data-dst-lng="{{ $item['unit']->kantor_lng ?? '' }}">
-                                    <span class="text-[11px] text-slate-400 italic">Menghitung...</span>
+                                <td class="px-4 py-3.5 text-right whitespace-nowrap text-xs">
+                                    <div class="font-semibold text-slate-700">{{ number_format($item['haversine_km'] ?? 0, 2) }} km</div>
+                                    <div class="text-[10px] text-slate-400">Garis Lurus</div>
                                 </td>
                                 <td class="px-4 py-3.5 text-center text-xs">
                                     @php $fe = $item['formasi_eval'] ?? null; @endphp
@@ -610,6 +613,10 @@
                 <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-700 inline-block"></span> Lokasi Kantor Dinas</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> Domisili PNS Unit Ini</span>
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold cursor-pointer hover:bg-rose-50 transition select-none">
+                        <input type="checkbox" id="toggleHaversineMap2" onchange="syncHaversineLine2()" class="rounded border-rose-300 text-rose-600 focus:ring-rose-500 w-3.5 h-3.5">
+                        <span>Garis Haversine</span>
+                    </label>
                 </div>
             </div>
             <div id="spkMapDinasToPns" style="height: 400px;" class="w-full relative z-0"></div>
@@ -638,8 +645,8 @@
                             <th class="px-4 py-3.5 text-center w-12 no-sort">Rank</th>
                             <th class="px-4 py-3.5">Pegawai PNS</th>
                             <th class="px-4 py-3.5">Jabatan &amp; Kelas</th>
-                            <th class="px-4 py-3.5 text-right">C1: Jarak (km)</th>
-                            <th class="px-4 py-3.5 text-right">Jarak OSRM</th>
+                            <th class="px-4 py-3.5 text-right">C1: Jarak OSRM (km)</th>
+                            <th class="px-4 py-3.5 text-right">Jarak Haversine</th>
                             <th class="px-4 py-3.5 text-center">C2: Masa Jabatan</th>
                             <th class="px-4 py-3.5 text-center">C3: Masa Kerja</th>
                             <th class="px-4 py-3.5 text-center">C4: Wilayah</th>
@@ -678,13 +685,15 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td class="px-4 py-3.5 text-right font-bold text-slate-800 text-xs whitespace-nowrap">{{ number_format($item['jarak_ke_dinas_km'], 2) }} km</td>
-                                <td class="px-4 py-3.5 text-right whitespace-nowrap text-xs osrm-cell"
-                                    data-src-lat="{{ $item['asn']->domisili_lat ?? '' }}"
-                                    data-src-lng="{{ $item['asn']->domisili_lng ?? '' }}"
-                                    data-dst-lat="{{ $selectedUnit->kantor_lat ?? '' }}"
-                                    data-dst-lng="{{ $selectedUnit->kantor_lng ?? '' }}">
-                                    <span class="text-[11px] text-slate-400 italic">Menghitung...</span>
+                                <td class="px-4 py-3.5 text-right whitespace-nowrap text-xs">
+                                    <div class="font-bold text-indigo-800">{{ number_format($item['jarak_ke_dinas_km'], 2) }} km</div>
+                                    @if (!empty($item['durasi_menit']))
+                                        <div class="text-[10px] text-slate-500">~{{ $item['durasi_menit'] }} mnt (OSRM)</div>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3.5 text-right whitespace-nowrap text-xs">
+                                    <div class="font-semibold text-slate-700">{{ number_format($item['haversine_km'] ?? 0, 2) }} km</div>
+                                    <div class="text-[10px] text-slate-400">Garis Lurus</div>
                                 </td>
                                 <td class="px-4 py-3.5 text-center text-xs whitespace-nowrap">
                                     <div class="font-bold text-slate-800">{{ number_format($item['masa_jabatan_tahun'], 1) }} Thn</div>
@@ -762,9 +771,31 @@
 @if ($activeMode === 'pns_to_dinas' && $selectedAsn && count($ranked) > 0)
 @push('scripts')
 <script>
-    let spkMap1, activeHighlightLine1, activeHighlightMarker1;
+    let spkMap1, activeHighlightLine1, activeHighlightMarker1, activeHaversineLine1, activeTarget1 = null;
     const pnsHomeLat = {{ $selectedAsn->domisili_lat ?? -6.32635 }};
     const pnsHomeLng = {{ $selectedAsn->domisili_lng ?? 108.32042 }};
+
+    function calcHaversineKm(lat1, lng1, lat2, lng2) {
+        const R = 6371.0;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLng = (lng2 - lng1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+        return (2 * R * Math.asin(Math.sqrt(a))).toFixed(2);
+    }
+
+    window.syncHaversineLine1 = function () {
+        if (!spkMap1) return;
+        if (activeHaversineLine1) {
+            spkMap1.removeLayer(activeHaversineLine1);
+            activeHaversineLine1 = null;
+        }
+        const cb = document.getElementById('toggleHaversineMap1');
+        if (!cb || !cb.checked || !activeTarget1) return;
+        const havKm = calcHaversineKm(pnsHomeLat, pnsHomeLng, activeTarget1.lat, activeTarget1.lng);
+        activeHaversineLine1 = L.polyline([[pnsHomeLat, pnsHomeLng], [activeTarget1.lat, activeTarget1.lng]], {
+            color: '#e11d48', weight: 3, dashArray: '7, 7', opacity: 0.9
+        }).addTo(spkMap1).bindTooltip(`Haversine (Garis Lurus): <strong>${havKm} km</strong>`, { sticky: true });
+    };
 
     document.addEventListener('DOMContentLoaded', function () {
         if (!document.getElementById('spkMapPnsToDinas')) return;
@@ -822,6 +853,8 @@
     function drawOsrmTrack1(lat, lng, nama, rank, jarak, vi, openPop) {
         if (activeHighlightLine1) spkMap1.removeLayer(activeHighlightLine1);
         if (activeHighlightMarker1) spkMap1.removeLayer(activeHighlightMarker1);
+        activeTarget1 = { lat, lng, nama };
+        syncHaversineLine1();
 
         activeHighlightLine1 = L.polyline([[pnsHomeLat, pnsHomeLng], [lat, lng]], { color: '#2563eb', weight: 3, dashArray: '6, 6', opacity: 0.75 }).addTo(spkMap1);
         activeHighlightMarker1 = L.marker([lat, lng], {
@@ -856,9 +889,31 @@
 @elseif ($activeMode === 'dinas_to_pns' && $selectedUnit && count($ranked) > 0)
 @push('scripts')
 <script>
-    let spkMap2, activeHighlightLine2, activeHighlightMarker2;
+    let spkMap2, activeHighlightLine2, activeHighlightMarker2, activeHaversineLine2, activeTarget2 = null;
     const dinasLat = {{ $selectedUnit->kantor_lat ?? -6.32635 }};
     const dinasLng = {{ $selectedUnit->kantor_lng ?? 108.32042 }};
+
+    function calcHaversineKm2(lat1, lng1, lat2, lng2) {
+        const R = 6371.0;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLng = (lng2 - lng1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+        return (2 * R * Math.asin(Math.sqrt(a))).toFixed(2);
+    }
+
+    window.syncHaversineLine2 = function () {
+        if (!spkMap2) return;
+        if (activeHaversineLine2) {
+            spkMap2.removeLayer(activeHaversineLine2);
+            activeHaversineLine2 = null;
+        }
+        const cb = document.getElementById('toggleHaversineMap2');
+        if (!cb || !cb.checked || !activeTarget2) return;
+        const havKm = calcHaversineKm2(activeTarget2.lat, activeTarget2.lng, dinasLat, dinasLng);
+        activeHaversineLine2 = L.polyline([[activeTarget2.lat, activeTarget2.lng], [dinasLat, dinasLng]], {
+            color: '#e11d48', weight: 3, dashArray: '7, 7', opacity: 0.9
+        }).addTo(spkMap2).bindTooltip(`Haversine (Garis Lurus): <strong>${havKm} km</strong>`, { sticky: true });
+    };
 
     document.addEventListener('DOMContentLoaded', function () {
         if (!document.getElementById('spkMapDinasToPns')) return;
@@ -906,6 +961,8 @@
     function drawOsrmTrack2(lat, lng, nama, rank, jarak, vi, openPop) {
         if (activeHighlightLine2) spkMap2.removeLayer(activeHighlightLine2);
         if (activeHighlightMarker2) spkMap2.removeLayer(activeHighlightMarker2);
+        activeTarget2 = { lat, lng, nama };
+        syncHaversineLine2();
 
         activeHighlightLine2 = L.polyline([[dinasLat, dinasLng], [lat, lng]], { color: '#4338ca', weight: 3, dashArray: '6, 6', opacity: 0.75 }).addTo(spkMap2);
         activeHighlightMarker2 = L.marker([lat, lng], {
@@ -938,38 +995,3 @@
 </script>
 @endpush
 @endif
-
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', async function() {
-    const osrmCells = Array.from(document.querySelectorAll('.osrm-cell'));
-    if (!osrmCells.length) return;
-
-    for (const cell of osrmCells) {
-        const sLat = cell.dataset.srcLat;
-        const sLng = cell.dataset.srcLng;
-        const dLat = cell.dataset.dstLat;
-        const dLng = cell.dataset.dstLng;
-        if (!sLat || !sLng || !dLat || !dLng) {
-            cell.innerHTML = '<span class="text-slate-400">-</span>';
-            continue;
-        }
-        try {
-            const url = `https://router.project-osrm.org/route/v1/driving/${sLng},${sLat};${dLng},${dLat}?overview=false`;
-            const res = await fetch(url);
-            const data = await res.json();
-            if (data.code === 'Ok' && data.routes && data.routes.length > 0) {
-                const km = (data.routes[0].distance / 1000).toFixed(2);
-                const mnt = Math.round(data.routes[0].duration / 60);
-                cell.innerHTML = `<div class="font-bold text-blue-800">${km} km</div><div class="text-[10px] text-slate-500">~${mnt} mnt (Jalan)</div>`;
-            } else {
-                cell.innerHTML = '<span class="text-[10px] text-amber-600">Fallback Haversine</span>';
-            }
-        } catch (e) {
-            cell.innerHTML = '<span class="text-[10px] text-amber-600">Offline (Haversine)</span>';
-        }
-        await new Promise(r => setTimeout(r, 120));
-    }
-});
-</script>
-@endpush

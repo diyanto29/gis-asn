@@ -202,11 +202,17 @@
         <div class="lg:col-span-2 space-y-6">
             <!-- Peta Leaflet Personal -->
             <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="px-5 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div class="px-5 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
                     <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
                         <i data-lucide="map" class="w-4 h-4 text-blue-600"></i> Peta Posisi Domisili vs Unit Kerja
                     </span>
-                    <span class="text-[11px] text-slate-400">Rute Jalan Raya OSRM</span>
+                    <div class="flex items-center gap-3">
+                        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold cursor-pointer hover:bg-rose-50 transition select-none text-[11px]">
+                            <input type="checkbox" id="toggleHaversinePersonal" class="rounded border-rose-300 text-rose-600 focus:ring-rose-500 w-3.5 h-3.5">
+                            <span>Garis Haversine</span>
+                        </label>
+                        <span class="text-[11px] text-slate-400">Rute Jalan Raya OSRM</span>
+                    </div>
                 </div>
                 <div id="personalMap" style="height: 560px;" class="w-full"></div>
             </div>
@@ -244,6 +250,31 @@
         const officeMarker = L.marker([officeLat, officeLng], { icon: officeIcon })
             .addTo(map)
             .bindPopup("<strong>Kantor: {{ $asn->unitSaatIni->nama_unit ?? '' }}</strong>");
+
+        // Toggle Garis Lurus Haversine pada Peta Personal
+        let personalHaversineLine = null;
+        const cbPersonalHav = document.getElementById('toggleHaversinePersonal');
+        if (cbPersonalHav) {
+            cbPersonalHav.addEventListener('change', function (e) {
+                if (personalHaversineLine) {
+                    map.removeLayer(personalHaversineLine);
+                    personalHaversineLine = null;
+                }
+                if (e.target.checked) {
+                    const R = 6371.0;
+                    const dLat = (officeLat - homeLat) * Math.PI / 180;
+                    const dLng = (officeLng - homeLng) * Math.PI / 180;
+                    const a = Math.sin(dLat / 2) ** 2 + Math.cos(homeLat * Math.PI / 180) * Math.cos(officeLat * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+                    const havKm = (2 * R * Math.asin(Math.sqrt(a))).toFixed(2);
+                    personalHaversineLine = L.polyline([[homeLat, homeLng], [officeLat, officeLng]], {
+                        color: '#e11d48',
+                        weight: 3,
+                        dashArray: '7, 7',
+                        opacity: 0.9
+                    }).addTo(map).bindTooltip(`Haversine (Garis Lurus): <strong>${havKm} km</strong>`, { sticky: true });
+                }
+            });
+        }
 
         // Rute Jalan Asli OSRM
         const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${homeLng},${homeLat};${officeLng},${officeLat}?overview=full&geometries=geojson`;

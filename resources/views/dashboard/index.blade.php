@@ -113,7 +113,11 @@
                 </label>
                 <label class="inline-flex items-center gap-1.5 cursor-pointer">
                     <input type="checkbox" id="toggleLines" checked class="rounded border-slate-300 text-slate-700 focus:ring-blue-500">
-                    <span>Tampilkan Rute</span>
+                    <span>Tampilkan Rute OSRM</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-rose-50 px-2 py-0.5 rounded border border-rose-200 text-rose-800 font-semibold">
+                    <input type="checkbox" id="toggleHaversineLines" class="rounded border-rose-400 text-rose-600 focus:ring-rose-500">
+                    <span>Garis Haversine</span>
                 </label>
 
                 <label class="inline-flex items-center gap-1.5 cursor-pointer bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-amber-900 font-bold">
@@ -252,6 +256,7 @@
         const officeLayer = L.layerGroup().addTo(map);
         const asnLayer = L.layerGroup().addTo(map);
         const roadRouteLayer = L.layerGroup().addTo(map); // Rute fisik jalan raya nyata (OSRM)
+        const haversineLineLayer = L.layerGroup(); // Garis lurus Haversine (toggle checkbox)
 
         // Heatmap Layer (Kepadatan Sebaran Domisili ASN)
         const heatPoints = asns
@@ -382,6 +387,15 @@
 
                 const url = `https://router.project-osrm.org/route/v1/driving/${lng1},${lat1};${lng2},${lat2}?overview=full&geometries=geojson`;
 
+                // Siapkan garis lurus Haversine untuk layer pembanding
+                const havLine = L.polyline([[lat1, lng1], [lat2, lng2]], {
+                    color: '#e11d48',
+                    weight: 2.2,
+                    opacity: 0.85,
+                    dashArray: '6, 6'
+                }).bindTooltip(`Haversine (${asn.nama}): <strong>${Number(asn.jarak_ke_kantor_km).toFixed(2)} km</strong>`, { sticky: true });
+                haversineLineLayer.addLayer(havLine);
+
                 return fetch(url)
                     .then(res => res.json())
                     .then(data => {
@@ -469,6 +483,17 @@
                 map.removeLayer(roadRouteLayer);
             }
         });
+
+        const cbDashHav = document.getElementById('toggleHaversineLines');
+        if (cbDashHav) {
+            cbDashHav.addEventListener('change', function (e) {
+                if (e.target.checked) {
+                    map.addLayer(haversineLineLayer);
+                } else {
+                    map.removeLayer(haversineLineLayer);
+                }
+            });
+        }
 
         // Heatmap Toggle Listener
         document.getElementById('toggleHeatmap').addEventListener('change', function (e) {
