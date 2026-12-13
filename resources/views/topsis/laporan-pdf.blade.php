@@ -53,7 +53,7 @@
 
         <div class="meta">
             <div>
-                <strong>Mode Analisis:</strong> {{ $isMode1 ? 'Mode 1 — PNS ke Dinas (4 Kriteria)' : 'Mode 2 — Dinas ke PNS (4 Kriteria)' }}<br>
+                <strong>Mode Analisis:</strong> {{ $isMode1 ? 'Model 2 : PNS Cari Unit Kerja (4 Kriteria)' : 'Model 1 : Unit Kerja Cari PNS (4 Kriteria)' }}<br>
                 <strong>Target Analisis:</strong> {{ $record->target_label }}<br>
                 <strong>Keterangan Target:</strong> {{ $record->target_sublabel ?? '-' }}
             </div>

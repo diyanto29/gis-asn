@@ -15,9 +15,9 @@ class KriteriaController extends Controller
      */
     public function index(Request $request): View
     {
-        $currentMode = $request->get('mode', 'pns_to_dinas');
-        if (!in_array($currentMode, ['pns_to_dinas', 'dinas_to_pns'])) {
-            $currentMode = 'pns_to_dinas';
+        $currentMode = $request->get('mode', 'dinas_to_pns');
+        if (!in_array($currentMode, ['dinas_to_pns', 'pns_to_dinas'])) {
+            $currentMode = 'dinas_to_pns';
         }
 
         $kriteria = TopsisKriteria::where('kategori_mode', $currentMode)
@@ -102,7 +102,7 @@ class KriteriaController extends Controller
         ]);
 
         return redirect()->route('master-kriteria.index', ['mode' => $mode])
-            ->with('success', "Kriteria baru [{$newCode}] {$validated['nama_kriteria']} berhasil ditambahkan pada mode " . ($mode === 'pns_to_dinas' ? 'PNS to Dinas' : 'Dinas to PNS') . "! Silakan gunakan 'Auto-Normalize 100%' agar total bobot tepat 100%.");
+            ->with('success', "Kriteria baru [{$newCode}] {$validated['nama_kriteria']} berhasil ditambahkan pada " . ($mode === 'dinas_to_pns' ? 'Model 1 : Unit Kerja Cari PNS' : 'Model 2 : PNS Cari Unit Kerja') . "! Silakan gunakan 'Auto-Normalize 100%' agar total bobot tepat 100%.");
     }
 
     /**

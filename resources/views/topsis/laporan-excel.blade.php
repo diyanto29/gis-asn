@@ -13,7 +13,7 @@
 <body>
     <table>
         <tr><td colspan="10" class="title">LAPORAN HASIL PERHITUNGAN SPK TOPSIS — BKPSDM KABUPATEN XYZ</td></tr>
-        <tr><td colspan="10" class="meta">Mode: {{ $isMode1 ? 'Mode 1 (PNS ke Unit Kerja - 4 Kriteria)' : 'Mode 2 (Dinas ke PNS - 4 Kriteria)' }}</td></tr>
+        <tr><td colspan="10" class="meta">Mode: {{ $isMode1 ? 'Model 2 : PNS Cari Unit Kerja (4 Kriteria)' : 'Model 1 : Unit Kerja Cari PNS (4 Kriteria)' }}</td></tr>
         <tr><td colspan="10" class="meta">Target: {{ $record->target_label }} ({{ $record->target_sublabel ?? '-' }})</td></tr>
         <tr><td colspan="10" class="meta">Tanggal Rekam: {{ $record->created_at->format('d/m/Y H:i') }} WIB | Cakupan: {{ $record->radius_label ?? '-' }}</td></tr>
         <tr><td colspan="10" class="meta"></td></tr>

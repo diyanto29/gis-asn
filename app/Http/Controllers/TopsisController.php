@@ -35,9 +35,9 @@ class TopsisController extends Controller
      */
     public function index(Request $request): View
     {
-        $activeMode = $request->get('mode', 'pns_to_dinas');
-        if (!in_array($activeMode, ['pns_to_dinas', 'dinas_to_pns', 'riwayat'], true)) {
-            $activeMode = 'pns_to_dinas';
+        $activeMode = $request->get('mode', 'dinas_to_pns');
+        if (!in_array($activeMode, ['dinas_to_pns', 'pns_to_dinas', 'riwayat'], true)) {
+            $activeMode = 'dinas_to_pns';
         }
 
         $hasRiwayatTable = Schema::hasTable('riwayat_topsis');

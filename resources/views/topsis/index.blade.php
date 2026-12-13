@@ -18,17 +18,17 @@
         </a>
     </div>
 
-    <!-- Mode Switcher Tabs (1 Halaman SPK untuk Mode 1, Mode 2, & Riwayat Laporan) -->
+    <!-- Mode Switcher Tabs (1 Halaman SPK untuk Model 1, Model 2, & Riwayat Laporan) -->
     <div class="flex flex-wrap items-center gap-3 border-b border-slate-200 pb-3">
-        <a href="{{ route('topsis.index', ['mode' => 'pns_to_dinas']) }}"
-           class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'pns_to_dinas' ? 'bg-blue-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
-            <i data-lucide="user-check" class="w-4 h-4"></i>
-            <span>Mode 1: PNS ➔ Dinas (4 Kriteria)</span>
-        </a>
         <a href="{{ route('topsis.index', ['mode' => 'dinas_to_pns']) }}"
            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'dinas_to_pns' ? 'bg-indigo-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
             <i data-lucide="building-2" class="w-4 h-4"></i>
-            <span>Mode 2: Dinas ➔ PNS (4 Kriteria)</span>
+            <span>Model 1 : Unit Kerja Cari PNS</span>
+        </a>
+        <a href="{{ route('topsis.index', ['mode' => 'pns_to_dinas']) }}"
+           class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'pns_to_dinas' ? 'bg-blue-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span>Model 2 : PNS Cari Unit Kerja</span>
         </a>
         <a href="{{ route('topsis.index', ['mode' => 'riwayat']) }}"
            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition {{ $activeMode === 'riwayat' ? 'bg-emerald-700 text-white shadow-xs' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
@@ -182,7 +182,7 @@
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
             <div class="flex items-center justify-between mb-3">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                    <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> {{ $kriteriaModels->count() }} Kriteria Penilaian SPK PNS ➔ Dinas (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
+                    <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i> {{ $kriteriaModels->count() }} Kriteria Penilaian SPK Model 2 : PNS Cari Unit Kerja (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
                 </div>
             </div>
             <div class="grid grid-cols-2 {{ $kriteriaModels->count() >= 5 ? 'sm:grid-cols-5' : 'sm:grid-cols-4' }} gap-2">
@@ -413,10 +413,10 @@
                                     <div class="text-slate-400">{{ $rw->created_at->format('H:i') }} WIB</div>
                                 </td>
                                 <td class="px-4 py-3.5 whitespace-nowrap">
-                                    @if ($rw->mode === 'pns_to_dinas')
-                                        <span class="px-2 py-0.5 rounded-full font-bold bg-blue-50 text-blue-700 border border-blue-200 text-[10px]">Mode 1: PNS &rarr; Dinas</span>
+                                    @if ($rw->mode === 'dinas_to_pns')
+                                        <span class="px-2 py-0.5 rounded-full font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px]">Model 1 : Unit Kerja Cari PNS</span>
                                     @else
-                                        <span class="px-2 py-0.5 rounded-full font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px]">Mode 2: Dinas &rarr; PNS</span>
+                                        <span class="px-2 py-0.5 rounded-full font-bold bg-blue-50 text-blue-700 border border-blue-200 text-[10px]">Model 2 : PNS Cari Unit Kerja</span>
                                     @endif
                                     @if ($rw->radius_label)
                                         <div class="text-[10px] text-slate-400 mt-0.5">{{ $rw->radius_label }}</div>
@@ -463,7 +463,7 @@
                         @empty
                             <tr>
                                 <td colspan="7" class="px-4 py-10 text-center text-slate-400">
-                                    Belum ada hasil perhitungan TOPSIS yang disimpan. Jalankan Mode 1 atau Mode 2 lalu klik <strong>Simpan ke Laporan (PDF / Excel)</strong>.
+                                    Belum ada hasil perhitungan TOPSIS yang disimpan. Jalankan Model 1 atau Model 2 lalu klik <strong>Simpan ke Laporan (PDF / Excel)</strong>.
                                 </td>
                             </tr>
                         @endforelse
@@ -556,7 +556,7 @@
         <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs">
             <div class="flex items-center justify-between mb-3">
                 <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                    <i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i> 4 Kriteria Penilaian SPK Dinas ➔ PNS (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
+                    <i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i> 4 Kriteria Penilaian SPK Model 1 : Unit Kerja Cari PNS (Total Bobot: {{ round($kriteriaModels->sum('bobot') * 100) }}%)
                 </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -724,7 +724,7 @@
                                         </button>
                                         <a href="{{ route('topsis.index', ['mode' => 'pns_to_dinas', 'asn_id' => $item['id']]) }}"
                                             class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-700 text-blue-700 hover:text-white border border-blue-200 hover:border-blue-700 rounded-lg text-xs font-semibold transition inline-flex items-center gap-1 shadow-2xs"
-                                            title="Cari rekomendasi dinas tujuan untuk PNS ini (Mode 1)">
+                                            title="Cari rekomendasi unit kerja tujuan untuk PNS ini (Model 2)">
                                             <i data-lucide="compass" class="w-3.5 h-3.5"></i> Cari Dinas
                                         </a>
                                     </div>
