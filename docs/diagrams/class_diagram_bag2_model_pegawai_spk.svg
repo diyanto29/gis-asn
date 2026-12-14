@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="960" viewBox="0 0 1480 960">
+<rect width="1480" height="960" fill="#ffffff"/>
+<defs>
+  <marker id="arrow-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.6"/>
+  </marker>
+</defs>
+<style>
+  .title { font-family: Arial, Helvetica, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+  .stereo { font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; fill: #475569; }
+  .cls-name { font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+  .member { font-family: "Courier New", Courier, monospace; font-size: 13px; fill: #1e293b; }
+  .rel-lbl { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #334155; font-weight: 600; }
+  .card { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+  .footer { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #64748b; }
+</style>
+<text x="740.0" y="34" text-anchor="middle" class="title">CLASS DIAGRAM (BAGIAN 2/3) — MODEL PEGAWAI, RIWAYAT SPK &amp; VERIFIKASI LOKASI</text>
+<line x1="36" y1="48" x2="1444" y2="48" stroke="#cbd5e1" stroke-width="1.5"/>
+<polyline points="520,685 450,685" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="450.2" y="675.0" width="69.6" height="18" fill="#ffffff"/>
+<text x="485.0" y="688.0" text-anchor="middle" class="rel-lbl">snapshot</text>
+<polyline points="400,195 500,195" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="422.0" y="185.0" width="56.0" height="18" fill="#ffffff"/>
+<text x="450.0" y="198.0" text-anchor="middle" class="rel-lbl">profil</text>
+<text x="408" y="185" class="card">1</text>
+<text x="466" y="185" class="card">0..1</text>
+<polyline points="220,344 220,530" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="181.5" y="427.0" width="77.0" height="18" fill="#ffffff"/>
+<text x="220.0" y="440.0" text-anchor="middle" class="rel-lbl">menyimpan</text>
+<text x="230" y="366" class="card">1</text>
+<text x="230" y="518" class="card">0..*</text>
+<polyline points="940,210 1030,210" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="957.0" y="200.0" width="56.0" height="18" fill="#ffffff"/>
+<text x="985.0" y="213.0" text-anchor="middle" class="rel-lbl">ajukan</text>
+<text x="948" y="200" class="card">1</text>
+<text x="996" y="200" class="card">0..*</text>
+<polyline points="940,440 985,440 985,650 1030,650" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="939.5" y="535.0" width="91.0" height="18" fill="#ffffff"/>
+<text x="985.0" y="548.0" text-anchor="middle" class="rel-lbl">rekomendasi</text>
+<text x="948" y="430" class="card">1</text>
+<text x="996" y="640" class="card">0..*</text>
+<rect x="43" y="83" width="360" height="264" rx="7" fill="#e2e8f0" opacity="0.65"/>
+<rect x="40" y="80" width="360" height="264" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<rect x="40" y="80" width="360" height="52" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+<rect x="41" y="125" width="358" height="7" fill="#f8fafc"/>
+<line x1="40" y1="132" x2="400" y2="132" stroke="#334155" stroke-width="1.5"/>
+<text x="220.0" y="99" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="220.0" y="120" text-anchor="middle" class="cls-name">User</text>
+<text x="52" y="150" class="member">+ id : bigint [PK]</text>
+<text x="52" y="170" class="member">+ name : string</text>
+<text x="52" y="190" class="member">+ nip : string</text>
+<text x="52" y="210" class="member">+ email : string</text>
+<text x="52" y="230" class="member">+ role : enum(admin, asn)</text>
+<text x="52" y="250" class="member">+ asn_id : bigint [FK]</text>
+<line x1="40" y1="268" x2="400" y2="268" stroke="#334155" stroke-width="1.2"/>
+<text x="52" y="286" class="member">+ asn() : BelongsTo</text>
+<text x="52" y="306" class="member">+ isAdmin() : bool</text>
+<text x="52" y="326" class="member">+ isAsn() : bool</text>
+<rect x="503" y="83" width="440" height="404" rx="7" fill="#e2e8f0" opacity="0.65"/>
+<rect x="500" y="80" width="440" height="404" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<rect x="500" y="80" width="440" height="52" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+<rect x="501" y="125" width="438" height="7" fill="#f8fafc"/>
+<line x1="500" y1="132" x2="940" y2="132" stroke="#334155" stroke-width="1.5"/>
+<text x="720.0" y="99" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="720.0" y="120" text-anchor="middle" class="cls-name">AsnMaster</text>
+<text x="512" y="150" class="member">+ id : bigint [PK]</text>
+<text x="512" y="170" class="member">+ nip : string [UQ]</text>
+<text x="512" y="190" class="member">+ nama : string</text>
+<text x="512" y="210" class="member">+ jabatan : string</text>
+<text x="512" y="230" class="member">+ id_unit_saat_ini : bigint [FK]</text>
+<text x="512" y="250" class="member">+ id_master_jabatan : bigint [FK]</text>
+<text x="512" y="270" class="member">+ tgl_jabatan / tgl_cpns : date</text>
+<text x="512" y="290" class="member">+ domisili_lat / domisili_lng : decimal</text>
+<text x="512" y="310" class="member">+ provinsi / kabupaten_kota : string</text>
+<text x="512" y="330" class="member">+ kecamatan / kelurahan_desa : string</text>
+<text x="512" y="350" class="member">+ jarak_ke_kantor_km : decimal</text>
+<text x="512" y="370" class="member">+ zona_jarak : enum</text>
+<line x1="500" y1="388" x2="940" y2="388" stroke="#334155" stroke-width="1.2"/>
+<text x="512" y="406" class="member">+ unitSaatIni() : BelongsTo</text>
+<text x="512" y="426" class="member">+ masterJabatan() : BelongsTo</text>
+<text x="512" y="446" class="member">+ pengajuanLokasi() : HasMany</text>
+<text x="512" y="466" class="member">+ rekomendasi() : HasMany</text>
+<rect x="1033" y="83" width="410" height="344" rx="7" fill="#e2e8f0" opacity="0.65"/>
+<rect x="1030" y="80" width="410" height="344" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<rect x="1030" y="80" width="410" height="52" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+<rect x="1031" y="125" width="408" height="7" fill="#f8fafc"/>
+<line x1="1030" y1="132" x2="1440" y2="132" stroke="#334155" stroke-width="1.5"/>
+<text x="1235.0" y="99" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="1235.0" y="120" text-anchor="middle" class="cls-name">PengajuanUbahLokasi</text>
+<text x="1042" y="150" class="member">+ id : bigint [PK]</text>
+<text x="1042" y="170" class="member">+ id_asn : bigint [FK]</text>
+<text x="1042" y="190" class="member">+ user_id : bigint [FK]</text>
+<text x="1042" y="210" class="member">+ lat_lama / lng_lama : decimal</text>
+<text x="1042" y="230" class="member">+ jarak_lama_km : decimal (OSRM)</text>
+<text x="1042" y="250" class="member">+ lat_baru / lng_baru : decimal</text>
+<text x="1042" y="270" class="member">+ jarak_baru_km : decimal (OSRM)</text>
+<text x="1042" y="290" class="member">+ ktp_path : string</text>
+<text x="1042" y="310" class="member">+ status : enum(pending,disetujui,ditolak)</text>
+<text x="1042" y="330" class="member">+ verified_by : bigint [FK]</text>
+<line x1="1030" y1="348" x2="1440" y2="348" stroke="#334155" stroke-width="1.2"/>
+<text x="1042" y="366" class="member">+ asn() : BelongsTo</text>
+<text x="1042" y="386" class="member">+ pengaju() : BelongsTo</text>
+<text x="1042" y="406" class="member">+ verifikator() : BelongsTo</text>
+<rect x="43" y="533" width="410" height="324" rx="7" fill="#e2e8f0" opacity="0.65"/>
+<rect x="40" y="530" width="410" height="324" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<rect x="40" y="530" width="410" height="52" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+<rect x="41" y="575" width="408" height="7" fill="#f8fafc"/>
+<line x1="40" y1="582" x2="450" y2="582" stroke="#334155" stroke-width="1.5"/>
+<text x="245.0" y="549" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="245.0" y="570" text-anchor="middle" class="cls-name">RiwayatTopsis</text>
+<text x="52" y="600" class="member">+ id : bigint [PK]</text>
+<text x="52" y="620" class="member">+ user_id : bigint [FK]</text>
+<text x="52" y="640" class="member">+ mode : enum(dinas_to_pns, pns_to_dinas)</text>
+<text x="52" y="660" class="member">+ target_id : bigint</text>
+<text x="52" y="680" class="member">+ target_label : string</text>
+<text x="52" y="700" class="member">+ radius_label : string (incl. Cut-Off)</text>
+<text x="52" y="720" class="member">+ total_alternatif : int</text>
+<text x="52" y="740" class="member">+ top1_label : string</text>
+<text x="52" y="760" class="member">+ top1_vi : decimal</text>
+<text x="52" y="780" class="member">+ kriteria_snapshot : json</text>
+<text x="52" y="800" class="member">+ hasil_ranking : json</text>
+<line x1="40" y1="818" x2="450" y2="818" stroke="#334155" stroke-width="1.2"/>
+<text x="52" y="836" class="member">+ user() : BelongsTo</text>
+<rect x="523" y="578" width="420" height="284" rx="7" fill="#e2e8f0" opacity="0.65"/>
+<rect x="520" y="575" width="420" height="284" rx="7" fill="#ffffff" stroke="#854d0e" stroke-width="1.8"/>
+<rect x="520" y="575" width="420" height="52" rx="7" fill="#fefce8" stroke="#854d0e" stroke-width="1.8"/>
+<rect x="521" y="620" width="418" height="7" fill="#fefce8"/>
+<line x1="520" y1="627" x2="940" y2="627" stroke="#854d0e" stroke-width="1.5"/>
+<text x="730.0" y="594" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="730.0" y="615" text-anchor="middle" class="cls-name">TopsisKriteria</text>
+<text x="532" y="645" class="member">+ id : bigint [PK]</text>
+<text x="532" y="665" class="member">+ kategori_mode : enum</text>
+<text x="532" y="685" class="member">+ kode_kriteria : string (C1..C4)</text>
+<text x="532" y="705" class="member">+ parameter_key : string</text>
+<text x="532" y="725" class="member">+ nama_kriteria : string</text>
+<text x="532" y="745" class="member">+ bobot : decimal (total = 1.00)</text>
+<text x="532" y="765" class="member">+ atribut : enum(cost, benefit)</text>
+<text x="532" y="785" class="member">+ is_active : boolean</text>
+<line x1="520" y1="803" x2="940" y2="803" stroke="#854d0e" stroke-width="1.2"/>
+<text x="532" y="821" class="member">+ scopeDinasToPns(Builder)</text>
+<text x="532" y="841" class="member">+ scopePnsToDinas(Builder)</text>
+<rect x="1033" y="558" width="410" height="304" rx="7" fill="#e2e8f0" opacity="0.65"/>
+<rect x="1030" y="555" width="410" height="304" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<rect x="1030" y="555" width="410" height="52" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+<rect x="1031" y="600" width="408" height="7" fill="#f8fafc"/>
+<line x1="1030" y1="607" x2="1440" y2="607" stroke="#334155" stroke-width="1.5"/>
+<text x="1235.0" y="574" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="1235.0" y="595" text-anchor="middle" class="cls-name">RekomendasiMutasi</text>
+<text x="1042" y="625" class="member">+ id : bigint [PK]</text>
+<text x="1042" y="645" class="member">+ id_asn : bigint [FK]</text>
+<text x="1042" y="665" class="member">+ id_unit_asal : bigint [FK]</text>
+<text x="1042" y="685" class="member">+ id_unit_tujuan : bigint [FK]</text>
+<text x="1042" y="705" class="member">+ jarak_baru_km : decimal (OSRM)</text>
+<text x="1042" y="725" class="member">+ nilai_preferensi_v : decimal</text>
+<text x="1042" y="745" class="member">+ ranking : int</text>
+<text x="1042" y="765" class="member">+ status_usulan : enum</text>
+<line x1="1030" y1="783" x2="1440" y2="783" stroke="#334155" stroke-width="1.2"/>
+<text x="1042" y="801" class="member">+ asn() : BelongsTo</text>
+<text x="1042" y="821" class="member">+ unitAsal() : BelongsTo</text>
+<text x="1042" y="841" class="member">+ unitTujuan() : BelongsTo</text>
+<text x="740.0" y="942" text-anchor="middle" class="footer">SIMUTASI-GIS • Bagian 2: Entitas User, AsnMaster, PengajuanUbahLokasi, TopsisKriteria, RiwayatTopsis, &amp; RekomendasiMutasi</text>
+</svg>
