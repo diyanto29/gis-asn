@@ -17,37 +17,32 @@
 <text x="1120.0" y="34" text-anchor="middle" class="title">CLASS DIAGRAM — SIMUTASI-GIS (SPK MUTASI ASN BERBASIS OSRM &amp; TOPSIS)</text>
 <line x1="40" y1="48" x2="2200" y2="48" stroke="#cbd5e1" stroke-width="1.2"/>
 <text x="40" y="64" class="layer-lbl">LAYER 1: PRESENTATION &amp; CONTROLLERS</text>
-<text x="40" y="446" class="layer-lbl">LAYER 2: BUSINESS LOGIC &amp; SPATIAL SERVICES (OSRM + HAVERSINE + TOPSIS)</text>
+<text x="40" y="446" class="layer-lbl">LAYER 2: BUSINESS LOGIC &amp; SPATIAL SERVICES (OSRM + TOPSIS)</text>
 <text x="40" y="832" class="layer-lbl">LAYER 3: DOMAIN MODELS &amp; ELOQUENT ENTITIES</text>
-<polyline points="140,327 140,395 180,395 180,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<rect x="133.3" y="386.0" width="53.4" height="15" fill="#ffffff"/>
-<text x="160.0" y="397.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
-<polyline points="220,327 220,375 540,375 540,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<rect x="353.3" y="366.0" width="53.4" height="15" fill="#ffffff"/>
-<text x="380.0" y="377.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
-<polyline points="300,327 300,355 1040,355 1040,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<rect x="643.3" y="346.0" width="53.4" height="15" fill="#ffffff"/>
-<text x="670.0" y="357.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
-<polyline points="500,242 500,412 260,412 260,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<polyline points="585,242 585,412 650,412 650,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<rect x="590.8" y="403.0" width="53.4" height="15" fill="#ffffff"/>
-<text x="617.5" y="414.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
-<polyline points="670,242 670,390 1100,390 1100,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<polyline points="950,276 950,410 1180,410 1180,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<rect x="1038.3" y="401.0" width="53.4" height="15" fill="#ffffff"/>
-<text x="1065.0" y="412.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
-<polyline points="1030,276 1030,370 1560,370 1560,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<polyline points="1260,242 1260,420 1260,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<rect x="1233.3" y="431.0" width="53.4" height="15" fill="#ffffff"/>
-<text x="1260.0" y="442.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
-<polyline points="1360,242 1360,395 1640,395 1640,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<polyline points="1670,227 1670,365 1990,365 1990,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<rect x="1794.0" y="356.0" width="72.0" height="15" fill="#ffffff"/>
-<text x="1830.0" y="367.0" text-anchor="middle" class="rel-lbl">&lt;&lt;manage&gt;&gt;</text>
-<polyline points="1600,227 1600,335 760,335 760,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<polyline points="1420,535 1470,535" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
-<rect x="1415.2" y="526.0" width="59.6" height="15" fill="#ffffff"/>
-<text x="1445.0" y="537.0" text-anchor="middle" class="rel-lbl">fallback</text>
+<polyline points="140,310 140,395 200,395 200,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="143.3" y="386.0" width="53.4" height="15" fill="#ffffff"/>
+<text x="170.0" y="397.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="220,310 220,375 620,375 620,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="393.3" y="366.0" width="53.4" height="15" fill="#ffffff"/>
+<text x="420.0" y="377.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="300,310 300,355 1180,355 1180,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="713.3" y="346.0" width="53.4" height="15" fill="#ffffff"/>
+<text x="740.0" y="357.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="500,225 500,412 320,412 320,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<polyline points="585,225 585,412 740,412 740,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="635.8" y="403.0" width="53.4" height="15" fill="#ffffff"/>
+<text x="662.5" y="414.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="670,225 670,390 1260,390 1260,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<polyline points="950,259 950,405 1360,405 1360,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="1128.3" y="396.0" width="53.4" height="15" fill="#ffffff"/>
+<text x="1155.0" y="407.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="1310,225 1310,420 1460,420 1460,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="1358.3" y="411.0" width="53.4" height="15" fill="#ffffff"/>
+<text x="1385.0" y="422.0" text-anchor="middle" class="rel-lbl">&lt;&lt;use&gt;&gt;</text>
+<polyline points="1670,227 1670,365 1900,365 1900,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
+<rect x="1749.0" y="356.0" width="72.0" height="15" fill="#ffffff"/>
+<text x="1785.0" y="367.0" text-anchor="middle" class="rel-lbl">&lt;&lt;manage&gt;&gt;</text>
+<polyline points="1600,227 1600,335 860,335 860,460" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow-dep)"/>
 <polyline points="320,935 410,935" fill="none" stroke="#0f172a" stroke-width="1.6"/>
 <rect x="342.0" y="926.0" width="46.0" height="15" fill="#ffffff"/>
 <text x="365.0" y="937.0" text-anchor="middle" class="rel-lbl">profil</text>
@@ -88,69 +83,65 @@
 <text x="1295.0" y="1231.0" text-anchor="middle" class="rel-lbl">asal / tujuan</text>
 <text x="1208" y="1282" class="card">0..*</text>
 <text x="1398" y="1186" class="card">1</text>
-<rect x="43" y="75" width="340" height="255" rx="6" fill="#e2e8f0" opacity="0.6"/>
-<rect x="40" y="72" width="340" height="255" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<rect x="43" y="75" width="340" height="238" rx="6" fill="#e2e8f0" opacity="0.6"/>
+<rect x="40" y="72" width="340" height="238" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
 <rect x="40" y="72" width="340" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
 <rect x="41" y="110" width="338" height="6" fill="#eff6ff"/>
 <line x1="40" y1="116" x2="380" y2="116" stroke="#1e3a8a" stroke-width="1.4"/>
 <text x="210.0" y="88" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
 <text x="210.0" y="106" text-anchor="middle" class="cls-name">TopsisController</text>
 <text x="50" y="131" class="member">- osrm : OsrmService</text>
-<text x="50" y="148" class="member">- haversine : HaversineService</text>
-<text x="50" y="165" class="member">- topsis : TopsisService</text>
-<text x="50" y="182" class="member">- mutasiRule : MutasiRuleService</text>
-<line x1="40" y1="196" x2="380" y2="196" stroke="#1e3a8a" stroke-width="1.1"/>
-<text x="50" y="211" class="member">+ index(Request) : View</text>
-<text x="50" y="228" class="member"># buildDinasToPnsData(Request) : array</text>
-<text x="50" y="245" class="member"># buildPnsToDinasData(Request) : array</text>
-<text x="50" y="262" class="member"># resolveCutOffDate(Request) : string</text>
-<text x="50" y="279" class="member">+ simpanRiwayatTopsis(Request) : Redirect</text>
-<text x="50" y="296" class="member">+ exportLaporanPdf(int) : View</text>
-<text x="50" y="313" class="member">+ exportLaporanExcel(int) : Response</text>
-<rect x="423" y="75" width="330" height="170" rx="6" fill="#e2e8f0" opacity="0.6"/>
-<rect x="420" y="72" width="330" height="170" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="50" y="148" class="member">- topsis : TopsisService</text>
+<text x="50" y="165" class="member">- mutasiRule : MutasiRuleService</text>
+<line x1="40" y1="179" x2="380" y2="179" stroke="#1e3a8a" stroke-width="1.1"/>
+<text x="50" y="194" class="member">+ index(Request) : View</text>
+<text x="50" y="211" class="member"># buildDinasToPnsData(Request) : array</text>
+<text x="50" y="228" class="member"># buildPnsToDinasData(Request) : array</text>
+<text x="50" y="245" class="member"># resolveCutOffDate(Request) : string</text>
+<text x="50" y="262" class="member">+ simpanRiwayatTopsis(Request) : Redirect</text>
+<text x="50" y="279" class="member">+ exportLaporanPdf(int) : View</text>
+<text x="50" y="296" class="member">+ exportLaporanExcel(int) : Response</text>
+<rect x="423" y="75" width="330" height="153" rx="6" fill="#e2e8f0" opacity="0.6"/>
+<rect x="420" y="72" width="330" height="153" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
 <rect x="420" y="72" width="330" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
 <rect x="421" y="110" width="328" height="6" fill="#eff6ff"/>
 <line x1="420" y1="116" x2="750" y2="116" stroke="#1e3a8a" stroke-width="1.4"/>
 <text x="585.0" y="88" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
 <text x="585.0" y="106" text-anchor="middle" class="cls-name">SimulasiMandiriController</text>
 <text x="430" y="131" class="member">- osrm : OsrmService</text>
-<text x="430" y="148" class="member">- haversine : HaversineService</text>
-<text x="430" y="165" class="member">- topsis : TopsisService</text>
-<text x="430" y="182" class="member">- mutasiRule : MutasiRuleService</text>
-<line x1="420" y1="196" x2="750" y2="196" stroke="#1e3a8a" stroke-width="1.1"/>
-<text x="430" y="211" class="member">+ index(Request) : View</text>
-<text x="430" y="228" class="member">+ ajukan(Request) : Redirect</text>
-<rect x="793" y="75" width="320" height="204" rx="6" fill="#e2e8f0" opacity="0.6"/>
-<rect x="790" y="72" width="320" height="204" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="430" y="148" class="member">- topsis : TopsisService</text>
+<text x="430" y="165" class="member">- mutasiRule : MutasiRuleService</text>
+<line x1="420" y1="179" x2="750" y2="179" stroke="#1e3a8a" stroke-width="1.1"/>
+<text x="430" y="194" class="member">+ index(Request) : View</text>
+<text x="430" y="211" class="member">+ ajukan(Request) : Redirect</text>
+<rect x="793" y="75" width="320" height="187" rx="6" fill="#e2e8f0" opacity="0.6"/>
+<rect x="790" y="72" width="320" height="187" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
 <rect x="790" y="72" width="320" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
 <rect x="791" y="110" width="318" height="6" fill="#eff6ff"/>
 <line x1="790" y1="116" x2="1110" y2="116" stroke="#1e3a8a" stroke-width="1.4"/>
 <text x="950.0" y="88" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
 <text x="950.0" y="106" text-anchor="middle" class="cls-name">AsnController</text>
-<text x="800" y="131" class="member">- haversine : HaversineService</text>
-<text x="800" y="148" class="member">- osrm : OsrmService</text>
-<line x1="790" y1="162" x2="1110" y2="162" stroke="#1e3a8a" stroke-width="1.1"/>
-<text x="800" y="177" class="member">+ index(Request) : View</text>
-<text x="800" y="194" class="member">+ store(Request) : Redirect</text>
-<text x="800" y="211" class="member">+ show(int) : View</text>
-<text x="800" y="228" class="member">+ update(Request, int) : Redirect</text>
-<text x="800" y="245" class="member">+ editLokasi(int) : View</text>
-<text x="800" y="262" class="member">+ updateLokasi(Request, int) : Redirect</text>
-<rect x="1153" y="75" width="320" height="170" rx="6" fill="#e2e8f0" opacity="0.6"/>
-<rect x="1150" y="72" width="320" height="170" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+<text x="800" y="131" class="member">- osrm : OsrmService</text>
+<line x1="790" y1="145" x2="1110" y2="145" stroke="#1e3a8a" stroke-width="1.1"/>
+<text x="800" y="160" class="member">+ index(Request) : View</text>
+<text x="800" y="177" class="member">+ store(Request) : Redirect</text>
+<text x="800" y="194" class="member">+ show(int) : View</text>
+<text x="800" y="211" class="member">+ update(Request, int) : Redirect</text>
+<text x="800" y="228" class="member">+ editLokasi(int) : View</text>
+<text x="800" y="245" class="member">+ updateLokasi(Request, int) : Redirect</text>
+<rect x="1153" y="75" width="320" height="153" rx="6" fill="#e2e8f0" opacity="0.6"/>
+<rect x="1150" y="72" width="320" height="153" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
 <rect x="1150" y="72" width="320" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
 <rect x="1151" y="110" width="318" height="6" fill="#eff6ff"/>
 <line x1="1150" y1="116" x2="1470" y2="116" stroke="#1e3a8a" stroke-width="1.4"/>
 <text x="1310.0" y="88" text-anchor="middle" class="stereo">&lt;&lt;Controller&gt;&gt;</text>
 <text x="1310.0" y="106" text-anchor="middle" class="cls-name">VerifikasiLokasiController</text>
-<text x="1160" y="131" class="member">- haversine : HaversineService</text>
-<text x="1160" y="148" class="member">- osrm : OsrmService</text>
-<line x1="1150" y1="162" x2="1470" y2="162" stroke="#1e3a8a" stroke-width="1.1"/>
-<text x="1160" y="177" class="member">+ index(Request) : View</text>
-<text x="1160" y="194" class="member">+ approve(Request, int) : Redirect</text>
-<text x="1160" y="211" class="member">+ reject(Request, int) : Redirect</text>
-<text x="1160" y="228" class="member">+ showKtp(int) : Response</text>
+<text x="1160" y="131" class="member">- osrm : OsrmService</text>
+<line x1="1150" y1="145" x2="1470" y2="145" stroke="#1e3a8a" stroke-width="1.1"/>
+<text x="1160" y="160" class="member">+ index(Request) : View</text>
+<text x="1160" y="177" class="member">+ approve(Request, int) : Redirect</text>
+<text x="1160" y="194" class="member">+ reject(Request, int) : Redirect</text>
+<text x="1160" y="211" class="member">+ showKtp(int) : Response</text>
 <rect x="1513" y="75" width="320" height="155" rx="6" fill="#e2e8f0" opacity="0.6"/>
 <rect x="1510" y="72" width="320" height="155" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
 <rect x="1510" y="72" width="320" height="44" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
@@ -178,82 +169,70 @@
 <text x="1880" y="196" class="member">+ edit(int) : View</text>
 <text x="1880" y="213" class="member">+ update(Request, int) : Redirect</text>
 <text x="1880" y="230" class="member">+ destroy(int) : Redirect</text>
-<rect x="43" y="463" width="360" height="155" rx="6" fill="#e2e8f0" opacity="0.6"/>
-<rect x="40" y="460" width="360" height="155" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
-<rect x="40" y="460" width="360" height="44" rx="6" fill="#ecfdf5" stroke="#065f46" stroke-width="1.6"/>
-<rect x="41" y="498" width="358" height="6" fill="#ecfdf5"/>
-<line x1="40" y1="504" x2="400" y2="504" stroke="#065f46" stroke-width="1.4"/>
-<text x="220.0" y="476" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
-<text x="220.0" y="494" text-anchor="middle" class="cls-name">TopsisService</text>
-<line x1="40" y1="518" x2="400" y2="518" stroke="#065f46" stroke-width="1.1"/>
+<rect x="43" y="463" width="420" height="155" rx="6" fill="#e2e8f0" opacity="0.6"/>
+<rect x="40" y="460" width="420" height="155" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
+<rect x="40" y="460" width="420" height="44" rx="6" fill="#ecfdf5" stroke="#065f46" stroke-width="1.6"/>
+<rect x="41" y="498" width="418" height="6" fill="#ecfdf5"/>
+<line x1="40" y1="504" x2="460" y2="504" stroke="#065f46" stroke-width="1.4"/>
+<text x="250.0" y="476" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
+<text x="250.0" y="494" text-anchor="middle" class="cls-name">TopsisService</text>
+<line x1="40" y1="518" x2="460" y2="518" stroke="#065f46" stroke-width="1.1"/>
 <text x="50" y="533" class="member">+ calculate(array alts, array criteria) : array</text>
 <text x="50" y="550" class="member">  // Langkah 1: Normalisasi Euclidean (R)</text>
 <text x="50" y="567" class="member">  // Langkah 2: Matriks Terbobot (Y)</text>
 <text x="50" y="584" class="member">  // Langkah 3: Solusi Ideal (A+, A-)</text>
-<text x="50" y="601" class="member">  // Langkah 4: Jarak Ideal (D+, D-) &amp; Vi</text>
-<rect x="453" y="463" width="470" height="238" rx="6" fill="#e2e8f0" opacity="0.6"/>
-<rect x="450" y="460" width="470" height="238" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
-<rect x="450" y="460" width="470" height="44" rx="6" fill="#ecfdf5" stroke="#065f46" stroke-width="1.6"/>
-<rect x="451" y="498" width="468" height="6" fill="#ecfdf5"/>
-<line x1="450" y1="504" x2="920" y2="504" stroke="#065f46" stroke-width="1.4"/>
-<text x="685.0" y="476" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
-<text x="685.0" y="494" text-anchor="middle" class="cls-name">MutasiRuleService</text>
-<text x="460" y="519" class="member">- SETTINGS_RELATIVE_PATH : string</text>
-<line x1="450" y1="533" x2="920" y2="533" stroke="#065f46" stroke-width="1.1"/>
-<text x="460" y="548" class="member">+ getRules() : array</text>
-<text x="460" y="565" class="member">+ saveRules(float, int, array) : array</text>
-<text x="460" y="582" class="member">+ hitungYearFracActualActual(date, ?string) : float</text>
-<text x="460" y="599" class="member">+ cariFormasiCocok(AsnMaster, Collection) : Collection</text>
-<text x="460" y="616" class="member">+ evaluasiFormasiUnitTujuan(AsnMaster, Collection) : array</text>
-<text x="460" y="633" class="member">+ evaluasiKebutuhanUnitTujuan(UnitKerja) : array</text>
-<text x="460" y="650" class="member">+ evaluasiKesesuaianWilayah(AsnMaster, UnitKerja) : array</text>
-<text x="460" y="667" class="member">+ evaluasiWilayahMode2(AsnMaster, UnitKerja) : array</text>
-<text x="460" y="684" class="member">+ cekKelayakanAsn(AsnMaster, ?string) : array</text>
-<rect x="973" y="463" width="450" height="187" rx="6" fill="#e2e8f0" opacity="0.6"/>
-<rect x="970" y="460" width="450" height="187" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
-<rect x="970" y="460" width="450" height="44" rx="6" fill="#ecfdf5" stroke="#065f46" stroke-width="1.6"/>
-<rect x="971" y="498" width="448" height="6" fill="#ecfdf5"/>
-<line x1="970" y1="504" x2="1420" y2="504" stroke="#065f46" stroke-width="1.4"/>
-<text x="1195.0" y="476" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
-<text x="1195.0" y="494" text-anchor="middle" class="cls-name">OsrmService</text>
-<text x="980" y="519" class="member">- BASE_URL : string</text>
-<text x="980" y="536" class="member">- CACHE_TTL_DAYS : int = 30</text>
-<text x="980" y="553" class="member">- haversine : HaversineService</text>
-<line x1="970" y1="567" x2="1420" y2="567" stroke="#065f46" stroke-width="1.1"/>
-<text x="980" y="582" class="member">+ calculateRoute(float, float, float, float) : array</text>
-<text x="980" y="599" class="member">+ calculateBatchRoutes(array pairs) : array</text>
-<text x="980" y="616" class="member"># resolveVerifyOption() : string|bool</text>
-<text x="980" y="633" class="member"># extractOsrmMetrics(mixed) : ?array</text>
-<rect x="1473" y="463" width="360" height="136" rx="6" fill="#e2e8f0" opacity="0.6"/>
-<rect x="1470" y="460" width="360" height="136" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
-<rect x="1470" y="460" width="360" height="44" rx="6" fill="#ecfdf5" stroke="#065f46" stroke-width="1.6"/>
-<rect x="1471" y="498" width="358" height="6" fill="#ecfdf5"/>
-<line x1="1470" y1="504" x2="1830" y2="504" stroke="#065f46" stroke-width="1.4"/>
-<text x="1650.0" y="476" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
-<text x="1650.0" y="494" text-anchor="middle" class="cls-name">HaversineService</text>
-<text x="1480" y="519" class="member">+ EARTH_RADIUS_KM : float = 6371.0</text>
-<line x1="1470" y1="533" x2="1830" y2="533" stroke="#065f46" stroke-width="1.1"/>
-<text x="1480" y="548" class="member">+ calculateDistance(lat1, lng1, lat2, lng2) : float</text>
-<text x="1480" y="565" class="member">+ classifyZone(float distanceKm) : string</text>
-<text x="1480" y="582" class="member">+ getZoneColor(string zone) : string</text>
-<rect x="1883" y="463" width="320" height="238" rx="6" fill="#e2e8f0" opacity="0.6"/>
-<rect x="1880" y="460" width="320" height="238" rx="6" fill="#ffffff" stroke="#854d0e" stroke-width="1.6"/>
-<rect x="1880" y="460" width="320" height="44" rx="6" fill="#fefce8" stroke="#854d0e" stroke-width="1.6"/>
-<rect x="1881" y="498" width="318" height="6" fill="#fefce8"/>
-<line x1="1880" y1="504" x2="2200" y2="504" stroke="#854d0e" stroke-width="1.4"/>
-<text x="2040.0" y="476" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
-<text x="2040.0" y="494" text-anchor="middle" class="cls-name">TopsisKriteria</text>
-<text x="1890" y="519" class="member">+ id : bigint</text>
-<text x="1890" y="536" class="member">+ kategori_mode : enum</text>
-<text x="1890" y="553" class="member">+ kode_kriteria : string</text>
-<text x="1890" y="570" class="member">+ parameter_key : string</text>
-<text x="1890" y="587" class="member">+ nama_kriteria : string</text>
-<text x="1890" y="604" class="member">+ bobot : decimal</text>
-<text x="1890" y="621" class="member">+ atribut : enum(cost,benefit)</text>
-<text x="1890" y="638" class="member">+ is_active : boolean</text>
-<line x1="1880" y1="652" x2="2200" y2="652" stroke="#854d0e" stroke-width="1.1"/>
-<text x="1890" y="667" class="member">+ scopeDinasToPns(Builder)</text>
-<text x="1890" y="684" class="member">+ scopePnsToDinas(Builder)</text>
+<text x="50" y="601" class="member">  // Langkah 4: Jarak Ideal (D+, D-) &amp; Nilai Vi</text>
+<rect x="523" y="463" width="520" height="238" rx="6" fill="#e2e8f0" opacity="0.6"/>
+<rect x="520" y="460" width="520" height="238" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
+<rect x="520" y="460" width="520" height="44" rx="6" fill="#ecfdf5" stroke="#065f46" stroke-width="1.6"/>
+<rect x="521" y="498" width="518" height="6" fill="#ecfdf5"/>
+<line x1="520" y1="504" x2="1040" y2="504" stroke="#065f46" stroke-width="1.4"/>
+<text x="780.0" y="476" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
+<text x="780.0" y="494" text-anchor="middle" class="cls-name">MutasiRuleService</text>
+<text x="530" y="519" class="member">- SETTINGS_RELATIVE_PATH : string</text>
+<line x1="520" y1="533" x2="1040" y2="533" stroke="#065f46" stroke-width="1.1"/>
+<text x="530" y="548" class="member">+ getRules() : array</text>
+<text x="530" y="565" class="member">+ saveRules(float, int, array) : array</text>
+<text x="530" y="582" class="member">+ hitungYearFracActualActual(date, ?string) : float</text>
+<text x="530" y="599" class="member">+ cariFormasiCocok(AsnMaster, Collection) : Collection</text>
+<text x="530" y="616" class="member">+ evaluasiFormasiUnitTujuan(AsnMaster, Collection) : array</text>
+<text x="530" y="633" class="member">+ evaluasiKebutuhanUnitTujuan(UnitKerja) : array</text>
+<text x="530" y="650" class="member">+ evaluasiKesesuaianWilayah(AsnMaster, UnitKerja) : array</text>
+<text x="530" y="667" class="member">+ evaluasiWilayahMode2(AsnMaster, UnitKerja) : array</text>
+<text x="530" y="684" class="member">+ cekKelayakanAsn(AsnMaster, ?string) : array</text>
+<rect x="1103" y="463" width="520" height="187" rx="6" fill="#e2e8f0" opacity="0.6"/>
+<rect x="1100" y="460" width="520" height="187" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
+<rect x="1100" y="460" width="520" height="44" rx="6" fill="#ecfdf5" stroke="#065f46" stroke-width="1.6"/>
+<rect x="1101" y="498" width="518" height="6" fill="#ecfdf5"/>
+<line x1="1100" y1="504" x2="1620" y2="504" stroke="#065f46" stroke-width="1.4"/>
+<text x="1360.0" y="476" text-anchor="middle" class="stereo">&lt;&lt;Service&gt;&gt;</text>
+<text x="1360.0" y="494" text-anchor="middle" class="cls-name">OsrmService</text>
+<text x="1110" y="519" class="member">- BASE_URL : string</text>
+<text x="1110" y="536" class="member">- CACHE_TTL_DAYS : int = 30</text>
+<text x="1110" y="553" class="member">- HTTP_TIMEOUT_SEC : int = 8</text>
+<line x1="1100" y1="567" x2="1620" y2="567" stroke="#065f46" stroke-width="1.1"/>
+<text x="1110" y="582" class="member">+ calculateRoute(float, float, float, float) : array</text>
+<text x="1110" y="599" class="member">+ calculateBatchRoutes(array pairs) : array</text>
+<text x="1110" y="616" class="member"># makeCacheKey(lat1, lng1, lat2, lng2) : string</text>
+<text x="1110" y="633" class="member"># extractOsrmMetrics(mixed response) : ?array</text>
+<rect x="1683" y="463" width="520" height="238" rx="6" fill="#e2e8f0" opacity="0.6"/>
+<rect x="1680" y="460" width="520" height="238" rx="6" fill="#ffffff" stroke="#854d0e" stroke-width="1.6"/>
+<rect x="1680" y="460" width="520" height="44" rx="6" fill="#fefce8" stroke="#854d0e" stroke-width="1.6"/>
+<rect x="1681" y="498" width="518" height="6" fill="#fefce8"/>
+<line x1="1680" y1="504" x2="2200" y2="504" stroke="#854d0e" stroke-width="1.4"/>
+<text x="1940.0" y="476" text-anchor="middle" class="stereo">&lt;&lt;Model&gt;&gt;</text>
+<text x="1940.0" y="494" text-anchor="middle" class="cls-name">TopsisKriteria</text>
+<text x="1690" y="519" class="member">+ id : bigint</text>
+<text x="1690" y="536" class="member">+ kategori_mode : enum(dinas_to_pns, pns_to_dinas)</text>
+<text x="1690" y="553" class="member">+ kode_kriteria : string</text>
+<text x="1690" y="570" class="member">+ parameter_key : string</text>
+<text x="1690" y="587" class="member">+ nama_kriteria : string</text>
+<text x="1690" y="604" class="member">+ bobot : decimal</text>
+<text x="1690" y="621" class="member">+ atribut : enum(cost, benefit)</text>
+<text x="1690" y="638" class="member">+ is_active : boolean</text>
+<line x1="1680" y1="652" x2="2200" y2="652" stroke="#854d0e" stroke-width="1.1"/>
+<text x="1690" y="667" class="member">+ scopeDinasToPns(Builder)</text>
+<text x="1690" y="684" class="member">+ scopePnsToDinas(Builder)</text>
 <rect x="43" y="848" width="280" height="221" rx="6" fill="#e2e8f0" opacity="0.6"/>
 <rect x="40" y="845" width="280" height="221" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
 <rect x="40" y="845" width="280" height="44" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
@@ -425,5 +404,5 @@
 <line x1="1740" y1="1417" x2="2120" y2="1417" stroke="#334155" stroke-width="1.1"/>
 <text x="1750" y="1432" class="member">+ asns() : HasMany</text>
 <text x="1750" y="1449" class="member">+ formasis() : HasMany</text>
-<text x="1120.0" y="1542" text-anchor="middle" class="rel-lbl">Arsitektur 3-Layer Laravel MVC + Service Layer — SIMUTASI-GIS (OSRM Route API + Haversine Failover + SPK TOPSIS Model 1 &amp; Model 2)</text>
+<text x="1120.0" y="1542" text-anchor="middle" class="rel-lbl">Arsitektur 3-Layer Laravel MVC + Service Layer — SIMUTASI-GIS (OSRM Route API + SPK TOPSIS Model 1 &amp; Model 2)</text>
 </svg>

@@ -16,7 +16,6 @@ classDiagram
     class TopsisController {
         <<Controller>>
         -OsrmService osrm
-        -HaversineService haversine
         -TopsisService topsis
         -MutasiRuleService mutasiRule
         +index(Request) View
@@ -31,7 +30,6 @@ classDiagram
     class SimulasiMandiriController {
         <<Controller>>
         -OsrmService osrm
-        -HaversineService haversine
         -TopsisService topsis
         -MutasiRuleService mutasiRule
         +index(Request) View
@@ -40,7 +38,6 @@ classDiagram
 
     class AsnController {
         <<Controller>>
-        -HaversineService haversine
         -OsrmService osrm
         +index(Request) View
         +store(Request) Redirect
@@ -52,7 +49,6 @@ classDiagram
 
     class VerifikasiLokasiController {
         <<Controller>>
-        -HaversineService haversine
         -OsrmService osrm
         +index(Request) View
         +approve(Request, int) Redirect
@@ -103,17 +99,9 @@ classDiagram
         <<Service>>
         -string BASE_URL
         -int CACHE_TTL_DAYS
-        -HaversineService haversine
+        -int HTTP_TIMEOUT_SEC
         +calculateRoute(float, float, float, float) array
         +calculateBatchRoutes(array pairs) array
-    }
-
-    class HaversineService {
-        <<Service>>
-        +float EARTH_RADIUS_KM
-        +calculateDistance(float, float, float, float) float
-        +classifyZone(float) string
-        +getZoneColor(string) string
     }
 
     %% ==================== LAYER 3: MODELS ====================
@@ -278,12 +266,9 @@ classDiagram
     SimulasiMandiriController ..> MutasiRuleService : use
     SimulasiMandiriController ..> OsrmService : use
     AsnController ..> OsrmService : use
-    AsnController ..> HaversineService : use
     VerifikasiLokasiController ..> OsrmService : use
-    VerifikasiLokasiController ..> HaversineService : use
     KriteriaController ..> TopsisKriteria : manage
     KriteriaController ..> MutasiRuleService : use
-    OsrmService ..> HaversineService : fallback
 
     User "1" -- "0..1" AsnMaster : profil
     User "1" -- "0..*" RiwayatTopsis : menyimpan
@@ -298,6 +283,6 @@ classDiagram
 ---
 
 ## 2. Ringkasan Pembaruan Arsitektur Terbaru
-1. **Penambahan `OsrmService` (`<<Service>>`):** Mesin kalkulasi jarak rute jalan raya riil via OSRM Route API (`driving`) secara paralel (`Http::pool`) dengan cache 30 hari dan failover otomatis ke `HaversineService`. Digunakan sebagai kriteria **C1 (Jarak OSRM)** pada `TopsisController`, `SimulasiMandiriController`, `AsnController`, dan `VerifikasiLokasiController`.
+1. **Penambahan `OsrmService` (`<<Service>>`):** Mesin kalkulasi jarak rute jalan raya riil via OSRM Route API (`driving`) secara paralel (`Http::pool`) dengan cache 30 hari. Digunakan sebagai kriteria **C1 (Jarak OSRM)** pada `TopsisController`, `SimulasiMandiriController`, `AsnController`, dan `VerifikasiLokasiController`.
 2. **Pembaruan `MutasiRuleService` (`<<Service>>`):** Mendukung perhitungan presisi `YEARFRAC` (`hitungYearFracActualActual`) berbasis **Tanggal Cut-Off**, evaluasi **C4 Wilayah Model 1** (`evaluasiWilayahMode2` — *Cost*), **C4 Wilayah Model 2** (`evaluasiKesesuaianWilayah` — *Benefit*), serta subkriteria dinamis yang dapat diedit Admin.
 3. **Pembaruan `UnitKerja` & `RiwayatTopsis` (`<<Model>>`):** Penambahan kolom wilayah administratif terpisah (`provinsi`, `kabupaten_kota`, `kecamatan`, `kelurahan_desa`) pada `UnitKerja` serta pencatatan arsip snapshot hasil SPK & export PDF/Excel pada `RiwayatTopsis`.
